@@ -1,0 +1,6 @@
+@GIT.TransactionIdempotency_HostAddress = http://localhost:5104
+
+GET {{GIT.TransactionIdempotency_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,61 @@
+{
+  "shell": {
+    "product": "Test Automation Generator",
+    "homeLabel": "Test generator home",
+    "menu": "Open navigation"
+  },
+  "areas": { "testing": "Test automation", "administration": "Administration" },
+  "dashboard": {
+    "eyebrow": "New RBI frontend",
+    "title": "Test Automation Generator",
+    "description": "React migration foundation for scenarios, groups, test generation, schedules and administration."
+  },
+  "actions": { "open": "Open", "refresh": "Refresh", "tryAgain": "Try again" },
+  "states": {
+    "loading": "Loading data",
+    "errorTitle": "Data is currently unavailable",
+    "errorBody": "Check the corporate network and application host on port 5001.",
+    "emptyTitle": "No records",
+    "emptyBody": "The service currently has no records to show.",
+    "integrationEyebrow": "Frontend ready",
+    "integrationTitle": "An HTTP contract is required",
+    "integrationBody": "The existing Blazor screen calls internal .NET services directly. This React screen is ready to connect when the host exposes a neutral endpoint; the URL below is the planned contract, not a fake request."
+  },
+  "resources": {
+    "dashboard": {
+      "title": "Overview",
+      "description": "Main areas of the test-automation platform."
+    },
+    "scenarios": {
+      "title": "Test scenarios",
+      "description": "REST and UI scenarios, variables, steps and expectations."
+    },
+    "groups": { "title": "Groups", "description": "Organise and run related test scenarios." },
+    "projects": {
+      "title": "Projects",
+      "description": "Uploaded projects and detected pages and components."
+    },
+    "generator": {
+      "title": "Test generator",
+      "description": "Generate xUnit, bUnit and Playwright test projects."
+    },
+    "apiImport": {
+      "title": "API import",
+      "description": "Import API descriptions and prepare REST scenarios."
+    },
+    "schedules": {
+      "title": "Schedules",
+      "description": "Cron schedules and automated executions."
+    },
+    "history": { "title": "History", "description": "Execution results, details and trends." },
+    "users": { "title": "Users", "description": "Manage users and their status." },
+    "roles": { "title": "Roles", "description": "Roles and module access assignments." },
+    "apiKeys": { "title": "API keys", "description": "Keys for secure CI/CD test execution." },
+    "codeLists": { "title": "Code lists", "description": "Application reference values." },
+    "audit": { "title": "Audit log", "description": "Security and administration events." },
+    "settings": {
+      "title": "Settings",
+      "description": "Notification and platform behaviour configuration."
+    }
+  }
+}

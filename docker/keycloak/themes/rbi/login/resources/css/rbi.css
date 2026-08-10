@@ -1,0 +1,630 @@
+/* ==========================================================================
+   RBI BRAND — Keycloak login override (parent: keycloak.v2 / PatternFly v5)
+   --------------------------------------------------------------------------
+   Cilj: Keycloak login izgleda kao lokalna Login.razor forma (svijetla kartica
+   na toploj sivoj, žuto dugme, RBI logo).
+
+   Konvencija prati wwwroot/app.css:
+     A. Primitivni color tokeni  — sirove brand vrijednosti (ne koristiti direktno)
+     B. Semantički color tokeni  — uloge; pravila koriste ISKLJUČIVO ove
+     C. Tipografija  D. Spacing  E. Shadow  F. Radius  J. Komponent-dimenzije
+
+   NAPOMENA: vrijednosti tokena su DUPLICIRANE iz app.css jer Keycloak tema ne
+   dijeli app.css (zaseban statički kontekst, isto kao RbiTheme.cs). Pri promjeni
+   brand tokena ažurirati OBJE lokacije (app.css :root i ovaj :root).
+
+   NAPOMENA (dark mode): keycloak.v2 template.ftl bezuslovno dodaje klasu
+   .pf-v5-theme-dark na <html> kad je OS u dark modeu (nije gađeno theme
+   propertijem u ovoj verziji). Zato sekcija "DARK MODE NEUTRALIZACIJA" ispod
+   vraća površine/tekst na svijetle semantičke tokene.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap");
+
+:root {
+
+    /* ── A. PRIMITIVNI COLOR TOKENI (podskup korišten ovdje) ─────────────── */
+    --rbi-yellow-primary:      #FEE600;
+    --rbi-yellow-2:            #FFD403;
+    --rbi-yellow-3:            #F9BB30;
+    --rbi-white:               #FFFFFF;
+    --rbi-warm-grey-50:        #F8F6F2;
+    --rbi-warm-grey:           #F1EDE6;
+    --rbi-off-black:           #2B2D33;
+    --rbi-green-midtone:       #67D0AB;
+    --rbi-green-deep:          #225B45;
+    --rbi-coral-deep:          #C65C4A;
+    --rbi-grey-border:         #DDD9D2;
+    --rbi-grey-border-strong:  #B8B4AD;
+    --rbi-text-secondary:      #5C5E66;
+    --rbi-yellow-primary-rgb:  254, 230, 0;   /* za rgba() focus ring */
+
+    /* ── B. SEMANTIČKI COLOR TOKENI ─────────────────────────────────────── */
+    --color-brand:                       var(--rbi-yellow-primary);
+    --color-text-primary:                var(--rbi-off-black);
+    --color-text-secondary:              var(--rbi-text-secondary);
+    --color-text-on-brand:               var(--rbi-off-black);
+    --color-text-link:                   var(--rbi-green-deep);
+    --color-text-link-hover:             var(--rbi-green-midtone);
+    --color-bg-secondary:                var(--rbi-warm-grey-50);
+    --color-surface-default:             var(--rbi-white);
+    --color-surface-sunken:              var(--rbi-warm-grey);
+    --color-border-default:              var(--rbi-grey-border);
+    --color-border-strong:               var(--rbi-grey-border-strong);
+    --color-border-brand:                var(--rbi-yellow-primary);
+    --color-border-focus:                var(--rbi-yellow-2);
+    --color-status-error:                var(--rbi-coral-deep);
+    --color-interactive-primary:         var(--rbi-yellow-primary);
+    --color-interactive-primary-hover:   var(--rbi-yellow-2);
+    --color-interactive-primary-active:  var(--rbi-yellow-3);
+
+    /* ── C. TIPOGRAFIJA ─────────────────────────────────────────────────── */
+    --font-family-base:    'Roboto', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-size-xs:        0.625rem;   /* 10px — eyebrow / mikro-labele */
+    --font-size-xl:        1.25rem;    /* 20px — naslov prijave */
+    --line-height-tight:   1.2;        /* naslovi */
+    --font-weight-regular: 400;
+    --font-weight-medium:  500;
+    --font-weight-bold:    700;
+    --letter-spacing-wider: 0.05em;
+    --letter-spacing-caps:  0.18em;    /* UPPERCASE eyebrow tracking (usklađeno s body::before) */
+
+    /* ── D. SPACING (8px grid) ──────────────────────────────────────────── */
+    --space-2:  0.5rem;
+    --space-3:  0.75rem;
+    --space-4:  1rem;
+    --space-6:  1.5rem;
+
+    /* ── E. SHADOW ──────────────────────────────────────────────────────── */
+    --shadow-3: 0 10px 15px -3px rgba(43, 45, 51, 0.12),
+                0  4px  6px -4px rgba(43, 45, 51, 0.08);
+    --shadow-focus: 0 0 0 3px rgba(var(--rbi-yellow-primary-rgb), 0.40);
+
+    /* ── F. RADIUS ──────────────────────────────────────────────────────── */
+    --radius-sm: 4px;
+    --radius-lg: 8px;
+
+    /* ── J. KOMPONENT-DIMENZIJE ─────────────────────────────────────────── */
+    --login-logo-width:    7.5rem;          /* 120px — logo u centriranoj (light) kartici */
+    --login-brand-mark:    3rem;            /* 48px — mali gable-cross u split-screen lockup-u */
+    --border-width-accent: 0.25rem;         /* 4px — gornji brand border kartice */
+}
+
+
+/* ==========================================================================
+   STRANICA
+   ========================================================================== */
+html {
+    color-scheme: light;   /* native kontrole (eye toggle, autofill) ostaju svijetle */
+    min-height: 100%;
+    background: var(--color-brand);  /* fallback: žuta ako body ne pokrije cijeli viewport */
+}
+
+body#keycloak-bg,
+#keycloak-bg {
+    background: var(--color-bg-secondary);
+    font-family: var(--font-family-base);
+    color: var(--color-text-primary);
+}
+
+/* PatternFly v5 wrapperi imaju bijelu pozadinu iz keycloak.v2 parent teme —
+   moramo ih resetovati na transparent da naš gradijent na body probije kroz. */
+.login-pf-page,
+.pf-v5-c-login,
+.pf-v5-c-background-image {
+    background: transparent !important;
+}
+
+
+/* ==========================================================================
+   LOGO — zamjenjuje tekstualni realm naziv u headeru
+   ========================================================================== */
+#kc-header-wrapper {
+    display: block;
+    width:  var(--login-logo-width);
+    height: var(--login-logo-width);
+    margin: 0 auto var(--space-4);
+    padding: 0;
+    font-size: 0 !important;            /* sakrij realm naziv (ostaje za screen-reader fallback) */
+    line-height: 0;
+    color: transparent !important;
+    background: url("../img/rbi-logo.png") center / contain no-repeat;
+}
+
+
+/* ==========================================================================
+   KARTICA
+   ========================================================================== */
+.pf-v5-c-login__main {
+    background-color: var(--color-surface-default);
+    color: var(--color-text-primary);
+    border-radius: var(--radius-lg);
+    border-top: var(--border-width-accent) solid var(--color-border-brand);
+    box-shadow: var(--shadow-3);
+}
+
+.pf-v5-c-login__main-header,
+.pf-v5-c-login__main-header *,
+#kc-page-title {
+    color: var(--color-text-primary);
+    font-family: var(--font-family-base);
+}
+
+
+/* ==========================================================================
+   FORMA — labele, inputi, helper tekst
+   ========================================================================== */
+.pf-v5-c-form__label,
+.pf-v5-c-form__label-text,
+.pf-v5-c-form__group-label {
+    color: var(--color-text-primary);
+}
+
+.pf-v5-c-form-control,
+.pf-v5-c-form-control input {
+    background-color: var(--color-surface-default);
+    color: var(--color-text-primary);
+    --pf-v5-c-form-control--BorderBottomColor: var(--color-border-strong);
+    --pf-v5-c-form-control--focus--BorderBottomColor: var(--color-border-focus);
+    border-radius: var(--radius-sm);
+}
+
+/* Toggle za prikaz lozinke (oko ikona) */
+.pf-v5-c-button.pf-m-control {
+    background-color: var(--color-surface-default);
+    color: var(--color-text-secondary);
+}
+
+
+/* ==========================================================================
+   PRIMARNO DUGME — RBI žuta s off-black tekstom
+   ========================================================================== */
+.pf-v5-c-button.pf-m-primary {
+    --pf-v5-c-button--m-primary--BackgroundColor:        var(--color-interactive-primary);
+    --pf-v5-c-button--m-primary--Color:                  var(--color-text-on-brand);
+    --pf-v5-c-button--m-primary--hover--BackgroundColor:  var(--color-interactive-primary-hover);
+    --pf-v5-c-button--m-primary--active--BackgroundColor: var(--color-interactive-primary-active);
+    --pf-v5-c-button--m-primary--focus--BackgroundColor:  var(--color-interactive-primary-hover);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-wider);
+}
+
+
+/* ==========================================================================
+   LINKOVI I GREŠKE
+   ========================================================================== */
+a {
+    color: var(--color-text-link);
+}
+a:hover {
+    color: var(--color-text-link-hover);
+}
+
+.kc-feedback-text,
+.pf-m-error,
+.pf-v5-c-helper-text__item.pf-m-error .pf-v5-c-helper-text__item-text {
+    color: var(--color-status-error);
+}
+
+
+/* ==========================================================================
+   DARK MODE NEUTRALIZACIJA
+   keycloak.v2 doda .pf-v5-theme-dark na <html> kad je OS u dark modeu. Vraćamo
+   foundational PatternFly globalne tokene na svijetle semantičke vrijednosti
+   da kartica/tekst/inputi ostanu čitljivi (isto kao lokalna forma).
+   ========================================================================== */
+html.pf-v5-theme-dark {
+    color-scheme: light;
+    --pf-v5-global--BackgroundColor--100: var(--color-surface-default);
+    --pf-v5-global--BackgroundColor--200: var(--color-bg-secondary);
+    --pf-v5-global--BackgroundColor--light-300: var(--color-surface-sunken);
+    --pf-v5-global--Color--100: var(--color-text-primary);
+    --pf-v5-global--Color--200: var(--color-text-secondary);
+    --pf-v5-global--BorderColor--100: var(--color-border-default);
+}
+
+.pf-v5-theme-dark .pf-v5-c-login__main,
+.pf-v5-theme-dark .pf-v5-c-form-control,
+.pf-v5-theme-dark .pf-v5-c-form-control input,
+.pf-v5-theme-dark .pf-v5-c-button.pf-m-control {
+    background-color: var(--color-surface-default);
+    color: var(--color-text-primary);
+}
+
+.pf-v5-theme-dark .pf-v5-c-login__main-header *,
+.pf-v5-theme-dark #kc-page-title,
+.pf-v5-theme-dark .pf-v5-c-form__label,
+.pf-v5-theme-dark .pf-v5-c-form__label-text {
+    color: var(--color-text-primary);
+}
+
+
+/* ==========================================================================
+   SPLIT-SCREEN LAYOUT (RBI dashboard login look)
+   --------------------------------------------------------------------------
+   Lijeva crna polovina (eyebrow + chevroni + žirafa) | desna žuta (forma).
+   CSS-only aproksimacija na keycloak.v2 (bazni template centrira karticu):
+   pozadina se dijeli gradijentom, forma se gura na desnu polovinu, kartica
+   postaje transparentna. Za pixel-perfect split koristiti login.ftl override.
+   ⚠️ Provjeriti/doštelovati UŽIVO (Docker) — pozicije ovise o renderanom DOM-u.
+   ========================================================================== */
+
+/* Cijela stranica: lijeva polovina crna, desna žuta */
+body#keycloak-bg,
+#keycloak-bg {
+    background: linear-gradient(to right,
+        var(--rbi-off-black) 0, var(--rbi-off-black) 50%,
+        var(--color-brand)   50%, var(--color-brand)   100%);
+    min-height: 100vh;
+}
+
+/* Lijeva dekoracija — eyebrow (gore) */
+body::before {
+    content: "RAIFFEISEN BANK · INTERNAL TOOLS";
+    position: fixed;
+    top: 2.5rem;
+    left: 2.5rem;
+    width: calc(50% - 5rem);
+    font-family: var(--font-family-base);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Lijeva dekoracija — chevroni + žirafa (background slojevi) */
+body::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    background:
+        url("../img/rbi-chevron-yellow.svg") 2.5rem 32% / auto 200px no-repeat,
+        url("../img/rbi-chevron-yellow.svg") 11rem  32% / auto 200px no-repeat,
+        url("../img/giraffe.png") calc(100% - 2rem) bottom / auto 360px no-repeat;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Forma iznad dekoracije, ograničena na desnu (žutu) polovinu.
+   Pravi kontejner je .pf-v5-c-login (PatternFly ga centrira) — ne .login-pf-page. */
+.pf-v5-c-login {
+    background:      transparent !important;
+    position:        relative;
+    z-index:         1;
+    display:         flex !important;
+    align-items:     center;
+    justify-content: flex-end;
+    min-height:      100vh;
+    padding:         0 !important;
+}
+.pf-v5-c-login__container {
+    width:      50%;
+    max-width:  50%;
+    margin:     0 !important;
+    padding:    0 6%;
+    box-sizing: border-box;
+}
+.pf-v5-c-login__main {
+    max-width: 380px;
+    margin:    0 auto;
+}
+.pf-v5-c-login__header {
+    text-align: left;
+}
+
+/* ── Main-header: resetuj PF flex → kolona (eyebrow iznad naslova, ne pored) ── */
+.pf-v5-c-login__main-header {
+    display:        block !important;
+    flex:           none  !important;
+    text-align:     left;
+    padding-bottom: 0;
+}
+
+/* Naslov — manji font da ne prelama (PF default je ~1.5rem hero; postavljamo na xl) */
+#kc-page-title {
+    font-size:   var(--font-size-xl) !important;  /* 1.25rem / 20px */
+    font-weight: var(--font-weight-bold) !important;
+    line-height: var(--line-height-tight);
+    color:       var(--color-text-primary);
+    margin:      0;
+}
+
+/* ── Eye-toggle za lozinku — ukloni PF separator + plavi hover/focus akcent ──
+   PF v5 ::after na .pf-m-control crta lijevi separator i plavi underline
+   (--pf-global--active-color--100) na hover/focus. Killamo ::after i bojimo
+   ikonu našim off-black tokenom. */
+.pf-v5-c-input-group {
+    --pf-v5-c-input-group--BackgroundColor: transparent !important;
+    background-color:                       transparent !important;
+    position:                               relative;
+    width:                                  100%;
+    box-sizing:                             border-box;
+    align-items:                            flex-end;
+}
+.pf-v5-c-input-group__item.pf-m-fill {
+    width: 100%;
+    flex:  1 1 auto;
+}
+.pf-v5-c-input-group__item.pf-m-fill .pf-v5-c-form-control {
+    width: 100%;
+}
+.pf-v5-c-input-group .pf-v5-c-form-control input {
+    width:              100%;
+    padding-inline-end: 2rem;
+}
+.pf-v5-c-input-group__item,
+.pf-v5-c-input-group > *,
+.pf-v5-c-form-control + .pf-v5-c-input-group__item {
+    background-color: transparent !important;
+    border:           none !important;
+}
+.pf-v5-c-input-group__item.pf-m-box {
+    --pf-v5-c-input-group__item--m-box--BorderWidth:     0 !important;
+    --pf-v5-c-input-group__item--m-box--BorderLeftColor: transparent !important;
+    border:           none !important;
+    box-shadow:       none !important;
+    padding-inline:   0 0 !important;
+}
+.pf-v5-c-input-group__item:not(:first-child) {
+    position:            absolute;
+    right:               0;
+    bottom:              0;
+    margin-inline-start: 0 !important;
+    z-index:             1;
+}
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control {
+    --pf-v5-c-button--after--BorderWidth:                         0 !important;
+    --pf-v5-c-button--hover--after--BorderWidth:                  0 !important;
+    --pf-v5-c-button--focus--after--BorderWidth:                  0 !important;
+    --pf-v5-c-button--m-control--after--BorderWidth:              0 !important;
+    --pf-v5-c-button--m-control--after--BorderLeftColor:          transparent !important;
+    --pf-v5-c-button--m-control--after--BorderTopColor:           transparent !important;
+    --pf-v5-c-button--m-control--after--BorderRightColor:         transparent !important;
+    --pf-v5-c-button--m-control--after--BorderBottomColor:          transparent !important;
+    --pf-v5-c-button--m-control--hover--after--BorderBottomWidth:   0 !important;
+    --pf-v5-c-button--m-control--active--after--BorderBottomWidth:  0 !important;
+    --pf-v5-c-button--m-control--focus--after--BorderBottomWidth:   0 !important;
+    --pf-v5-c-button--m-control--hover--after--BorderBottomColor:   transparent !important;
+    --pf-v5-c-button--m-control--active--after--BorderBottomColor:  transparent !important;
+    --pf-v5-c-button--m-control--focus--after--BorderBottomColor:    transparent !important;
+    --pf-v5-c-button--m-control--m-expanded--after--BorderBottomColor: transparent !important;
+    --pf-v5-c-button--m-control--BackgroundColor:         transparent !important;
+    --pf-v5-c-button--m-control--hover--BackgroundColor:    transparent !important;
+    --pf-v5-c-button--m-control--active--BackgroundColor:   transparent !important;
+    --pf-v5-c-button--m-control--focus--BackgroundColor:    transparent !important;
+    --pf-v5-c-button--m-control--Color:                     var(--color-text-primary);
+    --pf-v5-c-button--m-control--hover--Color:              var(--color-text-primary);
+    --pf-v5-c-button--m-control--active--Color:             var(--color-text-primary);
+    --pf-v5-c-button--m-control--focus--Color:              var(--color-text-primary);
+    background-color: transparent !important;
+    border:           none !important;
+    box-shadow:       none !important;
+    outline:          none !important;
+    color:            var(--color-text-primary) !important;
+}
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control::after {
+    display: none !important;
+    content: none !important;
+}
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control:hover,
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control:focus,
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control:active {
+    color:      var(--color-text-primary) !important;
+    outline:    none !important;
+    box-shadow: none !important;
+}
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control .pf-v5-c-button__icon,
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control i,
+.pf-v5-c-input-group .pf-v5-c-button.pf-m-control svg {
+    color: inherit;
+}
+
+/* Kartica transparentna — forma sjedi direktno na žutoj podlozi (i u dark modeu) */
+.pf-v5-c-login__main,
+.pf-v5-theme-dark .pf-v5-c-login__main {
+    background-color: transparent;
+    border-top: none;
+    box-shadow: none;
+}
+
+/* Inputi → underline stil, bez okvira.
+   Underline samo na wrapperu polja (ista širina za username i lozinku). */
+.pf-v5-c-form-control,
+.pf-v5-c-form-control input,
+.pf-v5-theme-dark .pf-v5-c-form-control,
+.pf-v5-theme-dark .pf-v5-c-form-control input {
+    background-color: transparent !important;
+    border-top:       none !important;
+    border-left:      none !important;
+    border-right:     none !important;
+    border-bottom:    none !important;
+    border-radius:    0 !important;
+    outline:          none !important;
+    box-shadow:       none !important;
+}
+.pf-v5-c-form__group > .pf-v5-c-form-control,
+.pf-v5-c-input-group {
+    display:       block;
+    width:         100%;
+    box-sizing:    border-box;
+    border-bottom: 2px solid rgba(43, 45, 51, 0.25) !important;
+}
+.pf-v5-c-form__group > .pf-v5-c-form-control:focus-within,
+.pf-v5-c-input-group:focus-within {
+    border-bottom-color: var(--color-text-primary) !important;
+}
+/* Unutarnji form-control u password grupi nema vlastiti underline */
+.pf-v5-c-input-group .pf-v5-c-form-control {
+    border-bottom: none !important;
+}
+/* Kill PF ::after (animated border + separator linija u input-group) */
+.pf-v5-c-form-control::after,
+.pf-v5-c-form-control::before {
+    display: none !important;
+}
+
+/* Wrapper polja — bez bijele/žute kutije iza teksta (samo donji underline) */
+.pf-v5-c-form__group > .pf-v5-c-form-control,
+.pf-v5-theme-dark .pf-v5-c-form__group > .pf-v5-c-form-control {
+    background-color: transparent !important;
+}
+
+/* Chrome/Edge autofill crta svijetložutu kutiju iza teksta — ukloni je */
+.pf-v5-c-form-control input:-webkit-autofill,
+.pf-v5-c-form-control input:-webkit-autofill:hover,
+.pf-v5-c-form-control input:-webkit-autofill:focus,
+.pf-v5-c-form-control input:-webkit-autofill:active,
+.pf-v5-c-input-group .pf-v5-c-form-control input:-webkit-autofill,
+.pf-v5-c-input-group .pf-v5-c-form-control input:-webkit-autofill:hover,
+.pf-v5-c-input-group .pf-v5-c-form-control input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--color-text-primary) !important;
+    caret-color: var(--color-text-primary);
+    /* inset shadow zamjenjuje autofill background (transparent na žutoj) */
+    -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+    box-shadow: 0 0 0 1000px transparent inset !important;
+    background-color: transparent !important;
+    transition: background-color 99999s ease-out, color 99999s ease-out;
+}
+
+/* Firefox autofill */
+.pf-v5-c-form-control input:-moz-autofill,
+.pf-v5-c-input-group .pf-v5-c-form-control input:-moz-autofill {
+    background-color: transparent !important;
+    color: var(--color-text-primary) !important;
+}
+
+/* Labele → mono-stil uppercase (na žutoj) */
+.pf-v5-c-form__label,
+.pf-v5-c-form__label-text {
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wider);
+    font-size: 0.7rem;
+    color: rgba(43, 45, 51, 0.65);
+}
+
+/* Submit → crno full-width dugme (umjesto žutog) */
+.pf-v5-c-button.pf-m-primary {
+    --pf-v5-c-button--m-primary--BackgroundColor:         var(--rbi-off-black);
+    --pf-v5-c-button--m-primary--Color:                   var(--rbi-white);
+    --pf-v5-c-button--m-primary--hover--BackgroundColor:  #1f2024;
+    --pf-v5-c-button--m-primary--active--BackgroundColor: #1f2024;
+    --pf-v5-c-button--m-primary--focus--BackgroundColor:  #1f2024;
+    border-radius: var(--radius-sm);
+}
+
+/* ── BRAND LOCKUP u headeru ──────────────────────────────────────────────
+   Prati RbiAppBarBrand.razor: mali gable-cross → eyebrow "RAIFFEISEN BANK" →
+   naslov "Test Automation Generator" (iz loginAccountTitle poruke) → divider.
+   Tonovi labela su rgba(off-black) jer sjede direktno na žutoj podlozi. */
+
+/* Logo: sakrij stari brend iz gornjeg keycloak.v2 headera (#kc-header wrapper sa
+   rbi-logo.png) — naš lockup je sada u ::before eyebrow-u ispod. !important jer
+   parent v2 tema stilizira ove elemente s visokom specifičnošću. */
+#kc-header,
+#kc-header-wrapper {
+    display: none !important;
+}
+
+/* Eyebrow — logo mark + "RAIFFEISEN BANK" tekst u jednom redu.
+   logo-mark.png (gable-cross bez teksta) prikazan kao background-image u
+   lijevom padding prostoru; tekst slijedi nakon njega (prati .rbi-appbar-brand). */
+.pf-v5-c-login__main-header::before {
+    content:              "RAIFFEISEN BANK";
+    display:              block;
+    padding-left:         1.75rem;
+    background-image:     url('../img/logo-mark.png');
+    background-repeat:    no-repeat;
+    background-size:      auto 1rem;
+    background-position:  left center;
+    font-size:            var(--font-size-xs);
+    font-weight:          var(--font-weight-bold);
+    letter-spacing:       var(--letter-spacing-caps);
+    text-transform:       uppercase;
+    color:                rgba(43, 45, 51, 0.55);
+    margin-bottom:        var(--space-2);
+}
+
+/* Naslov (loginAccountTitle = "Test Automation Generator") */
+#kc-page-title {
+    font-weight: var(--font-weight-bold);
+    color:       var(--color-text-primary);
+}
+
+/* Divider ispod headera — kratka brand linija (kao u dashboard dizajnu) */
+.pf-v5-c-login__main-header::after {
+    content:    "";
+    display:    block;
+    width:      2.5rem;
+    height:     2px;
+    margin-top: var(--space-4);
+    background: var(--color-text-primary);
+}
+
+/* "PRIJAVA" mikro-label iznad polja forme.
+   NAPOMENA: #kc-form postoji na svim auth stranicama, ali je u ovom realmu
+   login jedini aktivan flow (registracija/reset isključeni, kredencijali nisu
+   temporary) → label se ne pojavljuje na pogrešnoj stranici. */
+#kc-form::before {
+    content:        "PRIJAVA";
+    display:        block;
+    font-size:      var(--font-size-xs);
+    font-weight:    var(--font-weight-bold);
+    letter-spacing: var(--letter-spacing-caps);
+    text-transform: uppercase;
+    color:          rgba(43, 45, 51, 0.55);
+    margin-top:     var(--space-6);   /* razmak od divider linije iznad */
+    margin-bottom:  var(--space-4);
+}
+
+/* Dekorativni chevroni u donjem desnom uglu žute polovine (dashboard akcent).
+   .pf-v5-c-login pokriva cijeli viewport pa fixed pseudo sjeda u ugao ekrana. */
+.pf-v5-c-login::after {
+    content:        "";
+    position:       fixed;
+    right:          2.5rem;
+    bottom:         2.25rem;
+    width:          58px;
+    height:         44px;
+    /* SVG je uspravan (56×88) — visinski skaliramo (auto 40px) da stane u box;
+       dva sloja lijevo/desno daju snug »». */
+    background:
+        url("../img/rbi-chevron-dark.svg") left  center / auto 40px no-repeat,
+        url("../img/rbi-chevron-dark.svg") right center / auto 40px no-repeat;
+    opacity:        0.85;
+    z-index:        0;
+    pointer-events: none;
+}
+
+/* Responsive: jedan (žuti) stupac, sakrij lijevu dekoraciju */
+@media (max-width: 900px) {
+    body#keycloak-bg,
+    #keycloak-bg {
+        background: var(--color-brand);
+    }
+    body::before,
+    body::after,
+    .pf-v5-c-login::after {
+        display: none;
+    }
+    /* Gornji lijevi "Raiffeisen Bank" logo (rbi-logo.png) je stari/duplirani brend
+       koji dolazi iz keycloak.v2 headera (#kc-header → #kc-header-wrapper). Naš brend
+       lockup (mark + eyebrow "RAIFFEISEN BANK" + naslov) je u .pf-v5-c-login__main-header
+       ispod, pa cijeli gornji header gasimo — !important da nadjača parent v2 stilove. */
+    #kc-header,
+    #kc-header-wrapper {
+        display: none !important;
+    }
+    .pf-v5-c-login {
+        justify-content: center;
+    }
+    .pf-v5-c-login__container {
+        width: 100%;
+        max-width: 100%;
+    }
+}

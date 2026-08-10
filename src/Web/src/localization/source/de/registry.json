@@ -1,0 +1,70 @@
+{
+  "shell": {
+    "product": "Testautomatisierungs-Generator",
+    "homeLabel": "Startseite des Testgenerators",
+    "menu": "Navigation öffnen"
+  },
+  "areas": { "testing": "Testautomatisierung", "administration": "Administration" },
+  "dashboard": {
+    "eyebrow": "Neues RBI-Frontend",
+    "title": "Test Automation Generator",
+    "description": "React-Migrationsbasis für Szenarien, Gruppen, Testgenerierung, Zeitpläne und Administration."
+  },
+  "actions": { "open": "Öffnen", "refresh": "Aktualisieren", "tryAgain": "Erneut versuchen" },
+  "states": {
+    "loading": "Daten werden geladen",
+    "errorTitle": "Daten sind derzeit nicht verfügbar",
+    "errorBody": "Prüfen Sie das Firmennetz und den Anwendungshost auf Port 5001.",
+    "emptyTitle": "Keine Einträge",
+    "emptyBody": "Der Dienst enthält derzeit keine Einträge.",
+    "integrationEyebrow": "Frontend bereit",
+    "integrationTitle": "Ein HTTP-Vertrag ist erforderlich",
+    "integrationBody": "Der bestehende Blazor-Bildschirm ruft interne .NET-Dienste direkt auf. Dieser React-Bildschirm kann verbunden werden, sobald der Host einen neutralen Endpunkt anbietet; die URL unten ist der geplante Vertrag, kein Scheinaufruf."
+  },
+  "resources": {
+    "dashboard": {
+      "title": "Übersicht",
+      "description": "Hauptbereiche der Testautomatisierungsplattform."
+    },
+    "scenarios": {
+      "title": "Testszenarien",
+      "description": "REST- und UI-Szenarien, Variablen, Schritte und Erwartungen."
+    },
+    "groups": {
+      "title": "Gruppen",
+      "description": "Verwandte Testszenarien organisieren und ausführen."
+    },
+    "projects": {
+      "title": "Projekte",
+      "description": "Hochgeladene Projekte und erkannte Seiten und Komponenten."
+    },
+    "generator": {
+      "title": "Testgenerator",
+      "description": "xUnit-, bUnit- und Playwright-Testprojekte erzeugen."
+    },
+    "apiImport": {
+      "title": "API-Import",
+      "description": "API-Beschreibungen importieren und REST-Szenarien vorbereiten."
+    },
+    "schedules": {
+      "title": "Zeitpläne",
+      "description": "Cron-Zeitpläne und automatisierte Ausführungen."
+    },
+    "history": { "title": "Verlauf", "description": "Ausführungsergebnisse, Details und Trends." },
+    "users": { "title": "Benutzer", "description": "Benutzer und deren Status verwalten." },
+    "roles": { "title": "Rollen", "description": "Rollen und Modulzugriffe zuweisen." },
+    "apiKeys": {
+      "title": "API-Schlüssel",
+      "description": "Schlüssel für sichere CI/CD-Testausführung."
+    },
+    "codeLists": { "title": "Codelisten", "description": "Referenzwerte der Anwendung." },
+    "audit": {
+      "title": "Audit-Protokoll",
+      "description": "Sicherheits- und Administrationsereignisse."
+    },
+    "settings": {
+      "title": "Einstellungen",
+      "description": "Benachrichtigungs- und Plattformkonfiguration."
+    }
+  }
+}

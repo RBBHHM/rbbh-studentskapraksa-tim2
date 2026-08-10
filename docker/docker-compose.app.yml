@@ -1,0 +1,74 @@
+# ============================================================
+# APP SLOJ (Model A) — samo TAG aplikacija: web + api
+# CILJ U REPO-U: docker/docker-compose.app.yml  (pored postojećeg docker-compose.yml)
+#
+# Diže SAMO web+api. Postgres/Keycloak/Nginx su dijeljeni (docker-compose.shared.yml).
+# Kači se na `shared-infra` mrežu da dosegne postgres/keycloak po imenu servisa.
+#
+# Servisi su prefiksirani (tag_web/tag_api) da na DIJELJENOJ mreži ne kolidiraju s
+# istoimenim servisima drugih timova (npr. njihov "api").
+#
+# Pokretanje na serveru:
+#   docker compose -f docker/docker-compose.app.yml --env-file .env.app up -d --build
+# ============================================================
+
+services:
+  tag_api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    restart: unless-stopped
+    environment:
+      ConnectionStrings__TRANIDEMPOTENCY: "Host=postgres;Port=5432;Database=${TEAM_DB_NAME};Username=${TEAM_DB_USER};Password=${TEAM_DB_PASSWORD}"
+      Anthropic__ApiKey: ${ANTHROPIC_API_KEY}
+      WebUrl: ${PUBLIC_APP_URL}
+      ASPNETCORE_ENVIRONMENT: Production
+      DOTNET_gcServer: "0"
+    mem_limit: 512m
+    networks:
+      - shared-infra
+
+  tag_web:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.web
+    restart: unless-stopped
+    environment:
+      # web → api ide PRIVATNO po prefiksiranom imenu (ne "api", da nema kolizije)
+      ApiUrl: "http://tag_api:5000"
+      ASPNETCORE_ENVIRONMENT: Production
+      DOTNET_gcServer: "0"
+      # Verzija u UI footeru (SideNav). Deploy je postavi na release verziju;
+      # prazno (lokalno/dev) -> app prikazuje "Dev build".
+      APP_VERSION: ${APP_VERSION:-}
+      ConnectionStrings__Postgres: "Host=postgres;Port=5432;Database=${TEAM_DB_NAME};Username=${TEAM_DB_USER};Password=${TEAM_DB_PASSWORD}"
+      # ── Keycloak (dijeljeni) ──
+      # Authority = INTERNI keycloak:8080 preko shared-infra (NE javni IP) — isti
+      # obrazac koji radi lokalno; browser-facing dio rješava KC_HOSTNAME (.env.shared),
+      # a backchannel-dynamic razriješi issuer. Izbjegava hairpin NAT.
+      OpenIDConnectSettings__Authority: ${KEYCLOAK_AUTHORITY:-http://keycloak:8080/realms/praksa}
+      OpenIDConnectSettings__ClientId: ${KEYCLOAK_CLIENT_ID:-blazor-app}
+      OpenIDConnectSettings__ClientSecret: ${KEYCLOAK_CLIENT_SECRET}
+      MockAuth__Enabled: "false"
+      MockSifarnik__Enabled: "false"
+      # E2E runner → GitHub API token (workflow_dispatch). Iz shell env-a pri `compose up`
+      # (proslijeđen preko deploy.yml iz secrets.E2E_TOKEN). Ref=main jer prod okida stabilnu granu.
+      GitHubE2E__Token: ${GITHUB_E2E_TOKEN:-}
+      GitHubE2E__Ref: main
+    volumes:
+      # DataProtection ključevi — trajni, da cookie-ji prežive restart kontejnera.
+      - tag_dataprotection_keys:/keys
+    mem_limit: 512m
+    # ports se NE objavljuju — nginx doseže tag_web:5001 preko shared-infra.
+    depends_on:
+      - tag_api
+    networks:
+      - shared-infra
+
+volumes:
+  tag_dataprotection_keys:
+
+# Dijeljena mreža na kojoj žive postgres/keycloak (kreirana u shared sloju).
+networks:
+  shared-infra:
+    external: true

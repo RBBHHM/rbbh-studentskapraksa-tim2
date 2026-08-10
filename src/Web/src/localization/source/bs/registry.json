@@ -1,0 +1,73 @@
+{
+  "shell": {
+    "product": "Generator automatizovanih testova",
+    "homeLabel": "Početna stranica generatora testova",
+    "menu": "Otvori navigaciju"
+  },
+  "areas": { "testing": "Automatizacija testova", "administration": "Administracija" },
+  "dashboard": {
+    "eyebrow": "Novi RBI frontend",
+    "title": "Test Automation Generator",
+    "description": "Migracijska React osnova za scenarije, grupe, generisanje testova, rasporede i administraciju."
+  },
+  "actions": { "open": "Otvori", "refresh": "Osvježi", "tryAgain": "Pokušaj ponovo" },
+  "states": {
+    "loading": "Učitavanje podataka",
+    "errorTitle": "Podaci trenutno nisu dostupni",
+    "errorBody": "Provjerite poslovnu mrežu i aplikacijski host na portu 5001.",
+    "emptyTitle": "Nema zapisa",
+    "emptyBody": "Servis trenutno nema zapisa za prikaz.",
+    "integrationEyebrow": "Frontend spreman",
+    "integrationTitle": "Potreban je HTTP ugovor",
+    "integrationBody": "Postojeći Blazor ekran direktno koristi interne .NET servise. React ekran je spreman za povezivanje čim host izloži neutralni endpoint; URL ispod je planirani ugovor, ne lažni poziv."
+  },
+  "resources": {
+    "dashboard": {
+      "title": "Pregled",
+      "description": "Glavne cjeline platforme za automatizaciju testova."
+    },
+    "scenarios": {
+      "title": "Test scenariji",
+      "description": "REST i UI scenariji, varijable, koraci i očekivanja."
+    },
+    "groups": {
+      "title": "Grupe",
+      "description": "Organizacija i pokretanje povezanih test scenarija."
+    },
+    "projects": {
+      "title": "Projekti",
+      "description": "Učitani projekti i detektovane stranice i komponente."
+    },
+    "generator": {
+      "title": "Generator testova",
+      "description": "Generisanje xUnit, bUnit i Playwright test projekata."
+    },
+    "apiImport": {
+      "title": "API import",
+      "description": "Uvoz API opisa i priprema REST scenarija."
+    },
+    "schedules": {
+      "title": "Rasporedi",
+      "description": "Cron rasporedi i automatizovana izvršavanja."
+    },
+    "history": {
+      "title": "Historija",
+      "description": "Rezultati izvršavanja, detalji i trendovi."
+    },
+    "users": {
+      "title": "Korisnici",
+      "description": "Administracija korisnika i njihovog statusa."
+    },
+    "roles": { "title": "Uloge", "description": "Uloge i dodjela pristupa modulima." },
+    "apiKeys": {
+      "title": "API ključevi",
+      "description": "Ključevi za sigurno CI/CD pokretanje testova."
+    },
+    "codeLists": { "title": "Šifarnici", "description": "Referentne vrijednosti aplikacije." },
+    "audit": { "title": "Audit log", "description": "Sigurnosni i administrativni događaji." },
+    "settings": {
+      "title": "Postavke",
+      "description": "Konfiguracija notifikacija i ponašanja platforme."
+    }
+  }
+}

@@ -1,0 +1,101 @@
+name: E2E Scenariji (dispatch)
+
+# Okida ga aplikacija (Test Automation Generator) preko workflow_dispatch API-ja.
+# Prima generisani Playwright test kao base64, pokrene ga protiv živog deploya (base_url)
+# i uploaduje TRX koji aplikacija skine i parsira. run-name nosi run_tag radi korelacije.
+run-name: E2E scenariji · ${{ inputs.run_tag }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      test_b64:
+        description: "Base64 sadržaj generisanog ScenarioE2eTests.cs"
+        required: true
+        type: string
+      run_tag:
+        description: "Jedinstveni tag za korelaciju run-a"
+        required: true
+        type: string
+      base_url:
+        description: "Bazni URL aplikacije koja se testira (npr. https://tag.rbbhstudentskapraksa.com)"
+        required: false
+        type: string
+        default: ""
+
+jobs:
+  e2e:
+    name: Playwright E2E iz scenarija
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      # Efemeran runner ne pamti ništa između runova → keširamo skupe stvari.
+      # Ključevi su vezani za verzije (Playwright 1.49.0, net10); pri bumpu verzije bumpni i ključ.
+      - name: Cache NuGet paketi
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: e2e-nuget-net10-pw1.49.0
+
+      - name: Cache Playwright chromium
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: e2e-ms-playwright-1.49.0
+
+      - name: Scaffold E2E projekat
+        working-directory: ${{ runner.temp }}
+        run: |
+          mkdir -p GeneratedE2E && cd GeneratedE2E
+          echo "${{ inputs.test_b64 }}" | base64 -d > ScenarioE2eTests.cs
+          cat > GeneratedE2E.csproj <<'CSPROJ'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <TargetFramework>net10.0</TargetFramework>
+              <Nullable>enable</Nullable>
+              <ImplicitUsings>enable</ImplicitUsings>
+              <IsPackable>false</IsPackable>
+              <IsTestProject>true</IsTestProject>
+            </PropertyGroup>
+            <ItemGroup>
+              <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />
+              <PackageReference Include="Microsoft.Playwright" Version="1.49.0" />
+              <PackageReference Include="xunit" Version="2.9.3" />
+              <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
+                <PrivateAssets>all</PrivateAssets>
+              </PackageReference>
+            </ItemGroup>
+          </Project>
+          CSPROJ
+          echo "=== Generisani test ==="
+          cat ScenarioE2eTests.cs
+
+      - name: Build
+        working-directory: ${{ runner.temp }}/GeneratedE2E
+        run: dotnet build --configuration Release
+
+      - name: Install Playwright browsers
+        working-directory: ${{ runner.temp }}/GeneratedE2E
+        run: pwsh bin/Release/net10.0/playwright.ps1 install --with-deps chromium
+
+      - name: Run E2E
+        working-directory: ${{ runner.temp }}/GeneratedE2E
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+        run: >
+          dotnet test --no-build --configuration Release
+          --logger "trx;LogFileName=e2e-results.trx"
+          --results-directory TestResults
+
+      - name: Upload TRX
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-trx
+          path: ${{ runner.temp }}/GeneratedE2E/TestResults/*.trx
+          retention-days: 7
