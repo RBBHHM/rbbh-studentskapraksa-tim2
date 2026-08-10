@@ -214,28 +214,14 @@ GitHub Actions workflowovi u [`.github/workflows/`](.github/workflows/):
 
 | Workflow | Okidač | Šta radi |
 |----------|--------|----------|
-| `ci.yml` | push/PR na `main`, `dev` | `dotnet build` + `dotnet test` + Docker build (api + web) |
-| `e2e.yml` | push/PR | Playwright E2E testovi |
-| `deploy.yml` | push na `main` | Deploy produkcije na server (SSH) |
-| `deploy-dev.yml` | push na `dev` | Deploy dev preview okruženja |
+| `build-and-push-artifact.yaml` | ručno ili `release*` | Build/push backend imagea u Artifactory |
+| `deploy-to-ocp.yaml` | ručno | Deploy odabranog backend image taga na OCP |
+| `codeql.yml` | ručno ili PR prema `development` | CodeQL analiza C# koda |
 
-Primjer (jezgro `ci.yml`):
-
-```yaml
-on:
-  push:    { branches: [main, dev] }
-  pull_request: { branches: [main, dev] }
-jobs:
-  build-and-test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
-        with: { dotnet-version: "10.0.x" }
-      - run: dotnet restore src/
-      - run: dotnet build src/ --no-restore --configuration Release
-      - run: dotnet test  src/ --no-build  --configuration Release
-```
+Ova tri workflowa su neizmijenjene DataProducts reference. Frontend se gradi u
+`src/Web/.output/public` i na IIS postavlja pomoću
+`scripts/Deploy-FrontendIis.ps1`. Sve varijable i redoslijed opisani su u
+[`docs/deployment/OCP-IIS.md`](docs/deployment/OCP-IIS.md).
 
 ### CI/CD REST API (okidanje testova iz pipeline-a)
 Aplikacija izlaže REST endpointe za pokretanje grupa/tagova i polling statusa iz vanjskog
@@ -273,7 +259,7 @@ Primjeri GitHub Actions / Azure DevOps / GitLab pipeline-a: **[docs/ci-reports.m
 │   ├── .env.app.example .env.dev.example
 │   ├── init.sql                    # Dapper schema (šifarnici, audit)
 │   └── keycloak/                   # realm import + teme
-├── .github/workflows/              # ci, e2e, deploy, deploy-dev
+├── .github/workflows/              # CI/E2E + API OCP + frontend IIS delivery
 ├── research-cli/                   # research agent (vidi README_old.md)
 └── README_old.md                   # prethodni README (research agent)
 ```
@@ -332,3 +318,9 @@ Validacija seme provjerava:
 - **Notifikacije (SMTP/Slack):** još nisu implementirane (planirano za kasniji sprint).
 ```
 "# rbbh-studentskapraksa-tim2" 
+# Produkcijski deployment
+
+Novi ciljni model je odvojeni deployment: .NET API ide kao container na OCP, a React
+frontend kao statički artifact na IIS. Workflowi, potrebne GitHub/OCP varijable,
+redoslijed isporuke i rollback opisani su u
+[`docs/deployment/OCP-IIS.md`](docs/deployment/OCP-IIS.md).

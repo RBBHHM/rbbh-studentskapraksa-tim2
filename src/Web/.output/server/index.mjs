@@ -24,12 +24,54 @@ var headers = ((m) => function headersRouteRule(event) {
 //#endregion
 //#region #nitro/virtual/public-assets-data
 var public_assets_data_default = {
-	"/favicon.png": {
-		"type": "image/png",
-		"etag": "\"73d-oPfccjjLDzITmTY5xV4vXEp+tUs\"",
-		"mtime": "2026-08-08T12:48:20.082Z",
-		"size": 1853,
-		"path": "../public/favicon.png"
+	"/assets/app.index-Ds6_iwbz.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"772-+o+N80/8kX0WO/eh9pOWf9PUSBc\"",
+		"mtime": "2026-08-10T11:27:21.517Z",
+		"size": 1906,
+		"path": "../public/assets/app.index-Ds6_iwbz.js"
+	},
+	"/assets/app-C-oCbKOn.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"1890-CMRrIt7ctjMcHgIjABGzC+yhYHo\"",
+		"mtime": "2026-08-10T11:27:21.511Z",
+		"size": 6288,
+		"path": "../public/assets/app-C-oCbKOn.js"
+	},
+	"/assets/app._resource-BnJ_1uBw.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"3e74-AgrC32MncHeOwuugKWCAju5g+ak\"",
+		"mtime": "2026-08-10T11:27:21.515Z",
+		"size": 15988,
+		"path": "../public/assets/app._resource-BnJ_1uBw.js"
+	},
+	"/assets/button-CnpPnvMY.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"1691-mJRw53Y/5zSjde2ciq+7Dr7ZRTQ\"",
+		"mtime": "2026-08-10T11:27:21.517Z",
+		"size": 5777,
+		"path": "../public/assets/button-CnpPnvMY.js"
+	},
+	"/assets/resources-CUfi4xsx.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"97a7-KpZZVdNKl45Cm06aYbZu09IMITI\"",
+		"mtime": "2026-08-10T11:27:21.522Z",
+		"size": 38823,
+		"path": "../public/assets/resources-CUfi4xsx.js"
+	},
+	"/assets/context-Bc7Ki47L.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"8226-j9NFbnBcTCA/UGIpZm6CxaYMYqQ\"",
+		"mtime": "2026-08-10T11:27:21.522Z",
+		"size": 33318,
+		"path": "../public/assets/context-Bc7Ki47L.js"
+	},
+	"/assets/rolldown-runtime-CbXtAM7H.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"24d-+aXgvbJ1Wwcp2A8AXKIBByksYC8\"",
+		"mtime": "2026-08-10T11:27:21.522Z",
+		"size": 589,
+		"path": "../public/assets/rolldown-runtime-CbXtAM7H.js"
 	},
 	"/robots.txt": {
 		"type": "text/plain; charset=utf-8",
@@ -38,54 +80,19 @@ var public_assets_data_default = {
 		"size": 174,
 		"path": "../public/robots.txt"
 	},
-	"/assets/app-C-oCbKOn.js": {
+	"/assets/typography-BHXrjWxl.js": {
 		"type": "text/javascript; charset=utf-8",
-		"etag": "\"1890-CMRrIt7ctjMcHgIjABGzC+yhYHo\"",
-		"mtime": "2026-08-09T18:31:18.730Z",
-		"size": 6288,
-		"path": "../public/assets/app-C-oCbKOn.js"
+		"etag": "\"5c4-QA1eJquFVLa7VT+ebLOY3vVKN5Y\"",
+		"mtime": "2026-08-10T11:27:21.522Z",
+		"size": 1476,
+		"path": "../public/assets/typography-BHXrjWxl.js"
 	},
-	"/assets/app._resource-BnJ_1uBw.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"3e74-AgrC32MncHeOwuugKWCAju5g+ak\"",
-		"mtime": "2026-08-09T18:31:18.732Z",
-		"size": 15988,
-		"path": "../public/assets/app._resource-BnJ_1uBw.js"
-	},
-	"/assets/app.index-Ds6_iwbz.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"772-+o+N80/8kX0WO/eh9pOWf9PUSBc\"",
-		"mtime": "2026-08-09T18:31:18.732Z",
-		"size": 1906,
-		"path": "../public/assets/app.index-Ds6_iwbz.js"
-	},
-	"/assets/button-CnpPnvMY.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"1691-mJRw53Y/5zSjde2ciq+7Dr7ZRTQ\"",
-		"mtime": "2026-08-09T18:31:18.732Z",
-		"size": 5777,
-		"path": "../public/assets/button-CnpPnvMY.js"
-	},
-	"/assets/context-Bc7Ki47L.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"8226-j9NFbnBcTCA/UGIpZm6CxaYMYqQ\"",
-		"mtime": "2026-08-09T18:31:18.732Z",
-		"size": 33318,
-		"path": "../public/assets/context-Bc7Ki47L.js"
-	},
-	"/assets/rolldown-runtime-CbXtAM7H.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"24d-+aXgvbJ1Wwcp2A8AXKIBByksYC8\"",
-		"mtime": "2026-08-09T18:31:18.736Z",
-		"size": 589,
-		"path": "../public/assets/rolldown-runtime-CbXtAM7H.js"
-	},
-	"/assets/resources-CUfi4xsx.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"97a7-KpZZVdNKl45Cm06aYbZu09IMITI\"",
-		"mtime": "2026-08-09T18:31:18.736Z",
-		"size": 38823,
-		"path": "../public/assets/resources-CUfi4xsx.js"
+	"/favicon.png": {
+		"type": "image/png",
+		"etag": "\"73d-oPfccjjLDzITmTY5xV4vXEp+tUs\"",
+		"mtime": "2026-08-08T12:48:20.082Z",
+		"size": 1853,
+		"path": "../public/favicon.png"
 	},
 	"/assets/potpis-hana.png": {
 		"type": "image/png",
@@ -94,47 +101,26 @@ var public_assets_data_default = {
 		"size": 9753,
 		"path": "../public/assets/potpis-hana.png"
 	},
-	"/assets/typography-BHXrjWxl.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"5c4-QA1eJquFVLa7VT+ebLOY3vVKN5Y\"",
-		"mtime": "2026-08-09T18:31:18.736Z",
-		"size": 1476,
-		"path": "../public/assets/typography-BHXrjWxl.js"
-	},
 	"/assets/useMatch-ByFJClrn.js": {
 		"type": "text/javascript; charset=utf-8",
 		"etag": "\"2a3-Q9iqwiRHqmNSvrQql5QM7r2GY7A\"",
-		"mtime": "2026-08-09T18:31:18.736Z",
+		"mtime": "2026-08-10T11:27:21.580Z",
 		"size": 675,
 		"path": "../public/assets/useMatch-ByFJClrn.js"
-	},
-	"/assets/fonts/Amalia-Italic.woff2": {
-		"type": "font/woff2",
-		"etag": "\"f204-boU785eAdRCQTtmgT59BM7LBMUs\"",
-		"mtime": "2026-08-08T12:55:16.583Z",
-		"size": 61956,
-		"path": "../public/assets/fonts/Amalia-Italic.woff2"
-	},
-	"/assets/fonts/Amalia-Light.woff2": {
-		"type": "font/woff2",
-		"etag": "\"ec9c-u54WLGaC/MbmxPbUJKqEfw0yzZc\"",
-		"mtime": "2026-08-08T12:55:16.933Z",
-		"size": 60572,
-		"path": "../public/assets/fonts/Amalia-Light.woff2"
 	},
 	"/assets/styles-DpgGwPsp.css": {
 		"type": "text/css; charset=utf-8",
 		"etag": "\"1cb43-p0dKmuwe2H13pubY9B5vyBMpQXk\"",
-		"mtime": "2026-08-09T18:31:18.746Z",
+		"mtime": "2026-08-10T11:27:21.596Z",
 		"size": 117571,
 		"path": "../public/assets/styles-DpgGwPsp.css"
 	},
-	"/assets/index-DS89khFi.js": {
-		"type": "text/javascript; charset=utf-8",
-		"etag": "\"7a812-W0/ec8O8NWl1pmA9ewP5pQ7FtZk\"",
-		"mtime": "2026-08-09T18:31:18.730Z",
-		"size": 501778,
-		"path": "../public/assets/index-DS89khFi.js"
+	"/assets/fonts/Amalia-Black.woff2": {
+		"type": "font/woff2",
+		"etag": "\"eca0-J8Cmk5P07sabZioVdUj0eI+ZhpM\"",
+		"mtime": "2026-08-08T12:55:15.775Z",
+		"size": 60576,
+		"path": "../public/assets/fonts/Amalia-Black.woff2"
 	},
 	"/assets/fonts/Amalia-Regular.woff2": {
 		"type": "font/woff2",
@@ -150,12 +136,26 @@ var public_assets_data_default = {
 		"size": 60408,
 		"path": "../public/assets/fonts/Amalia-Bold.woff2"
 	},
-	"/assets/fonts/Amalia-Black.woff2": {
+	"/assets/fonts/Amalia-Italic.woff2": {
 		"type": "font/woff2",
-		"etag": "\"eca0-J8Cmk5P07sabZioVdUj0eI+ZhpM\"",
-		"mtime": "2026-08-08T12:55:15.775Z",
-		"size": 60576,
-		"path": "../public/assets/fonts/Amalia-Black.woff2"
+		"etag": "\"f204-boU785eAdRCQTtmgT59BM7LBMUs\"",
+		"mtime": "2026-08-08T12:55:16.583Z",
+		"size": 61956,
+		"path": "../public/assets/fonts/Amalia-Italic.woff2"
+	},
+	"/assets/fonts/Amalia-Light.woff2": {
+		"type": "font/woff2",
+		"etag": "\"ec9c-u54WLGaC/MbmxPbUJKqEfw0yzZc\"",
+		"mtime": "2026-08-08T12:55:16.933Z",
+		"size": 60572,
+		"path": "../public/assets/fonts/Amalia-Light.woff2"
+	},
+	"/assets/index-DS89khFi.js": {
+		"type": "text/javascript; charset=utf-8",
+		"etag": "\"7a812-W0/ec8O8NWl1pmA9ewP5pQ7FtZk\"",
+		"mtime": "2026-08-10T11:27:21.509Z",
+		"size": 501778,
+		"path": "../public/assets/index-DS89khFi.js"
 	},
 	"/assets/fonts/Amalia-Thin.woff2": {
 		"type": "font/woff2",
@@ -163,20 +163,6 @@ var public_assets_data_default = {
 		"mtime": "2026-08-08T12:55:18.518Z",
 		"size": 60696,
 		"path": "../public/assets/fonts/Amalia-Thin.woff2"
-	},
-	"/assets/fonts/Amalia-Medium.woff2": {
-		"type": "font/woff2",
-		"etag": "\"ec68-q0j0+q+OwXtArdZJfaCHKcsVjvI\"",
-		"mtime": "2026-08-08T12:55:17.516Z",
-		"size": 60520,
-		"path": "../public/assets/fonts/Amalia-Medium.woff2"
-	},
-	"/assets/logos/rbi-bank-mono-pos.png": {
-		"type": "image/png",
-		"etag": "\"e3ee-HBQSUXqcEXxQ83PnQnlYiW5XmYs\"",
-		"mtime": "2026-08-08T12:55:10.866Z",
-		"size": 58350,
-		"path": "../public/assets/logos/rbi-bank-mono-pos.png"
 	},
 	"/assets/logos/rbi-bank-squared-col.png": {
 		"type": "image/png",
@@ -199,47 +185,26 @@ var public_assets_data_default = {
 		"size": 77540,
 		"path": "../public/assets/logos/rbi-logo-col-neg.png"
 	},
+	"/assets/logos/rbi-bank-mono-pos.png": {
+		"type": "image/png",
+		"etag": "\"e3ee-HBQSUXqcEXxQ83PnQnlYiW5XmYs\"",
+		"mtime": "2026-08-08T12:55:10.866Z",
+		"size": 58350,
+		"path": "../public/assets/logos/rbi-bank-mono-pos.png"
+	},
+	"/assets/fonts/Amalia-Medium.woff2": {
+		"type": "font/woff2",
+		"etag": "\"ec68-q0j0+q+OwXtArdZJfaCHKcsVjvI\"",
+		"mtime": "2026-08-08T12:55:17.516Z",
+		"size": 60520,
+		"path": "../public/assets/fonts/Amalia-Medium.woff2"
+	},
 	"/assets/logos/rbi-logo-col-pos.png": {
 		"type": "image/png",
 		"etag": "\"1ab3e-t1peip1WerDl1sZ9Ok8R4bQ9d1s\"",
 		"mtime": "2026-08-08T12:55:13.681Z",
 		"size": 109374,
 		"path": "../public/assets/logos/rbi-logo-col-pos.png"
-	},
-	"/localization/manifests/development.json": {
-		"type": "application/json",
-		"etag": "\"33c-pgkCOtiIKVpI1k9rOKZN5pmM1ts\"",
-		"mtime": "2026-08-09T16:50:56.887Z",
-		"size": 828,
-		"path": "../public/localization/manifests/development.json"
-	},
-	"/localization/releases/2026.08.07-001/de/accessibility.json": {
-		"type": "application/json",
-		"etag": "\"205-Qs3u9WJJ34TcDEGc8zLh4xCyHSQ\"",
-		"mtime": "2026-08-08T12:48:20.157Z",
-		"size": 517,
-		"path": "../public/localization/releases/2026.08.07-001/de/accessibility.json"
-	},
-	"/localization/releases/2026.08.07-001/de/architecture.json": {
-		"type": "application/json",
-		"etag": "\"4d2b-u+tCXFdeIfi58riuPvJzCrO+Mow\"",
-		"mtime": "2026-08-08T12:48:20.157Z",
-		"size": 19755,
-		"path": "../public/localization/releases/2026.08.07-001/de/architecture.json"
-	},
-	"/assets/logos/rbi-logo-yellow-neg.png": {
-		"type": "image/png",
-		"etag": "\"1a8b1-CL6C228n6ErcE2k4FuOF6/RrMIs\"",
-		"mtime": "2026-08-08T12:55:15.325Z",
-		"size": 108721,
-		"path": "../public/assets/logos/rbi-logo-yellow-neg.png"
-	},
-	"/localization/releases/2026.08.07-001/de/api-demo.json": {
-		"type": "application/json",
-		"etag": "\"300-ohK0vABk3v3G2hy79PxDx9KmZwU\"",
-		"mtime": "2026-08-08T12:48:20.157Z",
-		"size": 768,
-		"path": "../public/localization/releases/2026.08.07-001/de/api-demo.json"
 	},
 	"/assets/logos/rbi-logo-mono-neg.png": {
 		"type": "image/png",
@@ -255,642 +220,19 @@ var public_assets_data_default = {
 		"size": 102946,
 		"path": "../public/assets/logos/rbi-logo-mono-pos.png"
 	},
-	"/localization/releases/2026.08.07-001/de/components.json": {
-		"type": "application/json",
-		"etag": "\"50da-ESOcr9LuDITDo2k/ymZADQuSHKg\"",
-		"mtime": "2026-08-08T12:48:20.161Z",
-		"size": 20698,
-		"path": "../public/localization/releases/2026.08.07-001/de/components.json"
-	},
-	"/localization/releases/2026.08.07-001/de/docs.json": {
-		"type": "application/json",
-		"etag": "\"223a-9V4xyQuTYF1CCMNKYdm20MYuS/E\"",
-		"mtime": "2026-08-08T12:48:20.164Z",
-		"size": 8762,
-		"path": "../public/localization/releases/2026.08.07-001/de/docs.json"
-	},
-	"/localization/releases/2026.08.07-001/de/common.json": {
-		"type": "application/json",
-		"etag": "\"8fa-CniZ2gra52ThoUNkAtm0m8hTzfA\"",
-		"mtime": "2026-08-08T12:48:20.161Z",
-		"size": 2298,
-		"path": "../public/localization/releases/2026.08.07-001/de/common.json"
-	},
-	"/localization/releases/2026.08.07-001/de/date-time.json": {
-		"type": "application/json",
-		"etag": "\"1c5-ljVE+B4cw9qNU1uvWfj11T7za8U\"",
-		"mtime": "2026-08-08T12:48:20.161Z",
-		"size": 453,
-		"path": "../public/localization/releases/2026.08.07-001/de/date-time.json"
-	},
-	"/localization/releases/2026.08.07-001/de/navigation.json": {
-		"type": "application/json",
-		"etag": "\"201-ov0KeVr6TqqebI55MPJ1xzBfm8Y\"",
-		"mtime": "2026-08-08T12:48:20.164Z",
-		"size": 513,
-		"path": "../public/localization/releases/2026.08.07-001/de/navigation.json"
-	},
-	"/localization/releases/2026.08.07-001/de/errors.json": {
-		"type": "application/json",
-		"etag": "\"2d5-SKb2Eb6wOCSmNVUzruEGSMwRYoE\"",
-		"mtime": "2026-08-08T12:48:20.164Z",
-		"size": 725,
-		"path": "../public/localization/releases/2026.08.07-001/de/errors.json"
-	},
-	"/localization/releases/2026.08.07-001/de/foundations.json": {
-		"type": "application/json",
-		"etag": "\"1e11-8ja/ahLc0LIGSvoqcTZvZwjBVcE\"",
-		"mtime": "2026-08-08T12:48:20.164Z",
-		"size": 7697,
-		"path": "../public/localization/releases/2026.08.07-001/de/foundations.json"
-	},
-	"/localization/releases/2026.08.07-001/de/patterns.json": {
-		"type": "application/json",
-		"etag": "\"28df-mCwilo8WoN3OdXyS5pOXgAqK6vU\"",
-		"mtime": "2026-08-08T12:48:20.164Z",
-		"size": 10463,
-		"path": "../public/localization/releases/2026.08.07-001/de/patterns.json"
-	},
-	"/localization/releases/2026.08.07-001/de/forms.json": {
-		"type": "application/json",
-		"etag": "\"1d3-0IRk3pjLCk7B27GEWn1VXs2n4CU\"",
-		"mtime": "2026-08-08T12:48:20.164Z",
-		"size": 467,
-		"path": "../public/localization/releases/2026.08.07-001/de/forms.json"
-	},
-	"/localization/releases/2026.08.07-001/de/overview.json": {
-		"type": "application/json",
-		"etag": "\"b52-i7YThjIau8nec6ClrZ9iasdZegw\"",
-		"mtime": "2026-08-08T12:48:20.164Z",
-		"size": 2898,
-		"path": "../public/localization/releases/2026.08.07-001/de/overview.json"
-	},
-	"/localization/releases/2026.08.07-001/de/ui-library.json": {
-		"type": "application/json",
-		"etag": "\"530-AxXXLAOaQWPoOR+OwRumrLyZl7g\"",
-		"mtime": "2026-08-08T12:48:20.164Z",
-		"size": 1328,
-		"path": "../public/localization/releases/2026.08.07-001/de/ui-library.json"
-	},
-	"/localization/releases/2026.08.07-001/bs/accessibility.json": {
-		"type": "application/json",
-		"etag": "\"200-Bx/CkyqFQzZqB8vbZP+T+MoO8zk\"",
-		"mtime": "2026-08-08T12:48:20.132Z",
-		"size": 512,
-		"path": "../public/localization/releases/2026.08.07-001/bs/accessibility.json"
-	},
-	"/localization/releases/2026.08.07-001/de/validation.json": {
-		"type": "application/json",
-		"etag": "\"1bf-/2OFNq4bZY2xwmi6/IHIixfi4Vc\"",
-		"mtime": "2026-08-08T12:48:20.164Z",
-		"size": 447,
-		"path": "../public/localization/releases/2026.08.07-001/de/validation.json"
-	},
-	"/localization/releases/2026.08.07-001/bs/admin.json": {
-		"type": "application/json",
-		"etag": "\"2d3c-9ckVKq70mfeqLERGfT6eggbkKKY\"",
-		"mtime": "2026-08-08T12:48:20.139Z",
-		"size": 11580,
-		"path": "../public/localization/releases/2026.08.07-001/bs/admin.json"
-	},
-	"/localization/releases/2026.08.07-001/bs/architecture.json": {
-		"type": "application/json",
-		"etag": "\"489b-/w/U9pAzUFRbqioElk/ofSSFGPo\"",
-		"mtime": "2026-08-08T12:48:20.140Z",
-		"size": 18587,
-		"path": "../public/localization/releases/2026.08.07-001/bs/architecture.json"
-	},
-	"/localization/releases/2026.08.07-001/bs/api-demo.json": {
-		"type": "application/json",
-		"etag": "\"31d-AQIEjLmZzwtutiPJC/OKRUdBLxg\"",
-		"mtime": "2026-08-08T12:48:20.140Z",
-		"size": 797,
-		"path": "../public/localization/releases/2026.08.07-001/bs/api-demo.json"
-	},
-	"/localization/releases/2026.08.07-001/de/admin.json": {
-		"type": "application/json",
-		"etag": "\"2ff3-OQ3AQXooT0rrpi9t8rDC43GpoM8\"",
-		"mtime": "2026-08-08T12:48:20.157Z",
-		"size": 12275,
-		"path": "../public/localization/releases/2026.08.07-001/de/admin.json"
-	},
-	"/localization/releases/2026.08.07-001/bs/common.json": {
-		"type": "application/json",
-		"etag": "\"87c-QQ6qedrCGWx5XHqeFlBmnxHXmPI\"",
-		"mtime": "2026-08-08T12:48:20.140Z",
-		"size": 2172,
-		"path": "../public/localization/releases/2026.08.07-001/bs/common.json"
-	},
-	"/localization/releases/2026.08.07-001/bs/components.json": {
-		"type": "application/json",
-		"etag": "\"4aae-ED5Sr4fTdquAxXVNLZwrscLd7Eo\"",
-		"mtime": "2026-08-08T12:48:20.140Z",
-		"size": 19118,
-		"path": "../public/localization/releases/2026.08.07-001/bs/components.json"
-	},
-	"/localization/releases/2026.08.07-001/bs/date-time.json": {
-		"type": "application/json",
-		"etag": "\"204-YYqYPFElz6l2E6k2pzOsuSkrtK8\"",
-		"mtime": "2026-08-08T12:48:20.140Z",
-		"size": 516,
-		"path": "../public/localization/releases/2026.08.07-001/bs/date-time.json"
-	},
-	"/localization/releases/2026.08.07-001/bs/errors.json": {
-		"type": "application/json",
-		"etag": "\"27f-18EZx4t/vreaz56/oC5tWoPEQqw\"",
-		"mtime": "2026-08-08T12:48:20.140Z",
-		"size": 639,
-		"path": "../public/localization/releases/2026.08.07-001/bs/errors.json"
-	},
-	"/localization/releases/2026.08.07-001/bs/docs.json": {
-		"type": "application/json",
-		"etag": "\"1ed0-Sy+8CL0TnU7VT7Xlsj5fgWvhkQg\"",
-		"mtime": "2026-08-08T12:48:20.140Z",
-		"size": 7888,
-		"path": "../public/localization/releases/2026.08.07-001/bs/docs.json"
-	},
-	"/localization/releases/2026.08.07-001/bs/forms.json": {
-		"type": "application/json",
-		"etag": "\"1d4-RBWOflJUz9VA5uQGA1hbeMtgBNk\"",
-		"mtime": "2026-08-08T12:48:20.148Z",
-		"size": 468,
-		"path": "../public/localization/releases/2026.08.07-001/bs/forms.json"
-	},
-	"/localization/releases/2026.08.07-001/bs/navigation.json": {
-		"type": "application/json",
-		"etag": "\"1ec-36X5U5bfhEz3IUFp0xipyHiJ8QM\"",
-		"mtime": "2026-08-08T12:48:20.151Z",
-		"size": 492,
-		"path": "../public/localization/releases/2026.08.07-001/bs/navigation.json"
-	},
-	"/localization/releases/2026.08.07-001/bs/foundations.json": {
-		"type": "application/json",
-		"etag": "\"1ca7-DUf38VjIYphJcNR65oO9mpKAuLs\"",
-		"mtime": "2026-08-08T12:48:20.149Z",
-		"size": 7335,
-		"path": "../public/localization/releases/2026.08.07-001/bs/foundations.json"
-	},
-	"/localization/releases/2026.08.07-001/bs/patterns.json": {
-		"type": "application/json",
-		"etag": "\"2774-Hb5s6rmW7NV79c2RPg0AwMCIGm0\"",
-		"mtime": "2026-08-08T12:48:20.154Z",
-		"size": 10100,
-		"path": "../public/localization/releases/2026.08.07-001/bs/patterns.json"
-	},
-	"/localization/releases/2026.08.07-001/bs/overview.json": {
-		"type": "application/json",
-		"etag": "\"ade-6bUtmHynxMC67wkY8OWE32eL1G0\"",
-		"mtime": "2026-08-08T12:48:20.152Z",
-		"size": 2782,
-		"path": "../public/localization/releases/2026.08.07-001/bs/overview.json"
-	},
-	"/localization/releases/2026.08.07-001/bs/validation.json": {
-		"type": "application/json",
-		"etag": "\"1a6-6Zcrh6WSVizM9wLueKIC42nu5Eo\"",
-		"mtime": "2026-08-08T12:48:20.155Z",
-		"size": 422,
-		"path": "../public/localization/releases/2026.08.07-001/bs/validation.json"
-	},
-	"/localization/releases/2026.08.07-001/en/accessibility.json": {
-		"type": "application/json",
-		"etag": "\"1e3-hUhZYgI3xW3i/zTvUS17XUC9Kj0\"",
-		"mtime": "2026-08-08T12:48:20.172Z",
-		"size": 483,
-		"path": "../public/localization/releases/2026.08.07-001/en/accessibility.json"
-	},
-	"/localization/releases/2026.08.07-001/bs/ui-library.json": {
-		"type": "application/json",
-		"etag": "\"4f0-HITgrhbHPDiOzBlmydMhkbSSFeA\"",
-		"mtime": "2026-08-08T12:48:20.155Z",
-		"size": 1264,
-		"path": "../public/localization/releases/2026.08.07-001/bs/ui-library.json"
-	},
-	"/localization/releases/2026.08.07-001/en/api-demo.json": {
-		"type": "application/json",
-		"etag": "\"2fe-dDLAgN4/Ii8WIJBT8qtNtpiC5Vs\"",
-		"mtime": "2026-08-08T12:48:20.172Z",
-		"size": 766,
-		"path": "../public/localization/releases/2026.08.07-001/en/api-demo.json"
-	},
-	"/localization/releases/2026.08.07-001/en/admin.json": {
-		"type": "application/json",
-		"etag": "\"2bfc-Eba76dGy1PUFBo3CK6ue44n2xPw\"",
-		"mtime": "2026-08-08T12:48:20.172Z",
-		"size": 11260,
-		"path": "../public/localization/releases/2026.08.07-001/en/admin.json"
-	},
-	"/localization/releases/2026.08.07-001/en/architecture.json": {
-		"type": "application/json",
-		"etag": "\"45b0-4RwwE1y/UWNrf1WyUmjMfxcOEsc\"",
-		"mtime": "2026-08-08T12:48:20.172Z",
-		"size": 17840,
-		"path": "../public/localization/releases/2026.08.07-001/en/architecture.json"
-	},
-	"/localization/releases/2026.08.07-001/en/common.json": {
-		"type": "application/json",
-		"etag": "\"844-OuoJeELj3h3mQ8MRm3TO8dsPs+c\"",
-		"mtime": "2026-08-08T12:48:20.172Z",
-		"size": 2116,
-		"path": "../public/localization/releases/2026.08.07-001/en/common.json"
-	},
-	"/localization/releases/2026.08.07-001/en/date-time.json": {
-		"type": "application/json",
-		"etag": "\"1bd-PgkIsYDNYmoa0J6K6SkyEvQkLYM\"",
-		"mtime": "2026-08-08T12:48:20.178Z",
-		"size": 445,
-		"path": "../public/localization/releases/2026.08.07-001/en/date-time.json"
-	},
-	"/localization/releases/2026.08.07-001/en/components.json": {
-		"type": "application/json",
-		"etag": "\"4814-k6BrvANWavK9eOm5jRbYeC5SJeU\"",
-		"mtime": "2026-08-08T12:48:20.178Z",
-		"size": 18452,
-		"path": "../public/localization/releases/2026.08.07-001/en/components.json"
-	},
-	"/localization/releases/2026.08.07-001/en/docs.json": {
-		"type": "application/json",
-		"etag": "\"1da7-KnFvwU6kr1T2UksFpGE2nJjA0G4\"",
-		"mtime": "2026-08-08T12:48:20.178Z",
-		"size": 7591,
-		"path": "../public/localization/releases/2026.08.07-001/en/docs.json"
-	},
-	"/localization/releases/2026.08.07-001/en/errors.json": {
-		"type": "application/json",
-		"etag": "\"298-RUO5zkotdWPSLfV6XLItPHHUZrM\"",
-		"mtime": "2026-08-08T12:48:20.180Z",
-		"size": 664,
-		"path": "../public/localization/releases/2026.08.07-001/en/errors.json"
-	},
-	"/localization/releases/2026.08.07-001/en/forms.json": {
-		"type": "application/json",
-		"etag": "\"1ce-NcJF29EVVzOd6ocuNAU4JMWNsjk\"",
-		"mtime": "2026-08-08T12:48:20.180Z",
-		"size": 462,
-		"path": "../public/localization/releases/2026.08.07-001/en/forms.json"
-	},
-	"/localization/releases/2026.08.07-001/en/foundations.json": {
-		"type": "application/json",
-		"etag": "\"1bf6-2hnaA2bQ4nKqp/JUCQtFRdeU4jo\"",
-		"mtime": "2026-08-08T12:48:20.180Z",
-		"size": 7158,
-		"path": "../public/localization/releases/2026.08.07-001/en/foundations.json"
-	},
-	"/localization/releases/2026.08.07-001/en/navigation.json": {
-		"type": "application/json",
-		"etag": "\"1eb-kH7XoxSLFZjZdnZWkEhOj09JW/M\"",
-		"mtime": "2026-08-08T12:48:20.180Z",
-		"size": 491,
-		"path": "../public/localization/releases/2026.08.07-001/en/navigation.json"
-	},
-	"/localization/releases/2026.08.07-001/en/overview.json": {
-		"type": "application/json",
-		"etag": "\"a54-7Dp1SU6GdYKS/QMI9rrPAoxIvwI\"",
-		"mtime": "2026-08-08T12:48:20.180Z",
-		"size": 2644,
-		"path": "../public/localization/releases/2026.08.07-001/en/overview.json"
-	},
-	"/localization/releases/2026.08.07-001/en/patterns.json": {
-		"type": "application/json",
-		"etag": "\"2519-vA6dfYpxSt2UhF5ehlCXZh4f+Hw\"",
-		"mtime": "2026-08-08T12:48:20.184Z",
-		"size": 9497,
-		"path": "../public/localization/releases/2026.08.07-001/en/patterns.json"
-	},
-	"/localization/releases/2026.08.07-001/en/ui-library.json": {
-		"type": "application/json",
-		"etag": "\"4d2-6ed4jXePT5Vwn9314/ifbZznLqo\"",
-		"mtime": "2026-08-08T12:48:20.184Z",
-		"size": 1234,
-		"path": "../public/localization/releases/2026.08.07-001/en/ui-library.json"
-	},
-	"/localization/releases/2026.08.07-001/en/validation.json": {
-		"type": "application/json",
-		"etag": "\"18e-/fU3CEYp2pOxYJoVWHn4pw4jZ9M\"",
-		"mtime": "2026-08-08T12:48:20.184Z",
-		"size": 398,
-		"path": "../public/localization/releases/2026.08.07-001/en/validation.json"
-	},
-	"/localization/releases/2026.08.08-002/bs/accessibility.json": {
-		"type": "application/json",
-		"etag": "\"200-Bx/CkyqFQzZqB8vbZP+T+MoO8zk\"",
-		"mtime": "2026-08-08T12:48:20.236Z",
-		"size": 512,
-		"path": "../public/localization/releases/2026.08.08-002/bs/accessibility.json"
-	},
-	"/localization/releases/2026.08.08-002/bs/admin.json": {
-		"type": "application/json",
-		"etag": "\"2d76-uCsMyI1vawu9pG6YM3tFAATCCdw\"",
-		"mtime": "2026-08-08T12:48:20.237Z",
-		"size": 11638,
-		"path": "../public/localization/releases/2026.08.08-002/bs/admin.json"
-	},
-	"/localization/releases/2026.08.08-002/bs/architecture.json": {
-		"type": "application/json",
-		"etag": "\"4878-rOR1wlfhe1iRtFEi+QypWxlwP4c\"",
-		"mtime": "2026-08-08T12:48:20.238Z",
-		"size": 18552,
-		"path": "../public/localization/releases/2026.08.08-002/bs/architecture.json"
-	},
-	"/localization/releases/2026.08.08-002/bs/api-demo.json": {
-		"type": "application/json",
-		"etag": "\"31d-AQIEjLmZzwtutiPJC/OKRUdBLxg\"",
-		"mtime": "2026-08-08T12:48:20.238Z",
-		"size": 797,
-		"path": "../public/localization/releases/2026.08.08-002/bs/api-demo.json"
-	},
-	"/localization/releases/2026.08.08-002/bs/common.json": {
-		"type": "application/json",
-		"etag": "\"87c-QQ6qedrCGWx5XHqeFlBmnxHXmPI\"",
-		"mtime": "2026-08-08T12:48:20.241Z",
-		"size": 2172,
-		"path": "../public/localization/releases/2026.08.08-002/bs/common.json"
-	},
-	"/localization/releases/2026.08.08-002/bs/errors.json": {
-		"type": "application/json",
-		"etag": "\"27f-18EZx4t/vreaz56/oC5tWoPEQqw\"",
-		"mtime": "2026-08-08T12:48:20.242Z",
-		"size": 639,
-		"path": "../public/localization/releases/2026.08.08-002/bs/errors.json"
-	},
-	"/localization/releases/2026.08.08-002/bs/date-time.json": {
-		"type": "application/json",
-		"etag": "\"204-YYqYPFElz6l2E6k2pzOsuSkrtK8\"",
-		"mtime": "2026-08-08T12:48:20.242Z",
-		"size": 516,
-		"path": "../public/localization/releases/2026.08.08-002/bs/date-time.json"
-	},
-	"/localization/releases/2026.08.08-002/bs/components.json": {
-		"type": "application/json",
-		"etag": "\"49d5-saVfgRVQt3TFFr/FN30/w0mPcm4\"",
-		"mtime": "2026-08-08T12:48:20.242Z",
-		"size": 18901,
-		"path": "../public/localization/releases/2026.08.08-002/bs/components.json"
-	},
-	"/localization/releases/2026.08.08-002/bs/foundations.json": {
-		"type": "application/json",
-		"etag": "\"1c9b-D46F3jFwXLHDdX1FEpayNfKMYIA\"",
-		"mtime": "2026-08-08T12:48:20.244Z",
-		"size": 7323,
-		"path": "../public/localization/releases/2026.08.08-002/bs/foundations.json"
-	},
-	"/localization/releases/2026.08.08-002/bs/forms.json": {
-		"type": "application/json",
-		"etag": "\"1d4-RBWOflJUz9VA5uQGA1hbeMtgBNk\"",
-		"mtime": "2026-08-08T12:48:20.242Z",
-		"size": 468,
-		"path": "../public/localization/releases/2026.08.08-002/bs/forms.json"
-	},
-	"/localization/releases/2026.08.08-002/bs/navigation.json": {
-		"type": "application/json",
-		"etag": "\"1ce-kiZ12VgTCeX/gaL/eC05wxvF/3A\"",
-		"mtime": "2026-08-08T12:48:20.244Z",
-		"size": 462,
-		"path": "../public/localization/releases/2026.08.08-002/bs/navigation.json"
-	},
-	"/localization/releases/2026.08.08-002/bs/ui-library.json": {
-		"type": "application/json",
-		"etag": "\"4f0-HITgrhbHPDiOzBlmydMhkbSSFeA\"",
-		"mtime": "2026-08-08T12:48:20.248Z",
-		"size": 1264,
-		"path": "../public/localization/releases/2026.08.08-002/bs/ui-library.json"
-	},
-	"/localization/releases/2026.08.08-002/bs/patterns.json": {
-		"type": "application/json",
-		"etag": "\"2774-Hb5s6rmW7NV79c2RPg0AwMCIGm0\"",
-		"mtime": "2026-08-08T12:48:20.244Z",
-		"size": 10100,
-		"path": "../public/localization/releases/2026.08.08-002/bs/patterns.json"
-	},
-	"/localization/releases/2026.08.08-002/bs/validation.json": {
-		"type": "application/json",
-		"etag": "\"1a6-6Zcrh6WSVizM9wLueKIC42nu5Eo\"",
-		"mtime": "2026-08-08T12:48:20.249Z",
-		"size": 422,
-		"path": "../public/localization/releases/2026.08.08-002/bs/validation.json"
-	},
-	"/localization/releases/2026.08.08-002/en/accessibility.json": {
-		"type": "application/json",
-		"etag": "\"1e3-hUhZYgI3xW3i/zTvUS17XUC9Kj0\"",
-		"mtime": "2026-08-08T12:48:20.260Z",
-		"size": 483,
-		"path": "../public/localization/releases/2026.08.08-002/en/accessibility.json"
-	},
-	"/localization/releases/2026.08.08-002/bs/overview.json": {
-		"type": "application/json",
-		"etag": "\"480-OWXLbLg6jQ3osooiNhxxbUPJN0c\"",
-		"mtime": "2026-08-08T12:48:20.244Z",
-		"size": 1152,
-		"path": "../public/localization/releases/2026.08.08-002/bs/overview.json"
-	},
-	"/localization/releases/2026.08.08-002/en/admin.json": {
-		"type": "application/json",
-		"etag": "\"2c34-7r5OyTIZL4nFqYoELYuwgUzLSlQ\"",
-		"mtime": "2026-08-08T12:48:20.260Z",
-		"size": 11316,
-		"path": "../public/localization/releases/2026.08.08-002/en/admin.json"
-	},
-	"/localization/releases/2026.08.08-002/en/api-demo.json": {
-		"type": "application/json",
-		"etag": "\"2fe-dDLAgN4/Ii8WIJBT8qtNtpiC5Vs\"",
-		"mtime": "2026-08-08T12:48:20.260Z",
-		"size": 766,
-		"path": "../public/localization/releases/2026.08.08-002/en/api-demo.json"
-	},
-	"/localization/releases/2026.08.08-002/en/architecture.json": {
-		"type": "application/json",
-		"etag": "\"46ee-5rH/vahpqhTmFQ9WEFwMPNaRWGU\"",
-		"mtime": "2026-08-08T12:48:20.260Z",
-		"size": 18158,
-		"path": "../public/localization/releases/2026.08.08-002/en/architecture.json"
-	},
-	"/localization/releases/2026.08.08-002/en/common.json": {
-		"type": "application/json",
-		"etag": "\"844-OuoJeELj3h3mQ8MRm3TO8dsPs+c\"",
-		"mtime": "2026-08-08T12:48:20.260Z",
-		"size": 2116,
-		"path": "../public/localization/releases/2026.08.08-002/en/common.json"
-	},
-	"/localization/releases/2026.08.08-002/en/date-time.json": {
-		"type": "application/json",
-		"etag": "\"1bd-PgkIsYDNYmoa0J6K6SkyEvQkLYM\"",
-		"mtime": "2026-08-08T12:48:20.260Z",
-		"size": 445,
-		"path": "../public/localization/releases/2026.08.08-002/en/date-time.json"
-	},
-	"/localization/releases/2026.08.08-002/en/components.json": {
-		"type": "application/json",
-		"etag": "\"4757-6Fgplb4+B5bGeFozoXtY/FLxT1A\"",
-		"mtime": "2026-08-08T12:48:20.260Z",
-		"size": 18263,
-		"path": "../public/localization/releases/2026.08.08-002/en/components.json"
-	},
-	"/localization/releases/2026.08.08-002/en/errors.json": {
-		"type": "application/json",
-		"etag": "\"298-RUO5zkotdWPSLfV6XLItPHHUZrM\"",
-		"mtime": "2026-08-08T12:48:20.260Z",
-		"size": 664,
-		"path": "../public/localization/releases/2026.08.08-002/en/errors.json"
-	},
-	"/localization/releases/2026.08.08-002/en/foundations.json": {
-		"type": "application/json",
-		"etag": "\"1bea-j3fpT2nL21NYQGWPEIrT+LuzKVM\"",
-		"mtime": "2026-08-08T12:48:20.260Z",
-		"size": 7146,
-		"path": "../public/localization/releases/2026.08.08-002/en/foundations.json"
-	},
-	"/localization/releases/2026.08.08-002/en/forms.json": {
-		"type": "application/json",
-		"etag": "\"1ce-NcJF29EVVzOd6ocuNAU4JMWNsjk\"",
-		"mtime": "2026-08-08T12:48:20.260Z",
-		"size": 462,
-		"path": "../public/localization/releases/2026.08.08-002/en/forms.json"
-	},
-	"/localization/releases/2026.08.08-002/en/navigation.json": {
-		"type": "application/json",
-		"etag": "\"1cd-kw9E7U/SgozcqUOtevXLG5mLq68\"",
-		"mtime": "2026-08-08T12:48:20.260Z",
-		"size": 461,
-		"path": "../public/localization/releases/2026.08.08-002/en/navigation.json"
-	},
-	"/localization/releases/2026.08.08-002/en/overview.json": {
-		"type": "application/json",
-		"etag": "\"480-Vo3AFqh7pJUCHEDWGHDW8Fq7P9w\"",
-		"mtime": "2026-08-08T12:48:20.275Z",
-		"size": 1152,
-		"path": "../public/localization/releases/2026.08.08-002/en/overview.json"
-	},
-	"/localization/releases/2026.08.08-002/en/patterns.json": {
-		"type": "application/json",
-		"etag": "\"2519-vA6dfYpxSt2UhF5ehlCXZh4f+Hw\"",
-		"mtime": "2026-08-08T12:48:20.275Z",
-		"size": 9497,
-		"path": "../public/localization/releases/2026.08.08-002/en/patterns.json"
-	},
-	"/localization/releases/2026.08.08-002/en/ui-library.json": {
-		"type": "application/json",
-		"etag": "\"4d2-6ed4jXePT5Vwn9314/ifbZznLqo\"",
-		"mtime": "2026-08-08T12:48:20.275Z",
-		"size": 1234,
-		"path": "../public/localization/releases/2026.08.08-002/en/ui-library.json"
-	},
-	"/localization/releases/2026.08.08-002/de/accessibility.json": {
-		"type": "application/json",
-		"etag": "\"205-Qs3u9WJJ34TcDEGc8zLh4xCyHSQ\"",
-		"mtime": "2026-08-08T12:48:20.250Z",
-		"size": 517,
-		"path": "../public/localization/releases/2026.08.08-002/de/accessibility.json"
-	},
-	"/localization/releases/2026.08.08-002/en/validation.json": {
-		"type": "application/json",
-		"etag": "\"18e-/fU3CEYp2pOxYJoVWHn4pw4jZ9M\"",
-		"mtime": "2026-08-08T12:48:20.275Z",
-		"size": 398,
-		"path": "../public/localization/releases/2026.08.08-002/en/validation.json"
-	},
-	"/localization/releases/2026.08.08-002/de/admin.json": {
-		"type": "application/json",
-		"etag": "\"302b-Y7Jea7UOXrjKqXWWN4wFZj9cY1w\"",
-		"mtime": "2026-08-08T12:48:20.251Z",
-		"size": 12331,
-		"path": "../public/localization/releases/2026.08.08-002/de/admin.json"
-	},
-	"/localization/releases/2026.08.08-002/de/api-demo.json": {
-		"type": "application/json",
-		"etag": "\"300-ohK0vABk3v3G2hy79PxDx9KmZwU\"",
-		"mtime": "2026-08-08T12:48:20.251Z",
-		"size": 768,
-		"path": "../public/localization/releases/2026.08.08-002/de/api-demo.json"
-	},
-	"/localization/releases/2026.08.08-002/de/architecture.json": {
-		"type": "application/json",
-		"etag": "\"4bf2-O4aKoYdlnv2jbQF5duIC06kErMo\"",
-		"mtime": "2026-08-08T12:48:20.251Z",
-		"size": 19442,
-		"path": "../public/localization/releases/2026.08.08-002/de/architecture.json"
-	},
-	"/localization/releases/2026.08.08-002/de/common.json": {
-		"type": "application/json",
-		"etag": "\"8fa-CniZ2gra52ThoUNkAtm0m8hTzfA\"",
-		"mtime": "2026-08-08T12:48:20.255Z",
-		"size": 2298,
-		"path": "../public/localization/releases/2026.08.08-002/de/common.json"
-	},
-	"/localization/releases/2026.08.08-002/de/components.json": {
-		"type": "application/json",
-		"etag": "\"4fe5-5KpuUT0avQzHvtJNPJmT2h32lRs\"",
-		"mtime": "2026-08-08T12:48:20.255Z",
-		"size": 20453,
-		"path": "../public/localization/releases/2026.08.08-002/de/components.json"
-	},
-	"/localization/releases/2026.08.08-002/de/date-time.json": {
-		"type": "application/json",
-		"etag": "\"1c5-ljVE+B4cw9qNU1uvWfj11T7za8U\"",
-		"mtime": "2026-08-08T12:48:20.255Z",
-		"size": 453,
-		"path": "../public/localization/releases/2026.08.08-002/de/date-time.json"
-	},
-	"/localization/releases/2026.08.08-002/de/errors.json": {
-		"type": "application/json",
-		"etag": "\"2d5-SKb2Eb6wOCSmNVUzruEGSMwRYoE\"",
-		"mtime": "2026-08-08T12:48:20.255Z",
-		"size": 725,
-		"path": "../public/localization/releases/2026.08.08-002/de/errors.json"
-	},
-	"/localization/releases/2026.08.08-002/de/forms.json": {
-		"type": "application/json",
-		"etag": "\"1d3-0IRk3pjLCk7B27GEWn1VXs2n4CU\"",
-		"mtime": "2026-08-08T12:48:20.255Z",
-		"size": 467,
-		"path": "../public/localization/releases/2026.08.08-002/de/forms.json"
-	},
-	"/localization/releases/2026.08.08-002/de/foundations.json": {
-		"type": "application/json",
-		"etag": "\"1e05-EZqpZYEoseLwbVUSkcSC3I/Qs/Q\"",
-		"mtime": "2026-08-08T12:48:20.255Z",
-		"size": 7685,
-		"path": "../public/localization/releases/2026.08.08-002/de/foundations.json"
-	},
-	"/localization/releases/2026.08.08-002/de/overview.json": {
-		"type": "application/json",
-		"etag": "\"4a6-Z1YEN7vY7MZZ/Eh8YVx6VnvBZ8Q\"",
-		"mtime": "2026-08-08T12:48:20.260Z",
-		"size": 1190,
-		"path": "../public/localization/releases/2026.08.08-002/de/overview.json"
-	},
-	"/localization/releases/2026.08.08-002/de/navigation.json": {
-		"type": "application/json",
-		"etag": "\"1e3-GPZ+ol9paFwBJ4w5xow7XVp1iRo\"",
-		"mtime": "2026-08-08T12:48:20.255Z",
-		"size": 483,
-		"path": "../public/localization/releases/2026.08.08-002/de/navigation.json"
-	},
-	"/localization/releases/2026.08.08-002/de/ui-library.json": {
-		"type": "application/json",
-		"etag": "\"530-AxXXLAOaQWPoOR+OwRumrLyZl7g\"",
-		"mtime": "2026-08-08T12:48:20.260Z",
-		"size": 1328,
-		"path": "../public/localization/releases/2026.08.08-002/de/ui-library.json"
-	},
-	"/localization/releases/2026.08.08-002/de/patterns.json": {
-		"type": "application/json",
-		"etag": "\"28df-mCwilo8WoN3OdXyS5pOXgAqK6vU\"",
-		"mtime": "2026-08-08T12:48:20.260Z",
-		"size": 10463,
-		"path": "../public/localization/releases/2026.08.08-002/de/patterns.json"
-	},
-	"/localization/releases/2026.08.06-001/bs/admin.json": {
-		"type": "application/json",
-		"etag": "\"2d3c-9ckVKq70mfeqLERGfT6eggbkKKY\"",
-		"mtime": "2026-08-08T12:48:20.086Z",
-		"size": 11580,
-		"path": "../public/localization/releases/2026.08.06-001/bs/admin.json"
-	},
-	"/localization/releases/2026.08.08-002/de/validation.json": {
-		"type": "application/json",
-		"etag": "\"1bf-/2OFNq4bZY2xwmi6/IHIixfi4Vc\"",
-		"mtime": "2026-08-08T12:48:20.260Z",
-		"size": 447,
-		"path": "../public/localization/releases/2026.08.08-002/de/validation.json"
+	"/assets/logos/rbi-logo-yellow-neg.png": {
+		"type": "image/png",
+		"etag": "\"1a8b1-CL6C228n6ErcE2k4FuOF6/RrMIs\"",
+		"mtime": "2026-08-08T12:55:15.325Z",
+		"size": 108721,
+		"path": "../public/assets/logos/rbi-logo-yellow-neg.png"
+	},
+	"/localization/manifests/development.json": {
+		"type": "application/json",
+		"etag": "\"33c-pgkCOtiIKVpI1k9rOKZN5pmM1ts\"",
+		"mtime": "2026-08-09T16:50:56.887Z",
+		"size": 828,
+		"path": "../public/localization/manifests/development.json"
 	},
 	"/localization/releases/2026.08.06-001/bs/accessibility.json": {
 		"type": "application/json",
@@ -898,6 +240,13 @@ var public_assets_data_default = {
 		"mtime": "2026-08-08T12:48:20.085Z",
 		"size": 512,
 		"path": "../public/localization/releases/2026.08.06-001/bs/accessibility.json"
+	},
+	"/localization/releases/2026.08.06-001/bs/admin.json": {
+		"type": "application/json",
+		"etag": "\"2d3c-9ckVKq70mfeqLERGfT6eggbkKKY\"",
+		"mtime": "2026-08-08T12:48:20.086Z",
+		"size": 11580,
+		"path": "../public/localization/releases/2026.08.06-001/bs/admin.json"
 	},
 	"/localization/releases/2026.08.06-001/bs/architecture.json": {
 		"type": "application/json",
@@ -920,26 +269,12 @@ var public_assets_data_default = {
 		"size": 2172,
 		"path": "../public/localization/releases/2026.08.06-001/bs/common.json"
 	},
-	"/localization/releases/2026.08.06-001/bs/docs.json": {
-		"type": "application/json",
-		"etag": "\"4-PJV1NTRWRdznGQuF6xCznalrJRg\"",
-		"mtime": "2026-08-08T12:48:20.088Z",
-		"size": 4,
-		"path": "../public/localization/releases/2026.08.06-001/bs/docs.json"
-	},
 	"/localization/releases/2026.08.06-001/bs/components.json": {
 		"type": "application/json",
 		"etag": "\"4aae-ED5Sr4fTdquAxXVNLZwrscLd7Eo\"",
 		"mtime": "2026-08-08T12:48:20.088Z",
 		"size": 19118,
 		"path": "../public/localization/releases/2026.08.06-001/bs/components.json"
-	},
-	"/localization/releases/2026.08.06-001/bs/errors.json": {
-		"type": "application/json",
-		"etag": "\"27f-18EZx4t/vreaz56/oC5tWoPEQqw\"",
-		"mtime": "2026-08-08T12:48:20.088Z",
-		"size": 639,
-		"path": "../public/localization/releases/2026.08.06-001/bs/errors.json"
 	},
 	"/localization/releases/2026.08.06-001/bs/date-time.json": {
 		"type": "application/json",
@@ -948,12 +283,12 @@ var public_assets_data_default = {
 		"size": 516,
 		"path": "../public/localization/releases/2026.08.06-001/bs/date-time.json"
 	},
-	"/localization/releases/2026.08.06-001/bs/navigation.json": {
+	"/localization/releases/2026.08.06-001/bs/docs.json": {
 		"type": "application/json",
-		"etag": "\"1ec-36X5U5bfhEz3IUFp0xipyHiJ8QM\"",
+		"etag": "\"4-PJV1NTRWRdznGQuF6xCznalrJRg\"",
 		"mtime": "2026-08-08T12:48:20.088Z",
-		"size": 492,
-		"path": "../public/localization/releases/2026.08.06-001/bs/navigation.json"
+		"size": 4,
+		"path": "../public/localization/releases/2026.08.06-001/bs/docs.json"
 	},
 	"/localization/releases/2026.08.06-001/bs/forms.json": {
 		"type": "application/json",
@@ -962,6 +297,13 @@ var public_assets_data_default = {
 		"size": 468,
 		"path": "../public/localization/releases/2026.08.06-001/bs/forms.json"
 	},
+	"/localization/releases/2026.08.06-001/bs/errors.json": {
+		"type": "application/json",
+		"etag": "\"27f-18EZx4t/vreaz56/oC5tWoPEQqw\"",
+		"mtime": "2026-08-08T12:48:20.088Z",
+		"size": 639,
+		"path": "../public/localization/releases/2026.08.06-001/bs/errors.json"
+	},
 	"/localization/releases/2026.08.06-001/bs/foundations.json": {
 		"type": "application/json",
 		"etag": "\"1ca7-DUf38VjIYphJcNR65oO9mpKAuLs\"",
@@ -969,19 +311,12 @@ var public_assets_data_default = {
 		"size": 7335,
 		"path": "../public/localization/releases/2026.08.06-001/bs/foundations.json"
 	},
-	"/localization/releases/2026.08.06-001/bs/ui-library.json": {
+	"/localization/releases/2026.08.06-001/bs/navigation.json": {
 		"type": "application/json",
-		"etag": "\"4f0-HITgrhbHPDiOzBlmydMhkbSSFeA\"",
+		"etag": "\"1ec-36X5U5bfhEz3IUFp0xipyHiJ8QM\"",
 		"mtime": "2026-08-08T12:48:20.088Z",
-		"size": 1264,
-		"path": "../public/localization/releases/2026.08.06-001/bs/ui-library.json"
-	},
-	"/localization/releases/2026.08.06-001/bs/patterns.json": {
-		"type": "application/json",
-		"etag": "\"2774-Hb5s6rmW7NV79c2RPg0AwMCIGm0\"",
-		"mtime": "2026-08-08T12:48:20.088Z",
-		"size": 10100,
-		"path": "../public/localization/releases/2026.08.06-001/bs/patterns.json"
+		"size": 492,
+		"path": "../public/localization/releases/2026.08.06-001/bs/navigation.json"
 	},
 	"/localization/releases/2026.08.06-001/bs/overview.json": {
 		"type": "application/json",
@@ -990,6 +325,13 @@ var public_assets_data_default = {
 		"size": 2782,
 		"path": "../public/localization/releases/2026.08.06-001/bs/overview.json"
 	},
+	"/localization/releases/2026.08.06-001/bs/patterns.json": {
+		"type": "application/json",
+		"etag": "\"2774-Hb5s6rmW7NV79c2RPg0AwMCIGm0\"",
+		"mtime": "2026-08-08T12:48:20.088Z",
+		"size": 10100,
+		"path": "../public/localization/releases/2026.08.06-001/bs/patterns.json"
+	},
 	"/localization/releases/2026.08.06-001/bs/validation.json": {
 		"type": "application/json",
 		"etag": "\"1a6-6Zcrh6WSVizM9wLueKIC42nu5Eo\"",
@@ -997,117 +339,12 @@ var public_assets_data_default = {
 		"size": 422,
 		"path": "../public/localization/releases/2026.08.06-001/bs/validation.json"
 	},
-	"/localization/releases/2026.08.06-001/de/accessibility.json": {
+	"/localization/releases/2026.08.06-001/bs/ui-library.json": {
 		"type": "application/json",
-		"etag": "\"205-Qs3u9WJJ34TcDEGc8zLh4xCyHSQ\"",
+		"etag": "\"4f0-HITgrhbHPDiOzBlmydMhkbSSFeA\"",
 		"mtime": "2026-08-08T12:48:20.088Z",
-		"size": 517,
-		"path": "../public/localization/releases/2026.08.06-001/de/accessibility.json"
-	},
-	"/localization/releases/2026.08.06-001/de/admin.json": {
-		"type": "application/json",
-		"etag": "\"2ff3-OQ3AQXooT0rrpi9t8rDC43GpoM8\"",
-		"mtime": "2026-08-08T12:48:20.088Z",
-		"size": 12275,
-		"path": "../public/localization/releases/2026.08.06-001/de/admin.json"
-	},
-	"/localization/releases/2026.08.06-001/de/architecture.json": {
-		"type": "application/json",
-		"etag": "\"4d2b-u+tCXFdeIfi58riuPvJzCrO+Mow\"",
-		"mtime": "2026-08-08T12:48:20.105Z",
-		"size": 19755,
-		"path": "../public/localization/releases/2026.08.06-001/de/architecture.json"
-	},
-	"/localization/releases/2026.08.06-001/de/api-demo.json": {
-		"type": "application/json",
-		"etag": "\"300-ohK0vABk3v3G2hy79PxDx9KmZwU\"",
-		"mtime": "2026-08-08T12:48:20.101Z",
-		"size": 768,
-		"path": "../public/localization/releases/2026.08.06-001/de/api-demo.json"
-	},
-	"/localization/releases/2026.08.06-001/de/common.json": {
-		"type": "application/json",
-		"etag": "\"8fa-CniZ2gra52ThoUNkAtm0m8hTzfA\"",
-		"mtime": "2026-08-08T12:48:20.106Z",
-		"size": 2298,
-		"path": "../public/localization/releases/2026.08.06-001/de/common.json"
-	},
-	"/localization/releases/2026.08.06-001/de/components.json": {
-		"type": "application/json",
-		"etag": "\"50da-ESOcr9LuDITDo2k/ymZADQuSHKg\"",
-		"mtime": "2026-08-08T12:48:20.106Z",
-		"size": 20698,
-		"path": "../public/localization/releases/2026.08.06-001/de/components.json"
-	},
-	"/localization/releases/2026.08.06-001/de/docs.json": {
-		"type": "application/json",
-		"etag": "\"4-PJV1NTRWRdznGQuF6xCznalrJRg\"",
-		"mtime": "2026-08-08T12:48:20.106Z",
-		"size": 4,
-		"path": "../public/localization/releases/2026.08.06-001/de/docs.json"
-	},
-	"/localization/releases/2026.08.06-001/de/date-time.json": {
-		"type": "application/json",
-		"etag": "\"1c5-ljVE+B4cw9qNU1uvWfj11T7za8U\"",
-		"mtime": "2026-08-08T12:48:20.106Z",
-		"size": 453,
-		"path": "../public/localization/releases/2026.08.06-001/de/date-time.json"
-	},
-	"/localization/releases/2026.08.06-001/de/errors.json": {
-		"type": "application/json",
-		"etag": "\"2d5-SKb2Eb6wOCSmNVUzruEGSMwRYoE\"",
-		"mtime": "2026-08-08T12:48:20.106Z",
-		"size": 725,
-		"path": "../public/localization/releases/2026.08.06-001/de/errors.json"
-	},
-	"/localization/releases/2026.08.06-001/de/forms.json": {
-		"type": "application/json",
-		"etag": "\"1d3-0IRk3pjLCk7B27GEWn1VXs2n4CU\"",
-		"mtime": "2026-08-08T12:48:20.106Z",
-		"size": 467,
-		"path": "../public/localization/releases/2026.08.06-001/de/forms.json"
-	},
-	"/localization/releases/2026.08.06-001/de/foundations.json": {
-		"type": "application/json",
-		"etag": "\"1e11-8ja/ahLc0LIGSvoqcTZvZwjBVcE\"",
-		"mtime": "2026-08-08T12:48:20.106Z",
-		"size": 7697,
-		"path": "../public/localization/releases/2026.08.06-001/de/foundations.json"
-	},
-	"/localization/releases/2026.08.06-001/de/overview.json": {
-		"type": "application/json",
-		"etag": "\"b52-i7YThjIau8nec6ClrZ9iasdZegw\"",
-		"mtime": "2026-08-08T12:48:20.106Z",
-		"size": 2898,
-		"path": "../public/localization/releases/2026.08.06-001/de/overview.json"
-	},
-	"/localization/releases/2026.08.06-001/de/navigation.json": {
-		"type": "application/json",
-		"etag": "\"201-ov0KeVr6TqqebI55MPJ1xzBfm8Y\"",
-		"mtime": "2026-08-08T12:48:20.106Z",
-		"size": 513,
-		"path": "../public/localization/releases/2026.08.06-001/de/navigation.json"
-	},
-	"/localization/releases/2026.08.06-001/de/patterns.json": {
-		"type": "application/json",
-		"etag": "\"28df-mCwilo8WoN3OdXyS5pOXgAqK6vU\"",
-		"mtime": "2026-08-08T12:48:20.117Z",
-		"size": 10463,
-		"path": "../public/localization/releases/2026.08.06-001/de/patterns.json"
-	},
-	"/localization/releases/2026.08.06-001/de/validation.json": {
-		"type": "application/json",
-		"etag": "\"1bf-/2OFNq4bZY2xwmi6/IHIixfi4Vc\"",
-		"mtime": "2026-08-08T12:48:20.117Z",
-		"size": 447,
-		"path": "../public/localization/releases/2026.08.06-001/de/validation.json"
-	},
-	"/localization/releases/2026.08.06-001/de/ui-library.json": {
-		"type": "application/json",
-		"etag": "\"530-AxXXLAOaQWPoOR+OwRumrLyZl7g\"",
-		"mtime": "2026-08-08T12:48:20.117Z",
-		"size": 1328,
-		"path": "../public/localization/releases/2026.08.06-001/de/ui-library.json"
+		"size": 1264,
+		"path": "../public/localization/releases/2026.08.06-001/bs/ui-library.json"
 	},
 	"/localization/releases/2026.08.06-001/en/accessibility.json": {
 		"type": "application/json",
@@ -1116,19 +353,19 @@ var public_assets_data_default = {
 		"size": 483,
 		"path": "../public/localization/releases/2026.08.06-001/en/accessibility.json"
 	},
-	"/localization/releases/2026.08.06-001/en/api-demo.json": {
-		"type": "application/json",
-		"etag": "\"2fe-dDLAgN4/Ii8WIJBT8qtNtpiC5Vs\"",
-		"mtime": "2026-08-08T12:48:20.117Z",
-		"size": 766,
-		"path": "../public/localization/releases/2026.08.06-001/en/api-demo.json"
-	},
 	"/localization/releases/2026.08.06-001/en/admin.json": {
 		"type": "application/json",
 		"etag": "\"2bfc-Eba76dGy1PUFBo3CK6ue44n2xPw\"",
 		"mtime": "2026-08-08T12:48:20.117Z",
 		"size": 11260,
 		"path": "../public/localization/releases/2026.08.06-001/en/admin.json"
+	},
+	"/localization/releases/2026.08.06-001/en/api-demo.json": {
+		"type": "application/json",
+		"etag": "\"2fe-dDLAgN4/Ii8WIJBT8qtNtpiC5Vs\"",
+		"mtime": "2026-08-08T12:48:20.117Z",
+		"size": 766,
+		"path": "../public/localization/releases/2026.08.06-001/en/api-demo.json"
 	},
 	"/localization/releases/2026.08.06-001/en/architecture.json": {
 		"type": "application/json",
@@ -1158,13 +395,6 @@ var public_assets_data_default = {
 		"size": 445,
 		"path": "../public/localization/releases/2026.08.06-001/en/date-time.json"
 	},
-	"/localization/releases/2026.08.06-001/en/forms.json": {
-		"type": "application/json",
-		"etag": "\"1ce-NcJF29EVVzOd6ocuNAU4JMWNsjk\"",
-		"mtime": "2026-08-08T12:48:20.117Z",
-		"size": 462,
-		"path": "../public/localization/releases/2026.08.06-001/en/forms.json"
-	},
 	"/localization/releases/2026.08.06-001/en/docs.json": {
 		"type": "application/json",
 		"etag": "\"1da7-KnFvwU6kr1T2UksFpGE2nJjA0G4\"",
@@ -1178,6 +408,13 @@ var public_assets_data_default = {
 		"mtime": "2026-08-08T12:48:20.117Z",
 		"size": 664,
 		"path": "../public/localization/releases/2026.08.06-001/en/errors.json"
+	},
+	"/localization/releases/2026.08.06-001/en/forms.json": {
+		"type": "application/json",
+		"etag": "\"1ce-NcJF29EVVzOd6ocuNAU4JMWNsjk\"",
+		"mtime": "2026-08-08T12:48:20.117Z",
+		"size": 462,
+		"path": "../public/localization/releases/2026.08.06-001/en/forms.json"
 	},
 	"/localization/releases/2026.08.06-001/en/foundations.json": {
 		"type": "application/json",
@@ -1193,26 +430,12 @@ var public_assets_data_default = {
 		"size": 491,
 		"path": "../public/localization/releases/2026.08.06-001/en/navigation.json"
 	},
-	"/localization/releases/2026.08.06-001/en/overview.json": {
-		"type": "application/json",
-		"etag": "\"a54-7Dp1SU6GdYKS/QMI9rrPAoxIvwI\"",
-		"mtime": "2026-08-08T12:48:20.117Z",
-		"size": 2644,
-		"path": "../public/localization/releases/2026.08.06-001/en/overview.json"
-	},
 	"/localization/releases/2026.08.06-001/en/patterns.json": {
 		"type": "application/json",
 		"etag": "\"2519-vA6dfYpxSt2UhF5ehlCXZh4f+Hw\"",
 		"mtime": "2026-08-08T12:48:20.132Z",
 		"size": 9497,
 		"path": "../public/localization/releases/2026.08.06-001/en/patterns.json"
-	},
-	"/localization/releases/2026.08.06-001/en/ui-library.json": {
-		"type": "application/json",
-		"etag": "\"4d2-6ed4jXePT5Vwn9314/ifbZznLqo\"",
-		"mtime": "2026-08-08T12:48:20.132Z",
-		"size": 1234,
-		"path": "../public/localization/releases/2026.08.06-001/en/ui-library.json"
 	},
 	"/localization/releases/2026.08.06-001/en/validation.json": {
 		"type": "application/json",
@@ -1221,432 +444,439 @@ var public_assets_data_default = {
 		"size": 398,
 		"path": "../public/localization/releases/2026.08.06-001/en/validation.json"
 	},
-	"/localization/releases/2026.08.08-001/bs/accessibility.json": {
+	"/localization/releases/2026.08.08-002/bs/accessibility.json": {
 		"type": "application/json",
 		"etag": "\"200-Bx/CkyqFQzZqB8vbZP+T+MoO8zk\"",
-		"mtime": "2026-08-08T12:48:20.184Z",
+		"mtime": "2026-08-08T12:48:20.236Z",
 		"size": 512,
-		"path": "../public/localization/releases/2026.08.08-001/bs/accessibility.json"
+		"path": "../public/localization/releases/2026.08.08-002/bs/accessibility.json"
 	},
-	"/localization/releases/2026.08.08-001/bs/architecture.json": {
-		"type": "application/json",
-		"etag": "\"4878-rOR1wlfhe1iRtFEi+QypWxlwP4c\"",
-		"mtime": "2026-08-08T12:48:20.184Z",
-		"size": 18552,
-		"path": "../public/localization/releases/2026.08.08-001/bs/architecture.json"
-	},
-	"/localization/releases/2026.08.08-001/bs/api-demo.json": {
-		"type": "application/json",
-		"etag": "\"31d-AQIEjLmZzwtutiPJC/OKRUdBLxg\"",
-		"mtime": "2026-08-08T12:48:20.184Z",
-		"size": 797,
-		"path": "../public/localization/releases/2026.08.08-001/bs/api-demo.json"
-	},
-	"/localization/releases/2026.08.08-001/bs/admin.json": {
+	"/localization/releases/2026.08.08-002/bs/admin.json": {
 		"type": "application/json",
 		"etag": "\"2d76-uCsMyI1vawu9pG6YM3tFAATCCdw\"",
-		"mtime": "2026-08-08T12:48:20.184Z",
+		"mtime": "2026-08-08T12:48:20.237Z",
 		"size": 11638,
-		"path": "../public/localization/releases/2026.08.08-001/bs/admin.json"
+		"path": "../public/localization/releases/2026.08.08-002/bs/admin.json"
 	},
-	"/localization/releases/2026.08.08-001/bs/common.json": {
+	"/localization/releases/2026.08.08-002/bs/api-demo.json": {
 		"type": "application/json",
-		"etag": "\"915-0yEqUMbj5b5Rq7pvZJJzbsOOHfY\"",
-		"mtime": "2026-08-08T12:58:55.040Z",
-		"size": 2325,
-		"path": "../public/localization/releases/2026.08.08-001/bs/common.json"
+		"etag": "\"31d-AQIEjLmZzwtutiPJC/OKRUdBLxg\"",
+		"mtime": "2026-08-08T12:48:20.238Z",
+		"size": 797,
+		"path": "../public/localization/releases/2026.08.08-002/bs/api-demo.json"
 	},
-	"/localization/releases/2026.08.08-001/bs/components.json": {
-		"type": "application/json",
-		"etag": "\"4b51-pV3PvdROS7EDEh1MuxYmb8aKhqg\"",
-		"mtime": "2026-08-08T12:48:20.193Z",
-		"size": 19281,
-		"path": "../public/localization/releases/2026.08.08-001/bs/components.json"
-	},
-	"/localization/releases/2026.08.08-001/bs/errors.json": {
-		"type": "application/json",
-		"etag": "\"27f-18EZx4t/vreaz56/oC5tWoPEQqw\"",
-		"mtime": "2026-08-08T12:48:20.196Z",
-		"size": 639,
-		"path": "../public/localization/releases/2026.08.08-001/bs/errors.json"
-	},
-	"/localization/releases/2026.08.08-001/bs/date-time.json": {
-		"type": "application/json",
-		"etag": "\"204-YYqYPFElz6l2E6k2pzOsuSkrtK8\"",
-		"mtime": "2026-08-08T12:48:20.195Z",
-		"size": 516,
-		"path": "../public/localization/releases/2026.08.08-001/bs/date-time.json"
-	},
-	"/localization/releases/2026.08.08-001/bs/forms.json": {
-		"type": "application/json",
-		"etag": "\"1d4-RBWOflJUz9VA5uQGA1hbeMtgBNk\"",
-		"mtime": "2026-08-08T12:48:20.196Z",
-		"size": 468,
-		"path": "../public/localization/releases/2026.08.08-001/bs/forms.json"
-	},
-	"/localization/releases/2026.08.08-001/bs/navigation.json": {
-		"type": "application/json",
-		"etag": "\"1ce-kiZ12VgTCeX/gaL/eC05wxvF/3A\"",
-		"mtime": "2026-08-08T12:48:20.196Z",
-		"size": 462,
-		"path": "../public/localization/releases/2026.08.08-001/bs/navigation.json"
-	},
-	"/localization/releases/2026.08.08-001/bs/patterns.json": {
-		"type": "application/json",
-		"etag": "\"4274-Pf6buD3p++FO/H4LjJIL5KxirPM\"",
-		"mtime": "2026-08-08T12:48:20.196Z",
-		"size": 17012,
-		"path": "../public/localization/releases/2026.08.08-001/bs/patterns.json"
-	},
-	"/localization/releases/2026.08.08-001/bs/overview.json": {
-		"type": "application/json",
-		"etag": "\"480-OWXLbLg6jQ3osooiNhxxbUPJN0c\"",
-		"mtime": "2026-08-08T12:48:20.196Z",
-		"size": 1152,
-		"path": "../public/localization/releases/2026.08.08-001/bs/overview.json"
-	},
-	"/localization/releases/2026.08.08-001/bs/foundations.json": {
-		"type": "application/json",
-		"etag": "\"1c9b-D46F3jFwXLHDdX1FEpayNfKMYIA\"",
-		"mtime": "2026-08-08T12:48:20.196Z",
-		"size": 7323,
-		"path": "../public/localization/releases/2026.08.08-001/bs/foundations.json"
-	},
-	"/localization/releases/2026.08.08-001/bs/ui-library.json": {
-		"type": "application/json",
-		"etag": "\"4f0-HITgrhbHPDiOzBlmydMhkbSSFeA\"",
-		"mtime": "2026-08-08T12:48:20.196Z",
-		"size": 1264,
-		"path": "../public/localization/releases/2026.08.08-001/bs/ui-library.json"
-	},
-	"/localization/releases/2026.08.08-001/de/accessibility.json": {
-		"type": "application/json",
-		"etag": "\"205-Qs3u9WJJ34TcDEGc8zLh4xCyHSQ\"",
-		"mtime": "2026-08-08T12:48:20.196Z",
-		"size": 517,
-		"path": "../public/localization/releases/2026.08.08-001/de/accessibility.json"
-	},
-	"/localization/releases/2026.08.08-001/bs/validation.json": {
-		"type": "application/json",
-		"etag": "\"1a6-6Zcrh6WSVizM9wLueKIC42nu5Eo\"",
-		"mtime": "2026-08-08T12:48:20.196Z",
-		"size": 422,
-		"path": "../public/localization/releases/2026.08.08-001/bs/validation.json"
-	},
-	"/localization/releases/2026.08.08-001/de/admin.json": {
-		"type": "application/json",
-		"etag": "\"302b-Y7Jea7UOXrjKqXWWN4wFZj9cY1w\"",
-		"mtime": "2026-08-08T12:48:20.196Z",
-		"size": 12331,
-		"path": "../public/localization/releases/2026.08.08-001/de/admin.json"
-	},
-	"/localization/releases/2026.08.08-001/de/architecture.json": {
-		"type": "application/json",
-		"etag": "\"4bf2-O4aKoYdlnv2jbQF5duIC06kErMo\"",
-		"mtime": "2026-08-08T12:48:20.196Z",
-		"size": 19442,
-		"path": "../public/localization/releases/2026.08.08-001/de/architecture.json"
-	},
-	"/localization/releases/2026.08.08-001/de/api-demo.json": {
-		"type": "application/json",
-		"etag": "\"300-ohK0vABk3v3G2hy79PxDx9KmZwU\"",
-		"mtime": "2026-08-08T12:48:20.196Z",
-		"size": 768,
-		"path": "../public/localization/releases/2026.08.08-001/de/api-demo.json"
-	},
-	"/localization/releases/2026.08.08-001/de/common.json": {
-		"type": "application/json",
-		"etag": "\"992-3AqIZGhKAHhRMEJyZmpfRjFk6D0\"",
-		"mtime": "2026-08-08T12:58:55.045Z",
-		"size": 2450,
-		"path": "../public/localization/releases/2026.08.08-001/de/common.json"
-	},
-	"/localization/releases/2026.08.08-001/de/components.json": {
-		"type": "application/json",
-		"etag": "\"5182-zZmvTThVx6uZstyCqoJ0aqVI1x4\"",
-		"mtime": "2026-08-08T12:48:20.210Z",
-		"size": 20866,
-		"path": "../public/localization/releases/2026.08.08-001/de/components.json"
-	},
-	"/localization/releases/2026.08.08-001/de/date-time.json": {
-		"type": "application/json",
-		"etag": "\"1c5-ljVE+B4cw9qNU1uvWfj11T7za8U\"",
-		"mtime": "2026-08-08T12:48:20.210Z",
-		"size": 453,
-		"path": "../public/localization/releases/2026.08.08-001/de/date-time.json"
-	},
-	"/localization/releases/2026.08.08-001/de/errors.json": {
-		"type": "application/json",
-		"etag": "\"2d5-SKb2Eb6wOCSmNVUzruEGSMwRYoE\"",
-		"mtime": "2026-08-08T12:48:20.212Z",
-		"size": 725,
-		"path": "../public/localization/releases/2026.08.08-001/de/errors.json"
-	},
-	"/localization/releases/2026.08.08-001/de/forms.json": {
-		"type": "application/json",
-		"etag": "\"1d3-0IRk3pjLCk7B27GEWn1VXs2n4CU\"",
-		"mtime": "2026-08-08T12:48:20.212Z",
-		"size": 467,
-		"path": "../public/localization/releases/2026.08.08-001/de/forms.json"
-	},
-	"/localization/releases/2026.08.08-001/de/foundations.json": {
-		"type": "application/json",
-		"etag": "\"1e05-EZqpZYEoseLwbVUSkcSC3I/Qs/Q\"",
-		"mtime": "2026-08-08T12:48:20.212Z",
-		"size": 7685,
-		"path": "../public/localization/releases/2026.08.08-001/de/foundations.json"
-	},
-	"/localization/releases/2026.08.08-001/de/navigation.json": {
-		"type": "application/json",
-		"etag": "\"1e3-GPZ+ol9paFwBJ4w5xow7XVp1iRo\"",
-		"mtime": "2026-08-08T12:48:20.212Z",
-		"size": 483,
-		"path": "../public/localization/releases/2026.08.08-001/de/navigation.json"
-	},
-	"/localization/releases/2026.08.08-001/de/overview.json": {
-		"type": "application/json",
-		"etag": "\"4a6-Z1YEN7vY7MZZ/Eh8YVx6VnvBZ8Q\"",
-		"mtime": "2026-08-08T12:48:20.212Z",
-		"size": 1190,
-		"path": "../public/localization/releases/2026.08.08-001/de/overview.json"
-	},
-	"/localization/releases/2026.08.08-001/de/ui-library.json": {
-		"type": "application/json",
-		"etag": "\"530-AxXXLAOaQWPoOR+OwRumrLyZl7g\"",
-		"mtime": "2026-08-08T12:48:20.212Z",
-		"size": 1328,
-		"path": "../public/localization/releases/2026.08.08-001/de/ui-library.json"
-	},
-	"/localization/releases/2026.08.08-001/en/accessibility.json": {
-		"type": "application/json",
-		"etag": "\"1e3-hUhZYgI3xW3i/zTvUS17XUC9Kj0\"",
-		"mtime": "2026-08-08T12:48:20.220Z",
-		"size": 483,
-		"path": "../public/localization/releases/2026.08.08-001/en/accessibility.json"
-	},
-	"/localization/releases/2026.08.08-001/de/validation.json": {
-		"type": "application/json",
-		"etag": "\"1bf-/2OFNq4bZY2xwmi6/IHIixfi4Vc\"",
-		"mtime": "2026-08-08T12:48:20.219Z",
-		"size": 447,
-		"path": "../public/localization/releases/2026.08.08-001/de/validation.json"
-	},
-	"/localization/releases/2026.08.08-001/en/admin.json": {
-		"type": "application/json",
-		"etag": "\"2c34-7r5OyTIZL4nFqYoELYuwgUzLSlQ\"",
-		"mtime": "2026-08-08T12:48:20.221Z",
-		"size": 11316,
-		"path": "../public/localization/releases/2026.08.08-001/en/admin.json"
-	},
-	"/localization/releases/2026.08.08-001/en/api-demo.json": {
-		"type": "application/json",
-		"etag": "\"2fe-dDLAgN4/Ii8WIJBT8qtNtpiC5Vs\"",
-		"mtime": "2026-08-08T12:48:20.221Z",
-		"size": 766,
-		"path": "../public/localization/releases/2026.08.08-001/en/api-demo.json"
-	},
-	"/localization/releases/2026.08.08-001/de/patterns.json": {
-		"type": "application/json",
-		"etag": "\"447b-Yt2M4ltcZ0kAEdyuDtUCGXyfMXE\"",
-		"mtime": "2026-08-08T12:48:20.212Z",
-		"size": 17531,
-		"path": "../public/localization/releases/2026.08.08-001/de/patterns.json"
-	},
-	"/localization/releases/2026.08.08-001/en/architecture.json": {
-		"type": "application/json",
-		"etag": "\"46ee-5rH/vahpqhTmFQ9WEFwMPNaRWGU\"",
-		"mtime": "2026-08-08T12:48:20.221Z",
-		"size": 18158,
-		"path": "../public/localization/releases/2026.08.08-001/en/architecture.json"
-	},
-	"/localization/releases/2026.08.08-001/en/common.json": {
-		"type": "application/json",
-		"etag": "\"8d8-hXMFIc5Wzz8ql5hN6odHuUjIlAE\"",
-		"mtime": "2026-08-08T12:58:55.040Z",
-		"size": 2264,
-		"path": "../public/localization/releases/2026.08.08-001/en/common.json"
-	},
-	"/localization/releases/2026.08.08-001/en/components.json": {
-		"type": "application/json",
-		"etag": "\"48d1-vgqqFhB6ereUca3vACauHqPW6YA\"",
-		"mtime": "2026-08-08T12:48:20.221Z",
-		"size": 18641,
-		"path": "../public/localization/releases/2026.08.08-001/en/components.json"
-	},
-	"/localization/releases/2026.08.08-001/en/date-time.json": {
-		"type": "application/json",
-		"etag": "\"1bd-PgkIsYDNYmoa0J6K6SkyEvQkLYM\"",
-		"mtime": "2026-08-08T12:48:20.228Z",
-		"size": 445,
-		"path": "../public/localization/releases/2026.08.08-001/en/date-time.json"
-	},
-	"/localization/releases/2026.08.08-001/en/errors.json": {
-		"type": "application/json",
-		"etag": "\"298-RUO5zkotdWPSLfV6XLItPHHUZrM\"",
-		"mtime": "2026-08-08T12:48:20.228Z",
-		"size": 664,
-		"path": "../public/localization/releases/2026.08.08-001/en/errors.json"
-	},
-	"/localization/releases/2026.08.08-001/en/forms.json": {
-		"type": "application/json",
-		"etag": "\"1ce-NcJF29EVVzOd6ocuNAU4JMWNsjk\"",
-		"mtime": "2026-08-08T12:48:20.228Z",
-		"size": 462,
-		"path": "../public/localization/releases/2026.08.08-001/en/forms.json"
-	},
-	"/localization/releases/2026.08.08-001/en/foundations.json": {
-		"type": "application/json",
-		"etag": "\"1bea-j3fpT2nL21NYQGWPEIrT+LuzKVM\"",
-		"mtime": "2026-08-08T12:48:20.230Z",
-		"size": 7146,
-		"path": "../public/localization/releases/2026.08.08-001/en/foundations.json"
-	},
-	"/localization/releases/2026.08.08-001/en/navigation.json": {
-		"type": "application/json",
-		"etag": "\"1cd-kw9E7U/SgozcqUOtevXLG5mLq68\"",
-		"mtime": "2026-08-08T12:48:20.230Z",
-		"size": 461,
-		"path": "../public/localization/releases/2026.08.08-001/en/navigation.json"
-	},
-	"/localization/releases/2026.08.08-001/en/overview.json": {
-		"type": "application/json",
-		"etag": "\"480-Vo3AFqh7pJUCHEDWGHDW8Fq7P9w\"",
-		"mtime": "2026-08-08T12:48:20.230Z",
-		"size": 1152,
-		"path": "../public/localization/releases/2026.08.08-001/en/overview.json"
-	},
-	"/localization/releases/2026.08.08-001/en/patterns.json": {
-		"type": "application/json",
-		"etag": "\"3dfb-WzLyVUv1S67gu9pwM/yYl+nFKAA\"",
-		"mtime": "2026-08-08T12:48:20.230Z",
-		"size": 15867,
-		"path": "../public/localization/releases/2026.08.08-001/en/patterns.json"
-	},
-	"/localization/releases/2026.08.08-001/en/ui-library.json": {
+	"/localization/releases/2026.08.06-001/en/ui-library.json": {
 		"type": "application/json",
 		"etag": "\"4d2-6ed4jXePT5Vwn9314/ifbZznLqo\"",
-		"mtime": "2026-08-08T12:48:20.230Z",
+		"mtime": "2026-08-08T12:48:20.132Z",
 		"size": 1234,
-		"path": "../public/localization/releases/2026.08.08-001/en/ui-library.json"
+		"path": "../public/localization/releases/2026.08.06-001/en/ui-library.json"
 	},
-	"/localization/releases/2026.08.08-001/en/validation.json": {
-		"type": "application/json",
-		"etag": "\"18e-/fU3CEYp2pOxYJoVWHn4pw4jZ9M\"",
-		"mtime": "2026-08-08T12:48:20.230Z",
-		"size": 398,
-		"path": "../public/localization/releases/2026.08.08-001/en/validation.json"
-	},
-	"/localization/releases/2026.08.08-003/bs/accessibility.json": {
-		"type": "application/json",
-		"etag": "\"200-Bx/CkyqFQzZqB8vbZP+T+MoO8zk\"",
-		"mtime": "2026-08-08T12:48:20.275Z",
-		"size": 512,
-		"path": "../public/localization/releases/2026.08.08-003/bs/accessibility.json"
-	},
-	"/localization/releases/2026.08.08-003/bs/admin.json": {
-		"type": "application/json",
-		"etag": "\"2d76-uCsMyI1vawu9pG6YM3tFAATCCdw\"",
-		"mtime": "2026-08-08T12:48:20.275Z",
-		"size": 11638,
-		"path": "../public/localization/releases/2026.08.08-003/bs/admin.json"
-	},
-	"/localization/releases/2026.08.08-003/bs/api-demo.json": {
-		"type": "application/json",
-		"etag": "\"31d-AQIEjLmZzwtutiPJC/OKRUdBLxg\"",
-		"mtime": "2026-08-08T12:48:20.275Z",
-		"size": 797,
-		"path": "../public/localization/releases/2026.08.08-003/bs/api-demo.json"
-	},
-	"/localization/releases/2026.08.08-003/bs/architecture.json": {
+	"/localization/releases/2026.08.08-002/bs/architecture.json": {
 		"type": "application/json",
 		"etag": "\"4878-rOR1wlfhe1iRtFEi+QypWxlwP4c\"",
-		"mtime": "2026-08-08T12:48:20.275Z",
+		"mtime": "2026-08-08T12:48:20.238Z",
 		"size": 18552,
-		"path": "../public/localization/releases/2026.08.08-003/bs/architecture.json"
+		"path": "../public/localization/releases/2026.08.08-002/bs/architecture.json"
 	},
-	"/localization/releases/2026.08.08-003/bs/components.json": {
+	"/localization/releases/2026.08.08-002/bs/components.json": {
 		"type": "application/json",
-		"etag": "\"49d3-HgcTZOBH/GA+z0p7iDHt8inpxdo\"",
-		"mtime": "2026-08-08T12:48:20.275Z",
-		"size": 18899,
-		"path": "../public/localization/releases/2026.08.08-003/bs/components.json"
+		"etag": "\"49d5-saVfgRVQt3TFFr/FN30/w0mPcm4\"",
+		"mtime": "2026-08-08T12:48:20.242Z",
+		"size": 18901,
+		"path": "../public/localization/releases/2026.08.08-002/bs/components.json"
 	},
-	"/localization/releases/2026.08.08-003/bs/common.json": {
-		"type": "application/json",
-		"etag": "\"87c-QQ6qedrCGWx5XHqeFlBmnxHXmPI\"",
-		"mtime": "2026-08-08T12:48:20.275Z",
-		"size": 2172,
-		"path": "../public/localization/releases/2026.08.08-003/bs/common.json"
-	},
-	"/localization/releases/2026.08.08-003/bs/date-time.json": {
+	"/localization/releases/2026.08.08-002/bs/date-time.json": {
 		"type": "application/json",
 		"etag": "\"204-YYqYPFElz6l2E6k2pzOsuSkrtK8\"",
-		"mtime": "2026-08-08T12:48:20.275Z",
+		"mtime": "2026-08-08T12:48:20.242Z",
 		"size": 516,
-		"path": "../public/localization/releases/2026.08.08-003/bs/date-time.json"
+		"path": "../public/localization/releases/2026.08.08-002/bs/date-time.json"
 	},
-	"/localization/releases/2026.08.08-003/bs/errors.json": {
+	"/localization/releases/2026.08.08-002/bs/common.json": {
+		"type": "application/json",
+		"etag": "\"87c-QQ6qedrCGWx5XHqeFlBmnxHXmPI\"",
+		"mtime": "2026-08-08T12:48:20.241Z",
+		"size": 2172,
+		"path": "../public/localization/releases/2026.08.08-002/bs/common.json"
+	},
+	"/localization/releases/2026.08.08-002/bs/errors.json": {
 		"type": "application/json",
 		"etag": "\"27f-18EZx4t/vreaz56/oC5tWoPEQqw\"",
-		"mtime": "2026-08-08T12:48:20.275Z",
+		"mtime": "2026-08-08T12:48:20.242Z",
 		"size": 639,
-		"path": "../public/localization/releases/2026.08.08-003/bs/errors.json"
+		"path": "../public/localization/releases/2026.08.08-002/bs/errors.json"
 	},
-	"/localization/releases/2026.08.08-003/bs/foundations.json": {
-		"type": "application/json",
-		"etag": "\"1c9b-D46F3jFwXLHDdX1FEpayNfKMYIA\"",
-		"mtime": "2026-08-08T12:48:20.275Z",
-		"size": 7323,
-		"path": "../public/localization/releases/2026.08.08-003/bs/foundations.json"
-	},
-	"/localization/releases/2026.08.08-003/bs/navigation.json": {
-		"type": "application/json",
-		"etag": "\"1ce-kiZ12VgTCeX/gaL/eC05wxvF/3A\"",
-		"mtime": "2026-08-08T12:48:20.275Z",
-		"size": 462,
-		"path": "../public/localization/releases/2026.08.08-003/bs/navigation.json"
-	},
-	"/localization/releases/2026.08.08-003/bs/forms.json": {
+	"/localization/releases/2026.08.08-002/bs/forms.json": {
 		"type": "application/json",
 		"etag": "\"1d4-RBWOflJUz9VA5uQGA1hbeMtgBNk\"",
-		"mtime": "2026-08-08T12:48:20.275Z",
+		"mtime": "2026-08-08T12:48:20.242Z",
 		"size": 468,
-		"path": "../public/localization/releases/2026.08.08-003/bs/forms.json"
+		"path": "../public/localization/releases/2026.08.08-002/bs/forms.json"
 	},
-	"/localization/releases/2026.08.08-003/bs/overview.json": {
+	"/localization/releases/2026.08.06-001/en/overview.json": {
+		"type": "application/json",
+		"etag": "\"a54-7Dp1SU6GdYKS/QMI9rrPAoxIvwI\"",
+		"mtime": "2026-08-08T12:48:20.117Z",
+		"size": 2644,
+		"path": "../public/localization/releases/2026.08.06-001/en/overview.json"
+	},
+	"/localization/releases/2026.08.08-002/bs/navigation.json": {
+		"type": "application/json",
+		"etag": "\"1ce-kiZ12VgTCeX/gaL/eC05wxvF/3A\"",
+		"mtime": "2026-08-08T12:48:20.244Z",
+		"size": 462,
+		"path": "../public/localization/releases/2026.08.08-002/bs/navigation.json"
+	},
+	"/localization/releases/2026.08.08-002/bs/foundations.json": {
+		"type": "application/json",
+		"etag": "\"1c9b-D46F3jFwXLHDdX1FEpayNfKMYIA\"",
+		"mtime": "2026-08-08T12:48:20.244Z",
+		"size": 7323,
+		"path": "../public/localization/releases/2026.08.08-002/bs/foundations.json"
+	},
+	"/localization/releases/2026.08.08-002/bs/overview.json": {
 		"type": "application/json",
 		"etag": "\"480-OWXLbLg6jQ3osooiNhxxbUPJN0c\"",
-		"mtime": "2026-08-08T12:48:20.275Z",
+		"mtime": "2026-08-08T12:48:20.244Z",
 		"size": 1152,
-		"path": "../public/localization/releases/2026.08.08-003/bs/overview.json"
+		"path": "../public/localization/releases/2026.08.08-002/bs/overview.json"
 	},
-	"/localization/releases/2026.08.08-003/bs/patterns.json": {
+	"/localization/releases/2026.08.08-002/bs/patterns.json": {
 		"type": "application/json",
 		"etag": "\"2774-Hb5s6rmW7NV79c2RPg0AwMCIGm0\"",
-		"mtime": "2026-08-08T12:48:20.291Z",
+		"mtime": "2026-08-08T12:48:20.244Z",
 		"size": 10100,
-		"path": "../public/localization/releases/2026.08.08-003/bs/patterns.json"
+		"path": "../public/localization/releases/2026.08.08-002/bs/patterns.json"
 	},
-	"/localization/releases/2026.08.08-003/bs/ui-library.json": {
+	"/localization/releases/2026.08.08-002/bs/ui-library.json": {
 		"type": "application/json",
 		"etag": "\"4f0-HITgrhbHPDiOzBlmydMhkbSSFeA\"",
-		"mtime": "2026-08-08T12:48:20.292Z",
+		"mtime": "2026-08-08T12:48:20.248Z",
 		"size": 1264,
-		"path": "../public/localization/releases/2026.08.08-003/bs/ui-library.json"
+		"path": "../public/localization/releases/2026.08.08-002/bs/ui-library.json"
 	},
-	"/localization/releases/2026.08.08-003/bs/validation.json": {
+	"/localization/releases/2026.08.08-002/bs/validation.json": {
 		"type": "application/json",
 		"etag": "\"1a6-6Zcrh6WSVizM9wLueKIC42nu5Eo\"",
-		"mtime": "2026-08-08T12:48:20.292Z",
+		"mtime": "2026-08-08T12:48:20.249Z",
 		"size": 422,
-		"path": "../public/localization/releases/2026.08.08-003/bs/validation.json"
+		"path": "../public/localization/releases/2026.08.08-002/bs/validation.json"
 	},
-	"/localization/releases/2026.08.08-003/de/accessibility.json": {
+	"/localization/releases/2026.08.08-002/de/accessibility.json": {
 		"type": "application/json",
 		"etag": "\"205-Qs3u9WJJ34TcDEGc8zLh4xCyHSQ\"",
-		"mtime": "2026-08-08T12:48:20.292Z",
+		"mtime": "2026-08-08T12:48:20.250Z",
 		"size": 517,
-		"path": "../public/localization/releases/2026.08.08-003/de/accessibility.json"
+		"path": "../public/localization/releases/2026.08.08-002/de/accessibility.json"
+	},
+	"/localization/releases/2026.08.08-002/de/admin.json": {
+		"type": "application/json",
+		"etag": "\"302b-Y7Jea7UOXrjKqXWWN4wFZj9cY1w\"",
+		"mtime": "2026-08-08T12:48:20.251Z",
+		"size": 12331,
+		"path": "../public/localization/releases/2026.08.08-002/de/admin.json"
+	},
+	"/localization/releases/2026.08.08-002/de/api-demo.json": {
+		"type": "application/json",
+		"etag": "\"300-ohK0vABk3v3G2hy79PxDx9KmZwU\"",
+		"mtime": "2026-08-08T12:48:20.251Z",
+		"size": 768,
+		"path": "../public/localization/releases/2026.08.08-002/de/api-demo.json"
+	},
+	"/localization/releases/2026.08.08-002/de/components.json": {
+		"type": "application/json",
+		"etag": "\"4fe5-5KpuUT0avQzHvtJNPJmT2h32lRs\"",
+		"mtime": "2026-08-08T12:48:20.255Z",
+		"size": 20453,
+		"path": "../public/localization/releases/2026.08.08-002/de/components.json"
+	},
+	"/localization/releases/2026.08.08-002/de/common.json": {
+		"type": "application/json",
+		"etag": "\"8fa-CniZ2gra52ThoUNkAtm0m8hTzfA\"",
+		"mtime": "2026-08-08T12:48:20.255Z",
+		"size": 2298,
+		"path": "../public/localization/releases/2026.08.08-002/de/common.json"
+	},
+	"/localization/releases/2026.08.08-002/de/errors.json": {
+		"type": "application/json",
+		"etag": "\"2d5-SKb2Eb6wOCSmNVUzruEGSMwRYoE\"",
+		"mtime": "2026-08-08T12:48:20.255Z",
+		"size": 725,
+		"path": "../public/localization/releases/2026.08.08-002/de/errors.json"
+	},
+	"/localization/releases/2026.08.08-002/de/date-time.json": {
+		"type": "application/json",
+		"etag": "\"1c5-ljVE+B4cw9qNU1uvWfj11T7za8U\"",
+		"mtime": "2026-08-08T12:48:20.255Z",
+		"size": 453,
+		"path": "../public/localization/releases/2026.08.08-002/de/date-time.json"
+	},
+	"/localization/releases/2026.08.08-002/de/navigation.json": {
+		"type": "application/json",
+		"etag": "\"1e3-GPZ+ol9paFwBJ4w5xow7XVp1iRo\"",
+		"mtime": "2026-08-08T12:48:20.255Z",
+		"size": 483,
+		"path": "../public/localization/releases/2026.08.08-002/de/navigation.json"
+	},
+	"/localization/releases/2026.08.08-002/de/foundations.json": {
+		"type": "application/json",
+		"etag": "\"1e05-EZqpZYEoseLwbVUSkcSC3I/Qs/Q\"",
+		"mtime": "2026-08-08T12:48:20.255Z",
+		"size": 7685,
+		"path": "../public/localization/releases/2026.08.08-002/de/foundations.json"
+	},
+	"/localization/releases/2026.08.08-002/de/patterns.json": {
+		"type": "application/json",
+		"etag": "\"28df-mCwilo8WoN3OdXyS5pOXgAqK6vU\"",
+		"mtime": "2026-08-08T12:48:20.260Z",
+		"size": 10463,
+		"path": "../public/localization/releases/2026.08.08-002/de/patterns.json"
+	},
+	"/localization/releases/2026.08.08-002/de/forms.json": {
+		"type": "application/json",
+		"etag": "\"1d3-0IRk3pjLCk7B27GEWn1VXs2n4CU\"",
+		"mtime": "2026-08-08T12:48:20.255Z",
+		"size": 467,
+		"path": "../public/localization/releases/2026.08.08-002/de/forms.json"
+	},
+	"/localization/releases/2026.08.08-002/de/overview.json": {
+		"type": "application/json",
+		"etag": "\"4a6-Z1YEN7vY7MZZ/Eh8YVx6VnvBZ8Q\"",
+		"mtime": "2026-08-08T12:48:20.260Z",
+		"size": 1190,
+		"path": "../public/localization/releases/2026.08.08-002/de/overview.json"
+	},
+	"/localization/releases/2026.08.08-002/de/validation.json": {
+		"type": "application/json",
+		"etag": "\"1bf-/2OFNq4bZY2xwmi6/IHIixfi4Vc\"",
+		"mtime": "2026-08-08T12:48:20.260Z",
+		"size": 447,
+		"path": "../public/localization/releases/2026.08.08-002/de/validation.json"
+	},
+	"/localization/releases/2026.08.06-001/de/accessibility.json": {
+		"type": "application/json",
+		"etag": "\"205-Qs3u9WJJ34TcDEGc8zLh4xCyHSQ\"",
+		"mtime": "2026-08-08T12:48:20.088Z",
+		"size": 517,
+		"path": "../public/localization/releases/2026.08.06-001/de/accessibility.json"
+	},
+	"/localization/releases/2026.08.06-001/de/admin.json": {
+		"type": "application/json",
+		"etag": "\"2ff3-OQ3AQXooT0rrpi9t8rDC43GpoM8\"",
+		"mtime": "2026-08-08T12:48:20.088Z",
+		"size": 12275,
+		"path": "../public/localization/releases/2026.08.06-001/de/admin.json"
+	},
+	"/localization/releases/2026.08.06-001/de/api-demo.json": {
+		"type": "application/json",
+		"etag": "\"300-ohK0vABk3v3G2hy79PxDx9KmZwU\"",
+		"mtime": "2026-08-08T12:48:20.101Z",
+		"size": 768,
+		"path": "../public/localization/releases/2026.08.06-001/de/api-demo.json"
+	},
+	"/localization/releases/2026.08.08-002/de/ui-library.json": {
+		"type": "application/json",
+		"etag": "\"530-AxXXLAOaQWPoOR+OwRumrLyZl7g\"",
+		"mtime": "2026-08-08T12:48:20.260Z",
+		"size": 1328,
+		"path": "../public/localization/releases/2026.08.08-002/de/ui-library.json"
+	},
+	"/localization/releases/2026.08.06-001/de/architecture.json": {
+		"type": "application/json",
+		"etag": "\"4d2b-u+tCXFdeIfi58riuPvJzCrO+Mow\"",
+		"mtime": "2026-08-08T12:48:20.105Z",
+		"size": 19755,
+		"path": "../public/localization/releases/2026.08.06-001/de/architecture.json"
+	},
+	"/localization/releases/2026.08.06-001/de/common.json": {
+		"type": "application/json",
+		"etag": "\"8fa-CniZ2gra52ThoUNkAtm0m8hTzfA\"",
+		"mtime": "2026-08-08T12:48:20.106Z",
+		"size": 2298,
+		"path": "../public/localization/releases/2026.08.06-001/de/common.json"
+	},
+	"/localization/releases/2026.08.08-002/de/architecture.json": {
+		"type": "application/json",
+		"etag": "\"4bf2-O4aKoYdlnv2jbQF5duIC06kErMo\"",
+		"mtime": "2026-08-08T12:48:20.251Z",
+		"size": 19442,
+		"path": "../public/localization/releases/2026.08.08-002/de/architecture.json"
+	},
+	"/localization/releases/2026.08.06-001/de/components.json": {
+		"type": "application/json",
+		"etag": "\"50da-ESOcr9LuDITDo2k/ymZADQuSHKg\"",
+		"mtime": "2026-08-08T12:48:20.106Z",
+		"size": 20698,
+		"path": "../public/localization/releases/2026.08.06-001/de/components.json"
+	},
+	"/localization/releases/2026.08.06-001/de/date-time.json": {
+		"type": "application/json",
+		"etag": "\"1c5-ljVE+B4cw9qNU1uvWfj11T7za8U\"",
+		"mtime": "2026-08-08T12:48:20.106Z",
+		"size": 453,
+		"path": "../public/localization/releases/2026.08.06-001/de/date-time.json"
+	},
+	"/localization/releases/2026.08.06-001/de/docs.json": {
+		"type": "application/json",
+		"etag": "\"4-PJV1NTRWRdznGQuF6xCznalrJRg\"",
+		"mtime": "2026-08-08T12:48:20.106Z",
+		"size": 4,
+		"path": "../public/localization/releases/2026.08.06-001/de/docs.json"
+	},
+	"/localization/releases/2026.08.06-001/de/errors.json": {
+		"type": "application/json",
+		"etag": "\"2d5-SKb2Eb6wOCSmNVUzruEGSMwRYoE\"",
+		"mtime": "2026-08-08T12:48:20.106Z",
+		"size": 725,
+		"path": "../public/localization/releases/2026.08.06-001/de/errors.json"
+	},
+	"/localization/releases/2026.08.06-001/de/forms.json": {
+		"type": "application/json",
+		"etag": "\"1d3-0IRk3pjLCk7B27GEWn1VXs2n4CU\"",
+		"mtime": "2026-08-08T12:48:20.106Z",
+		"size": 467,
+		"path": "../public/localization/releases/2026.08.06-001/de/forms.json"
+	},
+	"/localization/releases/2026.08.06-001/de/overview.json": {
+		"type": "application/json",
+		"etag": "\"b52-i7YThjIau8nec6ClrZ9iasdZegw\"",
+		"mtime": "2026-08-08T12:48:20.106Z",
+		"size": 2898,
+		"path": "../public/localization/releases/2026.08.06-001/de/overview.json"
+	},
+	"/localization/releases/2026.08.06-001/de/foundations.json": {
+		"type": "application/json",
+		"etag": "\"1e11-8ja/ahLc0LIGSvoqcTZvZwjBVcE\"",
+		"mtime": "2026-08-08T12:48:20.106Z",
+		"size": 7697,
+		"path": "../public/localization/releases/2026.08.06-001/de/foundations.json"
+	},
+	"/localization/releases/2026.08.06-001/de/navigation.json": {
+		"type": "application/json",
+		"etag": "\"201-ov0KeVr6TqqebI55MPJ1xzBfm8Y\"",
+		"mtime": "2026-08-08T12:48:20.106Z",
+		"size": 513,
+		"path": "../public/localization/releases/2026.08.06-001/de/navigation.json"
+	},
+	"/localization/releases/2026.08.06-001/de/patterns.json": {
+		"type": "application/json",
+		"etag": "\"28df-mCwilo8WoN3OdXyS5pOXgAqK6vU\"",
+		"mtime": "2026-08-08T12:48:20.117Z",
+		"size": 10463,
+		"path": "../public/localization/releases/2026.08.06-001/de/patterns.json"
+	},
+	"/localization/releases/2026.08.06-001/de/ui-library.json": {
+		"type": "application/json",
+		"etag": "\"530-AxXXLAOaQWPoOR+OwRumrLyZl7g\"",
+		"mtime": "2026-08-08T12:48:20.117Z",
+		"size": 1328,
+		"path": "../public/localization/releases/2026.08.06-001/de/ui-library.json"
+	},
+	"/localization/releases/2026.08.06-001/de/validation.json": {
+		"type": "application/json",
+		"etag": "\"1bf-/2OFNq4bZY2xwmi6/IHIixfi4Vc\"",
+		"mtime": "2026-08-08T12:48:20.117Z",
+		"size": 447,
+		"path": "../public/localization/releases/2026.08.06-001/de/validation.json"
+	},
+	"/localization/releases/2026.08.08-002/en/accessibility.json": {
+		"type": "application/json",
+		"etag": "\"1e3-hUhZYgI3xW3i/zTvUS17XUC9Kj0\"",
+		"mtime": "2026-08-08T12:48:20.260Z",
+		"size": 483,
+		"path": "../public/localization/releases/2026.08.08-002/en/accessibility.json"
+	},
+	"/localization/releases/2026.08.08-002/en/admin.json": {
+		"type": "application/json",
+		"etag": "\"2c34-7r5OyTIZL4nFqYoELYuwgUzLSlQ\"",
+		"mtime": "2026-08-08T12:48:20.260Z",
+		"size": 11316,
+		"path": "../public/localization/releases/2026.08.08-002/en/admin.json"
+	},
+	"/localization/releases/2026.08.08-002/en/api-demo.json": {
+		"type": "application/json",
+		"etag": "\"2fe-dDLAgN4/Ii8WIJBT8qtNtpiC5Vs\"",
+		"mtime": "2026-08-08T12:48:20.260Z",
+		"size": 766,
+		"path": "../public/localization/releases/2026.08.08-002/en/api-demo.json"
+	},
+	"/localization/releases/2026.08.08-002/en/architecture.json": {
+		"type": "application/json",
+		"etag": "\"46ee-5rH/vahpqhTmFQ9WEFwMPNaRWGU\"",
+		"mtime": "2026-08-08T12:48:20.260Z",
+		"size": 18158,
+		"path": "../public/localization/releases/2026.08.08-002/en/architecture.json"
+	},
+	"/localization/releases/2026.08.08-002/en/components.json": {
+		"type": "application/json",
+		"etag": "\"4757-6Fgplb4+B5bGeFozoXtY/FLxT1A\"",
+		"mtime": "2026-08-08T12:48:20.260Z",
+		"size": 18263,
+		"path": "../public/localization/releases/2026.08.08-002/en/components.json"
+	},
+	"/localization/releases/2026.08.08-002/en/forms.json": {
+		"type": "application/json",
+		"etag": "\"1ce-NcJF29EVVzOd6ocuNAU4JMWNsjk\"",
+		"mtime": "2026-08-08T12:48:20.260Z",
+		"size": 462,
+		"path": "../public/localization/releases/2026.08.08-002/en/forms.json"
+	},
+	"/localization/releases/2026.08.08-002/en/date-time.json": {
+		"type": "application/json",
+		"etag": "\"1bd-PgkIsYDNYmoa0J6K6SkyEvQkLYM\"",
+		"mtime": "2026-08-08T12:48:20.260Z",
+		"size": 445,
+		"path": "../public/localization/releases/2026.08.08-002/en/date-time.json"
+	},
+	"/localization/releases/2026.08.08-002/en/errors.json": {
+		"type": "application/json",
+		"etag": "\"298-RUO5zkotdWPSLfV6XLItPHHUZrM\"",
+		"mtime": "2026-08-08T12:48:20.260Z",
+		"size": 664,
+		"path": "../public/localization/releases/2026.08.08-002/en/errors.json"
+	},
+	"/localization/releases/2026.08.08-002/en/common.json": {
+		"type": "application/json",
+		"etag": "\"844-OuoJeELj3h3mQ8MRm3TO8dsPs+c\"",
+		"mtime": "2026-08-08T12:48:20.260Z",
+		"size": 2116,
+		"path": "../public/localization/releases/2026.08.08-002/en/common.json"
+	},
+	"/localization/releases/2026.08.08-002/en/foundations.json": {
+		"type": "application/json",
+		"etag": "\"1bea-j3fpT2nL21NYQGWPEIrT+LuzKVM\"",
+		"mtime": "2026-08-08T12:48:20.260Z",
+		"size": 7146,
+		"path": "../public/localization/releases/2026.08.08-002/en/foundations.json"
+	},
+	"/localization/releases/2026.08.08-002/en/navigation.json": {
+		"type": "application/json",
+		"etag": "\"1cd-kw9E7U/SgozcqUOtevXLG5mLq68\"",
+		"mtime": "2026-08-08T12:48:20.260Z",
+		"size": 461,
+		"path": "../public/localization/releases/2026.08.08-002/en/navigation.json"
+	},
+	"/localization/releases/2026.08.08-002/en/overview.json": {
+		"type": "application/json",
+		"etag": "\"480-Vo3AFqh7pJUCHEDWGHDW8Fq7P9w\"",
+		"mtime": "2026-08-08T12:48:20.275Z",
+		"size": 1152,
+		"path": "../public/localization/releases/2026.08.08-002/en/overview.json"
+	},
+	"/localization/releases/2026.08.08-002/en/ui-library.json": {
+		"type": "application/json",
+		"etag": "\"4d2-6ed4jXePT5Vwn9314/ifbZznLqo\"",
+		"mtime": "2026-08-08T12:48:20.275Z",
+		"size": 1234,
+		"path": "../public/localization/releases/2026.08.08-002/en/ui-library.json"
+	},
+	"/localization/releases/2026.08.08-002/en/validation.json": {
+		"type": "application/json",
+		"etag": "\"18e-/fU3CEYp2pOxYJoVWHn4pw4jZ9M\"",
+		"mtime": "2026-08-08T12:48:20.275Z",
+		"size": 398,
+		"path": "../public/localization/releases/2026.08.08-002/en/validation.json"
 	},
 	"/localization/releases/2026.08.08-003/de/admin.json": {
 		"type": "application/json",
@@ -1662,6 +892,13 @@ var public_assets_data_default = {
 		"size": 768,
 		"path": "../public/localization/releases/2026.08.08-003/de/api-demo.json"
 	},
+	"/localization/releases/2026.08.08-003/de/architecture.json": {
+		"type": "application/json",
+		"etag": "\"4bf2-O4aKoYdlnv2jbQF5duIC06kErMo\"",
+		"mtime": "2026-08-08T12:48:20.292Z",
+		"size": 19442,
+		"path": "../public/localization/releases/2026.08.08-003/de/architecture.json"
+	},
 	"/localization/releases/2026.08.08-003/de/common.json": {
 		"type": "application/json",
 		"etag": "\"8fa-CniZ2gra52ThoUNkAtm0m8hTzfA\"",
@@ -1669,12 +906,12 @@ var public_assets_data_default = {
 		"size": 2298,
 		"path": "../public/localization/releases/2026.08.08-003/de/common.json"
 	},
-	"/localization/releases/2026.08.08-003/de/architecture.json": {
+	"/localization/releases/2026.08.08-003/de/accessibility.json": {
 		"type": "application/json",
-		"etag": "\"4bf2-O4aKoYdlnv2jbQF5duIC06kErMo\"",
+		"etag": "\"205-Qs3u9WJJ34TcDEGc8zLh4xCyHSQ\"",
 		"mtime": "2026-08-08T12:48:20.292Z",
-		"size": 19442,
-		"path": "../public/localization/releases/2026.08.08-003/de/architecture.json"
+		"size": 517,
+		"path": "../public/localization/releases/2026.08.08-003/de/accessibility.json"
 	},
 	"/localization/releases/2026.08.08-003/de/components.json": {
 		"type": "application/json",
@@ -1690,13 +927,6 @@ var public_assets_data_default = {
 		"size": 453,
 		"path": "../public/localization/releases/2026.08.08-003/de/date-time.json"
 	},
-	"/localization/releases/2026.08.08-003/de/errors.json": {
-		"type": "application/json",
-		"etag": "\"2d5-SKb2Eb6wOCSmNVUzruEGSMwRYoE\"",
-		"mtime": "2026-08-08T12:48:20.292Z",
-		"size": 725,
-		"path": "../public/localization/releases/2026.08.08-003/de/errors.json"
-	},
 	"/localization/releases/2026.08.08-003/de/forms.json": {
 		"type": "application/json",
 		"etag": "\"1d3-0IRk3pjLCk7B27GEWn1VXs2n4CU\"",
@@ -1704,12 +934,12 @@ var public_assets_data_default = {
 		"size": 467,
 		"path": "../public/localization/releases/2026.08.08-003/de/forms.json"
 	},
-	"/localization/releases/2026.08.08-003/de/foundations.json": {
+	"/localization/releases/2026.08.08-002/en/patterns.json": {
 		"type": "application/json",
-		"etag": "\"1e05-EZqpZYEoseLwbVUSkcSC3I/Qs/Q\"",
-		"mtime": "2026-08-08T12:48:20.292Z",
-		"size": 7685,
-		"path": "../public/localization/releases/2026.08.08-003/de/foundations.json"
+		"etag": "\"2519-vA6dfYpxSt2UhF5ehlCXZh4f+Hw\"",
+		"mtime": "2026-08-08T12:48:20.275Z",
+		"size": 9497,
+		"path": "../public/localization/releases/2026.08.08-002/en/patterns.json"
 	},
 	"/localization/releases/2026.08.08-003/de/navigation.json": {
 		"type": "application/json",
@@ -1718,12 +948,12 @@ var public_assets_data_default = {
 		"size": 483,
 		"path": "../public/localization/releases/2026.08.08-003/de/navigation.json"
 	},
-	"/localization/releases/2026.08.08-003/de/overview.json": {
+	"/localization/releases/2026.08.08-003/de/foundations.json": {
 		"type": "application/json",
-		"etag": "\"4a6-Z1YEN7vY7MZZ/Eh8YVx6VnvBZ8Q\"",
+		"etag": "\"1e05-EZqpZYEoseLwbVUSkcSC3I/Qs/Q\"",
 		"mtime": "2026-08-08T12:48:20.292Z",
-		"size": 1190,
-		"path": "../public/localization/releases/2026.08.08-003/de/overview.json"
+		"size": 7685,
+		"path": "../public/localization/releases/2026.08.08-003/de/foundations.json"
 	},
 	"/localization/releases/2026.08.08-003/de/patterns.json": {
 		"type": "application/json",
@@ -1739,20 +969,6 @@ var public_assets_data_default = {
 		"size": 1328,
 		"path": "../public/localization/releases/2026.08.08-003/de/ui-library.json"
 	},
-	"/localization/releases/2026.08.08-003/en/accessibility.json": {
-		"type": "application/json",
-		"etag": "\"1e3-hUhZYgI3xW3i/zTvUS17XUC9Kj0\"",
-		"mtime": "2026-08-08T12:48:20.308Z",
-		"size": 483,
-		"path": "../public/localization/releases/2026.08.08-003/en/accessibility.json"
-	},
-	"/localization/releases/2026.08.08-003/en/admin.json": {
-		"type": "application/json",
-		"etag": "\"2c34-7r5OyTIZL4nFqYoELYuwgUzLSlQ\"",
-		"mtime": "2026-08-08T12:48:20.308Z",
-		"size": 11316,
-		"path": "../public/localization/releases/2026.08.08-003/en/admin.json"
-	},
 	"/localization/releases/2026.08.08-003/de/validation.json": {
 		"type": "application/json",
 		"etag": "\"1bf-/2OFNq4bZY2xwmi6/IHIixfi4Vc\"",
@@ -1760,19 +976,19 @@ var public_assets_data_default = {
 		"size": 447,
 		"path": "../public/localization/releases/2026.08.08-003/de/validation.json"
 	},
-	"/localization/releases/2026.08.08-003/en/api-demo.json": {
+	"/localization/releases/2026.08.08-003/en/accessibility.json": {
 		"type": "application/json",
-		"etag": "\"2fe-dDLAgN4/Ii8WIJBT8qtNtpiC5Vs\"",
+		"etag": "\"1e3-hUhZYgI3xW3i/zTvUS17XUC9Kj0\"",
 		"mtime": "2026-08-08T12:48:20.308Z",
-		"size": 766,
-		"path": "../public/localization/releases/2026.08.08-003/en/api-demo.json"
+		"size": 483,
+		"path": "../public/localization/releases/2026.08.08-003/en/accessibility.json"
 	},
-	"/localization/releases/2026.08.08-003/en/architecture.json": {
+	"/localization/releases/2026.08.08-003/de/overview.json": {
 		"type": "application/json",
-		"etag": "\"46ee-5rH/vahpqhTmFQ9WEFwMPNaRWGU\"",
-		"mtime": "2026-08-08T12:48:20.308Z",
-		"size": 18158,
-		"path": "../public/localization/releases/2026.08.08-003/en/architecture.json"
+		"etag": "\"4a6-Z1YEN7vY7MZZ/Eh8YVx6VnvBZ8Q\"",
+		"mtime": "2026-08-08T12:48:20.292Z",
+		"size": 1190,
+		"path": "../public/localization/releases/2026.08.08-003/de/overview.json"
 	},
 	"/localization/releases/2026.08.08-003/en/common.json": {
 		"type": "application/json",
@@ -1781,12 +997,26 @@ var public_assets_data_default = {
 		"size": 2116,
 		"path": "../public/localization/releases/2026.08.08-003/en/common.json"
 	},
+	"/localization/releases/2026.08.08-003/en/architecture.json": {
+		"type": "application/json",
+		"etag": "\"46ee-5rH/vahpqhTmFQ9WEFwMPNaRWGU\"",
+		"mtime": "2026-08-08T12:48:20.308Z",
+		"size": 18158,
+		"path": "../public/localization/releases/2026.08.08-003/en/architecture.json"
+	},
 	"/localization/releases/2026.08.08-003/en/components.json": {
 		"type": "application/json",
 		"etag": "\"4755-8CKWdxa7tI2pWXVE9ROPe3dVlMg\"",
 		"mtime": "2026-08-08T12:48:20.314Z",
 		"size": 18261,
 		"path": "../public/localization/releases/2026.08.08-003/en/components.json"
+	},
+	"/localization/releases/2026.08.08-003/de/errors.json": {
+		"type": "application/json",
+		"etag": "\"2d5-SKb2Eb6wOCSmNVUzruEGSMwRYoE\"",
+		"mtime": "2026-08-08T12:48:20.292Z",
+		"size": 725,
+		"path": "../public/localization/releases/2026.08.08-003/de/errors.json"
 	},
 	"/localization/releases/2026.08.08-003/en/date-time.json": {
 		"type": "application/json",
@@ -1802,12 +1032,26 @@ var public_assets_data_default = {
 		"size": 664,
 		"path": "../public/localization/releases/2026.08.08-003/en/errors.json"
 	},
+	"/localization/releases/2026.08.08-003/en/admin.json": {
+		"type": "application/json",
+		"etag": "\"2c34-7r5OyTIZL4nFqYoELYuwgUzLSlQ\"",
+		"mtime": "2026-08-08T12:48:20.308Z",
+		"size": 11316,
+		"path": "../public/localization/releases/2026.08.08-003/en/admin.json"
+	},
 	"/localization/releases/2026.08.08-003/en/forms.json": {
 		"type": "application/json",
 		"etag": "\"1ce-NcJF29EVVzOd6ocuNAU4JMWNsjk\"",
 		"mtime": "2026-08-08T12:48:20.317Z",
 		"size": 462,
 		"path": "../public/localization/releases/2026.08.08-003/en/forms.json"
+	},
+	"/localization/releases/2026.08.08-003/en/api-demo.json": {
+		"type": "application/json",
+		"etag": "\"2fe-dDLAgN4/Ii8WIJBT8qtNtpiC5Vs\"",
+		"mtime": "2026-08-08T12:48:20.308Z",
+		"size": 766,
+		"path": "../public/localization/releases/2026.08.08-003/en/api-demo.json"
 	},
 	"/localization/releases/2026.08.08-003/en/foundations.json": {
 		"type": "application/json",
@@ -1816,13 +1060,6 @@ var public_assets_data_default = {
 		"size": 7146,
 		"path": "../public/localization/releases/2026.08.08-003/en/foundations.json"
 	},
-	"/localization/releases/2026.08.08-003/en/navigation.json": {
-		"type": "application/json",
-		"etag": "\"1cd-kw9E7U/SgozcqUOtevXLG5mLq68\"",
-		"mtime": "2026-08-08T12:48:20.319Z",
-		"size": 461,
-		"path": "../public/localization/releases/2026.08.08-003/en/navigation.json"
-	},
 	"/localization/releases/2026.08.08-003/en/overview.json": {
 		"type": "application/json",
 		"etag": "\"480-Vo3AFqh7pJUCHEDWGHDW8Fq7P9w\"",
@@ -1830,19 +1067,12 @@ var public_assets_data_default = {
 		"size": 1152,
 		"path": "../public/localization/releases/2026.08.08-003/en/overview.json"
 	},
-	"/localization/releases/2026.08.08-003/en/patterns.json": {
+	"/localization/releases/2026.08.08-003/en/navigation.json": {
 		"type": "application/json",
-		"etag": "\"2519-vA6dfYpxSt2UhF5ehlCXZh4f+Hw\"",
-		"mtime": "2026-08-08T12:48:20.322Z",
-		"size": 9497,
-		"path": "../public/localization/releases/2026.08.08-003/en/patterns.json"
-	},
-	"/localization/releases/2026.08.08-003/en/validation.json": {
-		"type": "application/json",
-		"etag": "\"18e-/fU3CEYp2pOxYJoVWHn4pw4jZ9M\"",
-		"mtime": "2026-08-08T12:48:20.324Z",
-		"size": 398,
-		"path": "../public/localization/releases/2026.08.08-003/en/validation.json"
+		"etag": "\"1cd-kw9E7U/SgozcqUOtevXLG5mLq68\"",
+		"mtime": "2026-08-08T12:48:20.319Z",
+		"size": 461,
+		"path": "../public/localization/releases/2026.08.08-003/en/navigation.json"
 	},
 	"/localization/releases/2026.08.08-003/en/ui-library.json": {
 		"type": "application/json",
@@ -1851,19 +1081,19 @@ var public_assets_data_default = {
 		"size": 1234,
 		"path": "../public/localization/releases/2026.08.08-003/en/ui-library.json"
 	},
+	"/localization/releases/2026.08.08-003/en/validation.json": {
+		"type": "application/json",
+		"etag": "\"18e-/fU3CEYp2pOxYJoVWHn4pw4jZ9M\"",
+		"mtime": "2026-08-08T12:48:20.324Z",
+		"size": 398,
+		"path": "../public/localization/releases/2026.08.08-003/en/validation.json"
+	},
 	"/localization/releases/2026.08.08-004/bs/accessibility.json": {
 		"type": "application/json",
 		"etag": "\"1ef-Wj59w6MkH4ykd5eCVBtLkYlLivc\"",
 		"mtime": "2026-08-08T12:59:47.583Z",
 		"size": 495,
 		"path": "../public/localization/releases/2026.08.08-004/bs/accessibility.json"
-	},
-	"/localization/releases/2026.08.08-004/bs/admin.json": {
-		"type": "application/json",
-		"etag": "\"2c41-/U+PquL8equwssHfBPHV18axMt8\"",
-		"mtime": "2026-08-08T12:59:47.583Z",
-		"size": 11329,
-		"path": "../public/localization/releases/2026.08.08-004/bs/admin.json"
 	},
 	"/localization/releases/2026.08.08-004/bs/api-demo.json": {
 		"type": "application/json",
@@ -1886,26 +1116,19 @@ var public_assets_data_default = {
 		"size": 2558,
 		"path": "../public/localization/releases/2026.08.08-004/bs/common.json"
 	},
-	"/localization/releases/2026.08.08-004/bs/components.json": {
+	"/localization/releases/2026.08.08-003/en/patterns.json": {
 		"type": "application/json",
-		"etag": "\"49bc-L4PkAAkd2UoHHfhitmLkVLixt50\"",
-		"mtime": "2026-08-08T12:59:47.623Z",
-		"size": 18876,
-		"path": "../public/localization/releases/2026.08.08-004/bs/components.json"
+		"etag": "\"2519-vA6dfYpxSt2UhF5ehlCXZh4f+Hw\"",
+		"mtime": "2026-08-08T12:48:20.322Z",
+		"size": 9497,
+		"path": "../public/localization/releases/2026.08.08-003/en/patterns.json"
 	},
-	"/localization/releases/2026.08.08-004/bs/errors.json": {
+	"/localization/releases/2026.08.08-004/bs/admin.json": {
 		"type": "application/json",
-		"etag": "\"273-fX1wyRD3zEzzwr8etE9/ZHMdM04\"",
-		"mtime": "2026-08-08T12:59:47.639Z",
-		"size": 627,
-		"path": "../public/localization/releases/2026.08.08-004/bs/errors.json"
-	},
-	"/localization/releases/2026.08.08-004/bs/forms.json": {
-		"type": "application/json",
-		"etag": "\"1c0-KRfMj0hjIoYDSxg3sdSsLNKNpsg\"",
-		"mtime": "2026-08-08T12:59:47.648Z",
-		"size": 448,
-		"path": "../public/localization/releases/2026.08.08-004/bs/forms.json"
+		"etag": "\"2c41-/U+PquL8equwssHfBPHV18axMt8\"",
+		"mtime": "2026-08-08T12:59:47.583Z",
+		"size": 11329,
+		"path": "../public/localization/releases/2026.08.08-004/bs/admin.json"
 	},
 	"/localization/releases/2026.08.08-004/bs/date-time.json": {
 		"type": "application/json",
@@ -1914,19 +1137,26 @@ var public_assets_data_default = {
 		"size": 503,
 		"path": "../public/localization/releases/2026.08.08-004/bs/date-time.json"
 	},
+	"/localization/releases/2026.08.08-004/bs/forms.json": {
+		"type": "application/json",
+		"etag": "\"1c0-KRfMj0hjIoYDSxg3sdSsLNKNpsg\"",
+		"mtime": "2026-08-08T12:59:47.648Z",
+		"size": 448,
+		"path": "../public/localization/releases/2026.08.08-004/bs/forms.json"
+	},
+	"/localization/releases/2026.08.08-004/bs/errors.json": {
+		"type": "application/json",
+		"etag": "\"273-fX1wyRD3zEzzwr8etE9/ZHMdM04\"",
+		"mtime": "2026-08-08T12:59:47.639Z",
+		"size": 627,
+		"path": "../public/localization/releases/2026.08.08-004/bs/errors.json"
+	},
 	"/localization/releases/2026.08.08-004/bs/foundations.json": {
 		"type": "application/json",
 		"etag": "\"1c01-U3V+/WMQ9tGMKhAH/4HzBfseI/8\"",
 		"mtime": "2026-08-08T12:59:47.648Z",
 		"size": 7169,
 		"path": "../public/localization/releases/2026.08.08-004/bs/foundations.json"
-	},
-	"/localization/releases/2026.08.08-004/bs/navigation.json": {
-		"type": "application/json",
-		"etag": "\"1bd-CiPPnfO+dFrFS9ahHFXgJvCHJpU\"",
-		"mtime": "2026-08-08T12:59:47.664Z",
-		"size": 445,
-		"path": "../public/localization/releases/2026.08.08-004/bs/navigation.json"
 	},
 	"/localization/releases/2026.08.08-004/bs/overview.json": {
 		"type": "application/json",
@@ -1935,19 +1165,26 @@ var public_assets_data_default = {
 		"size": 1118,
 		"path": "../public/localization/releases/2026.08.08-004/bs/overview.json"
 	},
+	"/localization/releases/2026.08.08-004/bs/navigation.json": {
+		"type": "application/json",
+		"etag": "\"1bd-CiPPnfO+dFrFS9ahHFXgJvCHJpU\"",
+		"mtime": "2026-08-08T12:59:47.664Z",
+		"size": 445,
+		"path": "../public/localization/releases/2026.08.08-004/bs/navigation.json"
+	},
+	"/localization/releases/2026.08.08-004/bs/components.json": {
+		"type": "application/json",
+		"etag": "\"49bc-L4PkAAkd2UoHHfhitmLkVLixt50\"",
+		"mtime": "2026-08-08T12:59:47.623Z",
+		"size": 18876,
+		"path": "../public/localization/releases/2026.08.08-004/bs/components.json"
+	},
 	"/localization/releases/2026.08.08-004/bs/patterns.json": {
 		"type": "application/json",
 		"etag": "\"40da-ixsVfwbnB/5j98ffWpVnAQkERmA\"",
 		"mtime": "2026-08-08T12:59:47.670Z",
 		"size": 16602,
 		"path": "../public/localization/releases/2026.08.08-004/bs/patterns.json"
-	},
-	"/localization/releases/2026.08.08-004/bs/ui-library.json": {
-		"type": "application/json",
-		"etag": "\"4d6-QxNEAEbqYlrehJmwd7134WOAO04\"",
-		"mtime": "2026-08-08T12:59:47.680Z",
-		"size": 1238,
-		"path": "../public/localization/releases/2026.08.08-004/bs/ui-library.json"
 	},
 	"/localization/releases/2026.08.08-004/bs/validation.json": {
 		"type": "application/json",
@@ -1956,12 +1193,12 @@ var public_assets_data_default = {
 		"size": 414,
 		"path": "../public/localization/releases/2026.08.08-004/bs/validation.json"
 	},
-	"/localization/releases/2026.08.08-004/de/accessibility.json": {
+	"/localization/releases/2026.08.08-004/bs/ui-library.json": {
 		"type": "application/json",
-		"etag": "\"1f4-gYs54N7kdwKWazynf1ICGLMWtOI\"",
-		"mtime": "2026-08-08T12:59:47.712Z",
-		"size": 500,
-		"path": "../public/localization/releases/2026.08.08-004/de/accessibility.json"
+		"etag": "\"4d6-QxNEAEbqYlrehJmwd7134WOAO04\"",
+		"mtime": "2026-08-08T12:59:47.680Z",
+		"size": 1238,
+		"path": "../public/localization/releases/2026.08.08-004/bs/ui-library.json"
 	},
 	"/localization/releases/2026.08.08-004/de/admin.json": {
 		"type": "application/json",
@@ -2012,12 +1249,12 @@ var public_assets_data_default = {
 		"size": 713,
 		"path": "../public/localization/releases/2026.08.08-004/de/errors.json"
 	},
-	"/localization/releases/2026.08.08-004/de/foundations.json": {
+	"/localization/releases/2026.08.08-004/de/accessibility.json": {
 		"type": "application/json",
-		"etag": "\"1d6b-Y2PUxAcCdsrMsmn5EnUscP0Qsso\"",
-		"mtime": "2026-08-08T12:59:47.749Z",
-		"size": 7531,
-		"path": "../public/localization/releases/2026.08.08-004/de/foundations.json"
+		"etag": "\"1f4-gYs54N7kdwKWazynf1ICGLMWtOI\"",
+		"mtime": "2026-08-08T12:59:47.712Z",
+		"size": 500,
+		"path": "../public/localization/releases/2026.08.08-004/de/accessibility.json"
 	},
 	"/localization/releases/2026.08.08-004/de/forms.json": {
 		"type": "application/json",
@@ -2032,6 +1269,13 @@ var public_assets_data_default = {
 		"mtime": "2026-08-08T12:59:47.749Z",
 		"size": 466,
 		"path": "../public/localization/releases/2026.08.08-004/de/navigation.json"
+	},
+	"/localization/releases/2026.08.08-004/de/foundations.json": {
+		"type": "application/json",
+		"etag": "\"1d6b-Y2PUxAcCdsrMsmn5EnUscP0Qsso\"",
+		"mtime": "2026-08-08T12:59:47.749Z",
+		"size": 7531,
+		"path": "../public/localization/releases/2026.08.08-004/de/foundations.json"
 	},
 	"/localization/releases/2026.08.08-004/de/overview.json": {
 		"type": "application/json",
@@ -2096,19 +1340,19 @@ var public_assets_data_default = {
 		"size": 2499,
 		"path": "../public/localization/releases/2026.08.08-004/en/common.json"
 	},
-	"/localization/releases/2026.08.08-004/en/date-time.json": {
-		"type": "application/json",
-		"etag": "\"1b0-zfXbJaXtNMmvFC8BwHaTKJawIss\"",
-		"mtime": "2026-08-08T12:59:47.805Z",
-		"size": 432,
-		"path": "../public/localization/releases/2026.08.08-004/en/date-time.json"
-	},
 	"/localization/releases/2026.08.08-004/en/components.json": {
 		"type": "application/json",
 		"etag": "\"473c-NzTFdGarsvjj46Fw4+JWtS4oxBI\"",
 		"mtime": "2026-08-08T12:59:47.805Z",
 		"size": 18236,
 		"path": "../public/localization/releases/2026.08.08-004/en/components.json"
+	},
+	"/localization/releases/2026.08.08-004/en/date-time.json": {
+		"type": "application/json",
+		"etag": "\"1b0-zfXbJaXtNMmvFC8BwHaTKJawIss\"",
+		"mtime": "2026-08-08T12:59:47.805Z",
+		"size": 432,
+		"path": "../public/localization/releases/2026.08.08-004/en/date-time.json"
 	},
 	"/localization/releases/2026.08.08-004/en/errors.json": {
 		"type": "application/json",
@@ -2159,6 +1403,13 @@ var public_assets_data_default = {
 		"size": 1208,
 		"path": "../public/localization/releases/2026.08.08-004/en/ui-library.json"
 	},
+	"/localization/releases/2026.08.08-004/en/validation.json": {
+		"type": "application/json",
+		"etag": "\"186-mcRu3qpNTZO9ggDFyVR8kAX3XFw\"",
+		"mtime": "2026-08-08T12:59:47.834Z",
+		"size": 390,
+		"path": "../public/localization/releases/2026.08.08-004/en/validation.json"
+	},
 	"/localization/releases/2026.08.09-001/bs/accessibility.json": {
 		"type": "application/json",
 		"etag": "\"1ef-Wj59w6MkH4ykd5eCVBtLkYlLivc\"",
@@ -2173,26 +1424,12 @@ var public_assets_data_default = {
 		"size": 11045,
 		"path": "../public/localization/releases/2026.08.09-001/bs/admin.json"
 	},
-	"/localization/releases/2026.08.08-004/en/validation.json": {
-		"type": "application/json",
-		"etag": "\"186-mcRu3qpNTZO9ggDFyVR8kAX3XFw\"",
-		"mtime": "2026-08-08T12:59:47.834Z",
-		"size": 390,
-		"path": "../public/localization/releases/2026.08.08-004/en/validation.json"
-	},
 	"/localization/releases/2026.08.09-001/bs/api-demo.json": {
 		"type": "application/json",
 		"etag": "\"301-IG1Zj4GVmrPpv3JosO69nHwYkiQ\"",
 		"mtime": "2026-08-09T16:50:56.756Z",
 		"size": 769,
 		"path": "../public/localization/releases/2026.08.09-001/bs/api-demo.json"
-	},
-	"/localization/releases/2026.08.09-001/bs/common.json": {
-		"type": "application/json",
-		"etag": "\"9fe-0PtGpDA18SvknaIE7PLDt145a1c\"",
-		"mtime": "2026-08-09T16:50:56.761Z",
-		"size": 2558,
-		"path": "../public/localization/releases/2026.08.09-001/bs/common.json"
 	},
 	"/localization/releases/2026.08.09-001/bs/architecture.json": {
 		"type": "application/json",
@@ -2201,12 +1438,26 @@ var public_assets_data_default = {
 		"size": 20703,
 		"path": "../public/localization/releases/2026.08.09-001/bs/architecture.json"
 	},
+	"/localization/releases/2026.08.09-001/bs/common.json": {
+		"type": "application/json",
+		"etag": "\"9fe-0PtGpDA18SvknaIE7PLDt145a1c\"",
+		"mtime": "2026-08-09T16:50:56.761Z",
+		"size": 2558,
+		"path": "../public/localization/releases/2026.08.09-001/bs/common.json"
+	},
 	"/localization/releases/2026.08.09-001/bs/components.json": {
 		"type": "application/json",
 		"etag": "\"49bc-L4PkAAkd2UoHHfhitmLkVLixt50\"",
 		"mtime": "2026-08-09T16:50:56.762Z",
 		"size": 18876,
 		"path": "../public/localization/releases/2026.08.09-001/bs/components.json"
+	},
+	"/localization/releases/2026.08.09-001/bs/date-time.json": {
+		"type": "application/json",
+		"etag": "\"1f7-VDEgdR/eeV/eEFYXBUZMDUNfDVA\"",
+		"mtime": "2026-08-09T16:50:56.764Z",
+		"size": 503,
+		"path": "../public/localization/releases/2026.08.09-001/bs/date-time.json"
 	},
 	"/localization/releases/2026.08.09-001/bs/errors.json": {
 		"type": "application/json",
@@ -2222,40 +1473,12 @@ var public_assets_data_default = {
 		"size": 448,
 		"path": "../public/localization/releases/2026.08.09-001/bs/forms.json"
 	},
-	"/localization/releases/2026.08.09-001/bs/navigation.json": {
-		"type": "application/json",
-		"etag": "\"1bd-CiPPnfO+dFrFS9ahHFXgJvCHJpU\"",
-		"mtime": "2026-08-09T16:50:56.768Z",
-		"size": 445,
-		"path": "../public/localization/releases/2026.08.09-001/bs/navigation.json"
-	},
-	"/localization/releases/2026.08.09-001/bs/date-time.json": {
-		"type": "application/json",
-		"etag": "\"1f7-VDEgdR/eeV/eEFYXBUZMDUNfDVA\"",
-		"mtime": "2026-08-09T16:50:56.764Z",
-		"size": 503,
-		"path": "../public/localization/releases/2026.08.09-001/bs/date-time.json"
-	},
 	"/localization/releases/2026.08.09-001/bs/foundations.json": {
 		"type": "application/json",
 		"etag": "\"1c01-U3V+/WMQ9tGMKhAH/4HzBfseI/8\"",
 		"mtime": "2026-08-09T16:50:56.767Z",
 		"size": 7169,
 		"path": "../public/localization/releases/2026.08.09-001/bs/foundations.json"
-	},
-	"/localization/releases/2026.08.09-001/bs/ui-library.json": {
-		"type": "application/json",
-		"etag": "\"4d6-QxNEAEbqYlrehJmwd7134WOAO04\"",
-		"mtime": "2026-08-09T16:50:56.774Z",
-		"size": 1238,
-		"path": "../public/localization/releases/2026.08.09-001/bs/ui-library.json"
-	},
-	"/localization/releases/2026.08.09-001/bs/patterns.json": {
-		"type": "application/json",
-		"etag": "\"40da-ixsVfwbnB/5j98ffWpVnAQkERmA\"",
-		"mtime": "2026-08-09T16:50:56.771Z",
-		"size": 16602,
-		"path": "../public/localization/releases/2026.08.09-001/bs/patterns.json"
 	},
 	"/localization/releases/2026.08.09-001/bs/overview.json": {
 		"type": "application/json",
@@ -2264,6 +1487,20 @@ var public_assets_data_default = {
 		"size": 1118,
 		"path": "../public/localization/releases/2026.08.09-001/bs/overview.json"
 	},
+	"/localization/releases/2026.08.09-001/bs/navigation.json": {
+		"type": "application/json",
+		"etag": "\"1bd-CiPPnfO+dFrFS9ahHFXgJvCHJpU\"",
+		"mtime": "2026-08-09T16:50:56.768Z",
+		"size": 445,
+		"path": "../public/localization/releases/2026.08.09-001/bs/navigation.json"
+	},
+	"/localization/releases/2026.08.09-001/bs/patterns.json": {
+		"type": "application/json",
+		"etag": "\"40da-ixsVfwbnB/5j98ffWpVnAQkERmA\"",
+		"mtime": "2026-08-09T16:50:56.771Z",
+		"size": 16602,
+		"path": "../public/localization/releases/2026.08.09-001/bs/patterns.json"
+	},
 	"/localization/releases/2026.08.09-001/bs/registry.json": {
 		"type": "application/json",
 		"etag": "\"b5c-Tg7LIRgR75uT6d07rHaYb6VCIdY\"",
@@ -2271,26 +1508,12 @@ var public_assets_data_default = {
 		"size": 2908,
 		"path": "../public/localization/releases/2026.08.09-001/bs/registry.json"
 	},
-	"/localization/releases/2026.08.09-001/de/api-demo.json": {
+	"/localization/releases/2026.08.09-001/bs/ui-library.json": {
 		"type": "application/json",
-		"etag": "\"2e4-SFmLbf++K4309+hj2g3hD7+wHNQ\"",
-		"mtime": "2026-08-09T16:50:56.809Z",
-		"size": 740,
-		"path": "../public/localization/releases/2026.08.09-001/de/api-demo.json"
-	},
-	"/localization/releases/2026.08.09-001/de/admin.json": {
-		"type": "application/json",
-		"etag": "\"2d18-aaQB/cHlqgu+pf2nha7GFkqyHcU\"",
-		"mtime": "2026-08-09T16:50:56.805Z",
-		"size": 11544,
-		"path": "../public/localization/releases/2026.08.09-001/de/admin.json"
-	},
-	"/localization/releases/2026.08.09-001/de/accessibility.json": {
-		"type": "application/json",
-		"etag": "\"1f4-gYs54N7kdwKWazynf1ICGLMWtOI\"",
-		"mtime": "2026-08-09T16:50:56.803Z",
-		"size": 500,
-		"path": "../public/localization/releases/2026.08.09-001/de/accessibility.json"
+		"etag": "\"4d6-QxNEAEbqYlrehJmwd7134WOAO04\"",
+		"mtime": "2026-08-09T16:50:56.774Z",
+		"size": 1238,
+		"path": "../public/localization/releases/2026.08.09-001/bs/ui-library.json"
 	},
 	"/localization/releases/2026.08.09-001/bs/validation.json": {
 		"type": "application/json",
@@ -2299,19 +1522,26 @@ var public_assets_data_default = {
 		"size": 414,
 		"path": "../public/localization/releases/2026.08.09-001/bs/validation.json"
 	},
-	"/localization/releases/2026.08.09-001/de/components.json": {
+	"/localization/releases/2026.08.09-001/de/accessibility.json": {
 		"type": "application/json",
-		"etag": "\"4fed-egexhvZtNP2HtOLOvt0rGEBYWYI\"",
-		"mtime": "2026-08-09T16:50:56.817Z",
-		"size": 20461,
-		"path": "../public/localization/releases/2026.08.09-001/de/components.json"
+		"etag": "\"1f4-gYs54N7kdwKWazynf1ICGLMWtOI\"",
+		"mtime": "2026-08-09T16:50:56.803Z",
+		"size": 500,
+		"path": "../public/localization/releases/2026.08.09-001/de/accessibility.json"
 	},
-	"/localization/releases/2026.08.09-001/de/common.json": {
+	"/localization/releases/2026.08.09-001/de/admin.json": {
 		"type": "application/json",
-		"etag": "\"a92-HH/Fpfyb7tRaWxf7+QukBYVvd6o\"",
-		"mtime": "2026-08-09T16:50:56.815Z",
-		"size": 2706,
-		"path": "../public/localization/releases/2026.08.09-001/de/common.json"
+		"etag": "\"2d18-aaQB/cHlqgu+pf2nha7GFkqyHcU\"",
+		"mtime": "2026-08-09T16:50:56.805Z",
+		"size": 11544,
+		"path": "../public/localization/releases/2026.08.09-001/de/admin.json"
+	},
+	"/localization/releases/2026.08.09-001/de/api-demo.json": {
+		"type": "application/json",
+		"etag": "\"2e4-SFmLbf++K4309+hj2g3hD7+wHNQ\"",
+		"mtime": "2026-08-09T16:50:56.809Z",
+		"size": 740,
+		"path": "../public/localization/releases/2026.08.09-001/de/api-demo.json"
 	},
 	"/localization/releases/2026.08.09-001/de/architecture.json": {
 		"type": "application/json",
@@ -2320,12 +1550,19 @@ var public_assets_data_default = {
 		"size": 21724,
 		"path": "../public/localization/releases/2026.08.09-001/de/architecture.json"
 	},
-	"/localization/releases/2026.08.09-001/de/errors.json": {
+	"/localization/releases/2026.08.09-001/de/common.json": {
 		"type": "application/json",
-		"etag": "\"2c9-mq7WGv+Moe6693TB+xf2lJtPb+U\"",
-		"mtime": "2026-08-09T16:50:56.822Z",
-		"size": 713,
-		"path": "../public/localization/releases/2026.08.09-001/de/errors.json"
+		"etag": "\"a92-HH/Fpfyb7tRaWxf7+QukBYVvd6o\"",
+		"mtime": "2026-08-09T16:50:56.815Z",
+		"size": 2706,
+		"path": "../public/localization/releases/2026.08.09-001/de/common.json"
+	},
+	"/localization/releases/2026.08.09-001/de/components.json": {
+		"type": "application/json",
+		"etag": "\"4fed-egexhvZtNP2HtOLOvt0rGEBYWYI\"",
+		"mtime": "2026-08-09T16:50:56.817Z",
+		"size": 20461,
+		"path": "../public/localization/releases/2026.08.09-001/de/components.json"
 	},
 	"/localization/releases/2026.08.09-001/de/date-time.json": {
 		"type": "application/json",
@@ -2334,19 +1571,19 @@ var public_assets_data_default = {
 		"size": 440,
 		"path": "../public/localization/releases/2026.08.09-001/de/date-time.json"
 	},
+	"/localization/releases/2026.08.09-001/de/errors.json": {
+		"type": "application/json",
+		"etag": "\"2c9-mq7WGv+Moe6693TB+xf2lJtPb+U\"",
+		"mtime": "2026-08-09T16:50:56.822Z",
+		"size": 713,
+		"path": "../public/localization/releases/2026.08.09-001/de/errors.json"
+	},
 	"/localization/releases/2026.08.09-001/de/forms.json": {
 		"type": "application/json",
 		"etag": "\"1bf-qpL3QIGOn+GR7NVUhYiIZsr7epE\"",
 		"mtime": "2026-08-09T16:50:56.824Z",
 		"size": 447,
 		"path": "../public/localization/releases/2026.08.09-001/de/forms.json"
-	},
-	"/localization/releases/2026.08.09-001/de/navigation.json": {
-		"type": "application/json",
-		"etag": "\"1d2-1uZDXi3/XiAhf4QJov5gZzFv0sY\"",
-		"mtime": "2026-08-09T16:50:56.827Z",
-		"size": 466,
-		"path": "../public/localization/releases/2026.08.09-001/de/navigation.json"
 	},
 	"/localization/releases/2026.08.09-001/de/foundations.json": {
 		"type": "application/json",
@@ -2361,6 +1598,13 @@ var public_assets_data_default = {
 		"mtime": "2026-08-09T16:50:56.827Z",
 		"size": 1156,
 		"path": "../public/localization/releases/2026.08.09-001/de/overview.json"
+	},
+	"/localization/releases/2026.08.09-001/de/navigation.json": {
+		"type": "application/json",
+		"etag": "\"1d2-1uZDXi3/XiAhf4QJov5gZzFv0sY\"",
+		"mtime": "2026-08-09T16:50:56.827Z",
+		"size": 466,
+		"path": "../public/localization/releases/2026.08.09-001/de/navigation.json"
 	},
 	"/localization/releases/2026.08.09-001/de/patterns.json": {
 		"type": "application/json",
@@ -2383,19 +1627,19 @@ var public_assets_data_default = {
 		"size": 1302,
 		"path": "../public/localization/releases/2026.08.09-001/de/ui-library.json"
 	},
-	"/localization/releases/2026.08.09-001/en/accessibility.json": {
-		"type": "application/json",
-		"etag": "\"1d2-LC1IxcO99/IHO/2PSEVdHKFmrn0\"",
-		"mtime": "2026-08-09T16:50:56.851Z",
-		"size": 466,
-		"path": "../public/localization/releases/2026.08.09-001/en/accessibility.json"
-	},
 	"/localization/releases/2026.08.09-001/de/validation.json": {
 		"type": "application/json",
 		"etag": "\"1b7-5XOa3uDYEYMQnRxhd6ztLodAeRY\"",
 		"mtime": "2026-08-09T16:50:56.833Z",
 		"size": 439,
 		"path": "../public/localization/releases/2026.08.09-001/de/validation.json"
+	},
+	"/localization/releases/2026.08.09-001/en/accessibility.json": {
+		"type": "application/json",
+		"etag": "\"1d2-LC1IxcO99/IHO/2PSEVdHKFmrn0\"",
+		"mtime": "2026-08-09T16:50:56.851Z",
+		"size": 466,
+		"path": "../public/localization/releases/2026.08.09-001/en/accessibility.json"
 	},
 	"/localization/releases/2026.08.09-001/en/admin.json": {
 		"type": "application/json",
@@ -2404,12 +1648,12 @@ var public_assets_data_default = {
 		"size": 10660,
 		"path": "../public/localization/releases/2026.08.09-001/en/admin.json"
 	},
-	"/localization/releases/2026.08.09-001/en/common.json": {
+	"/localization/releases/2026.08.09-001/en/api-demo.json": {
 		"type": "application/json",
-		"etag": "\"9c3-WdmLOreL5fqT4LroXklS1PYUWGs\"",
-		"mtime": "2026-08-09T16:50:56.860Z",
-		"size": 2499,
-		"path": "../public/localization/releases/2026.08.09-001/en/common.json"
+		"etag": "\"2e2-yrtYWNrFxkK8vFEAM5Hc7kpCj3M\"",
+		"mtime": "2026-08-09T16:50:56.854Z",
+		"size": 738,
+		"path": "../public/localization/releases/2026.08.09-001/en/api-demo.json"
 	},
 	"/localization/releases/2026.08.09-001/en/architecture.json": {
 		"type": "application/json",
@@ -2418,12 +1662,12 @@ var public_assets_data_default = {
 		"size": 20366,
 		"path": "../public/localization/releases/2026.08.09-001/en/architecture.json"
 	},
-	"/localization/releases/2026.08.09-001/en/api-demo.json": {
+	"/localization/releases/2026.08.09-001/en/common.json": {
 		"type": "application/json",
-		"etag": "\"2e2-yrtYWNrFxkK8vFEAM5Hc7kpCj3M\"",
-		"mtime": "2026-08-09T16:50:56.854Z",
-		"size": 738,
-		"path": "../public/localization/releases/2026.08.09-001/en/api-demo.json"
+		"etag": "\"9c3-WdmLOreL5fqT4LroXklS1PYUWGs\"",
+		"mtime": "2026-08-09T16:50:56.860Z",
+		"size": 2499,
+		"path": "../public/localization/releases/2026.08.09-001/en/common.json"
 	},
 	"/localization/releases/2026.08.09-001/en/components.json": {
 		"type": "application/json",
@@ -2432,13 +1676,6 @@ var public_assets_data_default = {
 		"size": 18236,
 		"path": "../public/localization/releases/2026.08.09-001/en/components.json"
 	},
-	"/localization/releases/2026.08.09-001/en/errors.json": {
-		"type": "application/json",
-		"etag": "\"28c-CA24+brg16Vd+rZwIkDkIj0qLl4\"",
-		"mtime": "2026-08-09T16:50:56.865Z",
-		"size": 652,
-		"path": "../public/localization/releases/2026.08.09-001/en/errors.json"
-	},
 	"/localization/releases/2026.08.09-001/en/date-time.json": {
 		"type": "application/json",
 		"etag": "\"1b0-zfXbJaXtNMmvFC8BwHaTKJawIss\"",
@@ -2446,12 +1683,12 @@ var public_assets_data_default = {
 		"size": 432,
 		"path": "../public/localization/releases/2026.08.09-001/en/date-time.json"
 	},
-	"/localization/releases/2026.08.09-001/en/foundations.json": {
+	"/localization/releases/2026.08.09-001/en/errors.json": {
 		"type": "application/json",
-		"etag": "\"1b50-hkMgVTP6278k1iJsIAzvI/Pnv2s\"",
-		"mtime": "2026-08-09T16:50:56.869Z",
-		"size": 6992,
-		"path": "../public/localization/releases/2026.08.09-001/en/foundations.json"
+		"etag": "\"28c-CA24+brg16Vd+rZwIkDkIj0qLl4\"",
+		"mtime": "2026-08-09T16:50:56.865Z",
+		"size": 652,
+		"path": "../public/localization/releases/2026.08.09-001/en/errors.json"
 	},
 	"/localization/releases/2026.08.09-001/en/forms.json": {
 		"type": "application/json",
@@ -2460,12 +1697,12 @@ var public_assets_data_default = {
 		"size": 442,
 		"path": "../public/localization/releases/2026.08.09-001/en/forms.json"
 	},
-	"/localization/releases/2026.08.09-001/en/overview.json": {
+	"/localization/releases/2026.08.09-001/en/foundations.json": {
 		"type": "application/json",
-		"etag": "\"45e-OtXlHSzL9VzHp1DNYA/q6GgaqX0\"",
-		"mtime": "2026-08-09T16:50:56.873Z",
-		"size": 1118,
-		"path": "../public/localization/releases/2026.08.09-001/en/overview.json"
+		"etag": "\"1b50-hkMgVTP6278k1iJsIAzvI/Pnv2s\"",
+		"mtime": "2026-08-09T16:50:56.869Z",
+		"size": 6992,
+		"path": "../public/localization/releases/2026.08.09-001/en/foundations.json"
 	},
 	"/localization/releases/2026.08.09-001/en/navigation.json": {
 		"type": "application/json",
@@ -2473,6 +1710,13 @@ var public_assets_data_default = {
 		"mtime": "2026-08-09T16:50:56.871Z",
 		"size": 444,
 		"path": "../public/localization/releases/2026.08.09-001/en/navigation.json"
+	},
+	"/localization/releases/2026.08.09-001/en/overview.json": {
+		"type": "application/json",
+		"etag": "\"45e-OtXlHSzL9VzHp1DNYA/q6GgaqX0\"",
+		"mtime": "2026-08-09T16:50:56.873Z",
+		"size": 1118,
+		"path": "../public/localization/releases/2026.08.09-001/en/overview.json"
 	},
 	"/localization/releases/2026.08.09-001/en/patterns.json": {
 		"type": "application/json",
@@ -2501,6 +1745,762 @@ var public_assets_data_default = {
 		"mtime": "2026-08-09T16:50:56.885Z",
 		"size": 390,
 		"path": "../public/localization/releases/2026.08.09-001/en/validation.json"
+	},
+	"/localization/releases/2026.08.08-003/bs/accessibility.json": {
+		"type": "application/json",
+		"etag": "\"200-Bx/CkyqFQzZqB8vbZP+T+MoO8zk\"",
+		"mtime": "2026-08-08T12:48:20.275Z",
+		"size": 512,
+		"path": "../public/localization/releases/2026.08.08-003/bs/accessibility.json"
+	},
+	"/localization/releases/2026.08.08-003/bs/api-demo.json": {
+		"type": "application/json",
+		"etag": "\"31d-AQIEjLmZzwtutiPJC/OKRUdBLxg\"",
+		"mtime": "2026-08-08T12:48:20.275Z",
+		"size": 797,
+		"path": "../public/localization/releases/2026.08.08-003/bs/api-demo.json"
+	},
+	"/localization/releases/2026.08.08-003/bs/admin.json": {
+		"type": "application/json",
+		"etag": "\"2d76-uCsMyI1vawu9pG6YM3tFAATCCdw\"",
+		"mtime": "2026-08-08T12:48:20.275Z",
+		"size": 11638,
+		"path": "../public/localization/releases/2026.08.08-003/bs/admin.json"
+	},
+	"/localization/releases/2026.08.08-003/bs/architecture.json": {
+		"type": "application/json",
+		"etag": "\"4878-rOR1wlfhe1iRtFEi+QypWxlwP4c\"",
+		"mtime": "2026-08-08T12:48:20.275Z",
+		"size": 18552,
+		"path": "../public/localization/releases/2026.08.08-003/bs/architecture.json"
+	},
+	"/localization/releases/2026.08.08-003/bs/components.json": {
+		"type": "application/json",
+		"etag": "\"49d3-HgcTZOBH/GA+z0p7iDHt8inpxdo\"",
+		"mtime": "2026-08-08T12:48:20.275Z",
+		"size": 18899,
+		"path": "../public/localization/releases/2026.08.08-003/bs/components.json"
+	},
+	"/localization/releases/2026.08.08-003/bs/common.json": {
+		"type": "application/json",
+		"etag": "\"87c-QQ6qedrCGWx5XHqeFlBmnxHXmPI\"",
+		"mtime": "2026-08-08T12:48:20.275Z",
+		"size": 2172,
+		"path": "../public/localization/releases/2026.08.08-003/bs/common.json"
+	},
+	"/localization/releases/2026.08.08-003/bs/date-time.json": {
+		"type": "application/json",
+		"etag": "\"204-YYqYPFElz6l2E6k2pzOsuSkrtK8\"",
+		"mtime": "2026-08-08T12:48:20.275Z",
+		"size": 516,
+		"path": "../public/localization/releases/2026.08.08-003/bs/date-time.json"
+	},
+	"/localization/releases/2026.08.08-003/bs/errors.json": {
+		"type": "application/json",
+		"etag": "\"27f-18EZx4t/vreaz56/oC5tWoPEQqw\"",
+		"mtime": "2026-08-08T12:48:20.275Z",
+		"size": 639,
+		"path": "../public/localization/releases/2026.08.08-003/bs/errors.json"
+	},
+	"/localization/releases/2026.08.08-003/bs/forms.json": {
+		"type": "application/json",
+		"etag": "\"1d4-RBWOflJUz9VA5uQGA1hbeMtgBNk\"",
+		"mtime": "2026-08-08T12:48:20.275Z",
+		"size": 468,
+		"path": "../public/localization/releases/2026.08.08-003/bs/forms.json"
+	},
+	"/localization/releases/2026.08.08-003/bs/foundations.json": {
+		"type": "application/json",
+		"etag": "\"1c9b-D46F3jFwXLHDdX1FEpayNfKMYIA\"",
+		"mtime": "2026-08-08T12:48:20.275Z",
+		"size": 7323,
+		"path": "../public/localization/releases/2026.08.08-003/bs/foundations.json"
+	},
+	"/localization/releases/2026.08.08-003/bs/navigation.json": {
+		"type": "application/json",
+		"etag": "\"1ce-kiZ12VgTCeX/gaL/eC05wxvF/3A\"",
+		"mtime": "2026-08-08T12:48:20.275Z",
+		"size": 462,
+		"path": "../public/localization/releases/2026.08.08-003/bs/navigation.json"
+	},
+	"/localization/releases/2026.08.08-003/bs/overview.json": {
+		"type": "application/json",
+		"etag": "\"480-OWXLbLg6jQ3osooiNhxxbUPJN0c\"",
+		"mtime": "2026-08-08T12:48:20.275Z",
+		"size": 1152,
+		"path": "../public/localization/releases/2026.08.08-003/bs/overview.json"
+	},
+	"/localization/releases/2026.08.08-003/bs/patterns.json": {
+		"type": "application/json",
+		"etag": "\"2774-Hb5s6rmW7NV79c2RPg0AwMCIGm0\"",
+		"mtime": "2026-08-08T12:48:20.291Z",
+		"size": 10100,
+		"path": "../public/localization/releases/2026.08.08-003/bs/patterns.json"
+	},
+	"/localization/releases/2026.08.08-003/bs/ui-library.json": {
+		"type": "application/json",
+		"etag": "\"4f0-HITgrhbHPDiOzBlmydMhkbSSFeA\"",
+		"mtime": "2026-08-08T12:48:20.292Z",
+		"size": 1264,
+		"path": "../public/localization/releases/2026.08.08-003/bs/ui-library.json"
+	},
+	"/localization/releases/2026.08.08-003/bs/validation.json": {
+		"type": "application/json",
+		"etag": "\"1a6-6Zcrh6WSVizM9wLueKIC42nu5Eo\"",
+		"mtime": "2026-08-08T12:48:20.292Z",
+		"size": 422,
+		"path": "../public/localization/releases/2026.08.08-003/bs/validation.json"
+	},
+	"/localization/releases/2026.08.07-001/bs/accessibility.json": {
+		"type": "application/json",
+		"etag": "\"200-Bx/CkyqFQzZqB8vbZP+T+MoO8zk\"",
+		"mtime": "2026-08-08T12:48:20.132Z",
+		"size": 512,
+		"path": "../public/localization/releases/2026.08.07-001/bs/accessibility.json"
+	},
+	"/localization/releases/2026.08.07-001/bs/admin.json": {
+		"type": "application/json",
+		"etag": "\"2d3c-9ckVKq70mfeqLERGfT6eggbkKKY\"",
+		"mtime": "2026-08-08T12:48:20.139Z",
+		"size": 11580,
+		"path": "../public/localization/releases/2026.08.07-001/bs/admin.json"
+	},
+	"/localization/releases/2026.08.07-001/bs/api-demo.json": {
+		"type": "application/json",
+		"etag": "\"31d-AQIEjLmZzwtutiPJC/OKRUdBLxg\"",
+		"mtime": "2026-08-08T12:48:20.140Z",
+		"size": 797,
+		"path": "../public/localization/releases/2026.08.07-001/bs/api-demo.json"
+	},
+	"/localization/releases/2026.08.07-001/bs/architecture.json": {
+		"type": "application/json",
+		"etag": "\"489b-/w/U9pAzUFRbqioElk/ofSSFGPo\"",
+		"mtime": "2026-08-08T12:48:20.140Z",
+		"size": 18587,
+		"path": "../public/localization/releases/2026.08.07-001/bs/architecture.json"
+	},
+	"/localization/releases/2026.08.07-001/bs/common.json": {
+		"type": "application/json",
+		"etag": "\"87c-QQ6qedrCGWx5XHqeFlBmnxHXmPI\"",
+		"mtime": "2026-08-08T12:48:20.140Z",
+		"size": 2172,
+		"path": "../public/localization/releases/2026.08.07-001/bs/common.json"
+	},
+	"/localization/releases/2026.08.07-001/bs/date-time.json": {
+		"type": "application/json",
+		"etag": "\"204-YYqYPFElz6l2E6k2pzOsuSkrtK8\"",
+		"mtime": "2026-08-08T12:48:20.140Z",
+		"size": 516,
+		"path": "../public/localization/releases/2026.08.07-001/bs/date-time.json"
+	},
+	"/localization/releases/2026.08.07-001/bs/components.json": {
+		"type": "application/json",
+		"etag": "\"4aae-ED5Sr4fTdquAxXVNLZwrscLd7Eo\"",
+		"mtime": "2026-08-08T12:48:20.140Z",
+		"size": 19118,
+		"path": "../public/localization/releases/2026.08.07-001/bs/components.json"
+	},
+	"/localization/releases/2026.08.07-001/bs/docs.json": {
+		"type": "application/json",
+		"etag": "\"1ed0-Sy+8CL0TnU7VT7Xlsj5fgWvhkQg\"",
+		"mtime": "2026-08-08T12:48:20.140Z",
+		"size": 7888,
+		"path": "../public/localization/releases/2026.08.07-001/bs/docs.json"
+	},
+	"/localization/releases/2026.08.07-001/bs/forms.json": {
+		"type": "application/json",
+		"etag": "\"1d4-RBWOflJUz9VA5uQGA1hbeMtgBNk\"",
+		"mtime": "2026-08-08T12:48:20.148Z",
+		"size": 468,
+		"path": "../public/localization/releases/2026.08.07-001/bs/forms.json"
+	},
+	"/localization/releases/2026.08.07-001/bs/errors.json": {
+		"type": "application/json",
+		"etag": "\"27f-18EZx4t/vreaz56/oC5tWoPEQqw\"",
+		"mtime": "2026-08-08T12:48:20.140Z",
+		"size": 639,
+		"path": "../public/localization/releases/2026.08.07-001/bs/errors.json"
+	},
+	"/localization/releases/2026.08.07-001/bs/foundations.json": {
+		"type": "application/json",
+		"etag": "\"1ca7-DUf38VjIYphJcNR65oO9mpKAuLs\"",
+		"mtime": "2026-08-08T12:48:20.149Z",
+		"size": 7335,
+		"path": "../public/localization/releases/2026.08.07-001/bs/foundations.json"
+	},
+	"/localization/releases/2026.08.07-001/bs/navigation.json": {
+		"type": "application/json",
+		"etag": "\"1ec-36X5U5bfhEz3IUFp0xipyHiJ8QM\"",
+		"mtime": "2026-08-08T12:48:20.151Z",
+		"size": 492,
+		"path": "../public/localization/releases/2026.08.07-001/bs/navigation.json"
+	},
+	"/localization/releases/2026.08.07-001/bs/overview.json": {
+		"type": "application/json",
+		"etag": "\"ade-6bUtmHynxMC67wkY8OWE32eL1G0\"",
+		"mtime": "2026-08-08T12:48:20.152Z",
+		"size": 2782,
+		"path": "../public/localization/releases/2026.08.07-001/bs/overview.json"
+	},
+	"/localization/releases/2026.08.07-001/bs/patterns.json": {
+		"type": "application/json",
+		"etag": "\"2774-Hb5s6rmW7NV79c2RPg0AwMCIGm0\"",
+		"mtime": "2026-08-08T12:48:20.154Z",
+		"size": 10100,
+		"path": "../public/localization/releases/2026.08.07-001/bs/patterns.json"
+	},
+	"/localization/releases/2026.08.07-001/bs/ui-library.json": {
+		"type": "application/json",
+		"etag": "\"4f0-HITgrhbHPDiOzBlmydMhkbSSFeA\"",
+		"mtime": "2026-08-08T12:48:20.155Z",
+		"size": 1264,
+		"path": "../public/localization/releases/2026.08.07-001/bs/ui-library.json"
+	},
+	"/localization/releases/2026.08.07-001/bs/validation.json": {
+		"type": "application/json",
+		"etag": "\"1a6-6Zcrh6WSVizM9wLueKIC42nu5Eo\"",
+		"mtime": "2026-08-08T12:48:20.155Z",
+		"size": 422,
+		"path": "../public/localization/releases/2026.08.07-001/bs/validation.json"
+	},
+	"/localization/releases/2026.08.07-001/de/admin.json": {
+		"type": "application/json",
+		"etag": "\"2ff3-OQ3AQXooT0rrpi9t8rDC43GpoM8\"",
+		"mtime": "2026-08-08T12:48:20.157Z",
+		"size": 12275,
+		"path": "../public/localization/releases/2026.08.07-001/de/admin.json"
+	},
+	"/localization/releases/2026.08.07-001/de/accessibility.json": {
+		"type": "application/json",
+		"etag": "\"205-Qs3u9WJJ34TcDEGc8zLh4xCyHSQ\"",
+		"mtime": "2026-08-08T12:48:20.157Z",
+		"size": 517,
+		"path": "../public/localization/releases/2026.08.07-001/de/accessibility.json"
+	},
+	"/localization/releases/2026.08.07-001/de/api-demo.json": {
+		"type": "application/json",
+		"etag": "\"300-ohK0vABk3v3G2hy79PxDx9KmZwU\"",
+		"mtime": "2026-08-08T12:48:20.157Z",
+		"size": 768,
+		"path": "../public/localization/releases/2026.08.07-001/de/api-demo.json"
+	},
+	"/localization/releases/2026.08.07-001/de/architecture.json": {
+		"type": "application/json",
+		"etag": "\"4d2b-u+tCXFdeIfi58riuPvJzCrO+Mow\"",
+		"mtime": "2026-08-08T12:48:20.157Z",
+		"size": 19755,
+		"path": "../public/localization/releases/2026.08.07-001/de/architecture.json"
+	},
+	"/localization/releases/2026.08.07-001/de/common.json": {
+		"type": "application/json",
+		"etag": "\"8fa-CniZ2gra52ThoUNkAtm0m8hTzfA\"",
+		"mtime": "2026-08-08T12:48:20.161Z",
+		"size": 2298,
+		"path": "../public/localization/releases/2026.08.07-001/de/common.json"
+	},
+	"/localization/releases/2026.08.07-001/de/components.json": {
+		"type": "application/json",
+		"etag": "\"50da-ESOcr9LuDITDo2k/ymZADQuSHKg\"",
+		"mtime": "2026-08-08T12:48:20.161Z",
+		"size": 20698,
+		"path": "../public/localization/releases/2026.08.07-001/de/components.json"
+	},
+	"/localization/releases/2026.08.07-001/de/docs.json": {
+		"type": "application/json",
+		"etag": "\"223a-9V4xyQuTYF1CCMNKYdm20MYuS/E\"",
+		"mtime": "2026-08-08T12:48:20.164Z",
+		"size": 8762,
+		"path": "../public/localization/releases/2026.08.07-001/de/docs.json"
+	},
+	"/localization/releases/2026.08.07-001/de/date-time.json": {
+		"type": "application/json",
+		"etag": "\"1c5-ljVE+B4cw9qNU1uvWfj11T7za8U\"",
+		"mtime": "2026-08-08T12:48:20.161Z",
+		"size": 453,
+		"path": "../public/localization/releases/2026.08.07-001/de/date-time.json"
+	},
+	"/localization/releases/2026.08.07-001/de/errors.json": {
+		"type": "application/json",
+		"etag": "\"2d5-SKb2Eb6wOCSmNVUzruEGSMwRYoE\"",
+		"mtime": "2026-08-08T12:48:20.164Z",
+		"size": 725,
+		"path": "../public/localization/releases/2026.08.07-001/de/errors.json"
+	},
+	"/localization/releases/2026.08.07-001/de/forms.json": {
+		"type": "application/json",
+		"etag": "\"1d3-0IRk3pjLCk7B27GEWn1VXs2n4CU\"",
+		"mtime": "2026-08-08T12:48:20.164Z",
+		"size": 467,
+		"path": "../public/localization/releases/2026.08.07-001/de/forms.json"
+	},
+	"/localization/releases/2026.08.07-001/de/foundations.json": {
+		"type": "application/json",
+		"etag": "\"1e11-8ja/ahLc0LIGSvoqcTZvZwjBVcE\"",
+		"mtime": "2026-08-08T12:48:20.164Z",
+		"size": 7697,
+		"path": "../public/localization/releases/2026.08.07-001/de/foundations.json"
+	},
+	"/localization/releases/2026.08.07-001/de/navigation.json": {
+		"type": "application/json",
+		"etag": "\"201-ov0KeVr6TqqebI55MPJ1xzBfm8Y\"",
+		"mtime": "2026-08-08T12:48:20.164Z",
+		"size": 513,
+		"path": "../public/localization/releases/2026.08.07-001/de/navigation.json"
+	},
+	"/localization/releases/2026.08.07-001/de/overview.json": {
+		"type": "application/json",
+		"etag": "\"b52-i7YThjIau8nec6ClrZ9iasdZegw\"",
+		"mtime": "2026-08-08T12:48:20.164Z",
+		"size": 2898,
+		"path": "../public/localization/releases/2026.08.07-001/de/overview.json"
+	},
+	"/localization/releases/2026.08.07-001/de/patterns.json": {
+		"type": "application/json",
+		"etag": "\"28df-mCwilo8WoN3OdXyS5pOXgAqK6vU\"",
+		"mtime": "2026-08-08T12:48:20.164Z",
+		"size": 10463,
+		"path": "../public/localization/releases/2026.08.07-001/de/patterns.json"
+	},
+	"/localization/releases/2026.08.07-001/de/validation.json": {
+		"type": "application/json",
+		"etag": "\"1bf-/2OFNq4bZY2xwmi6/IHIixfi4Vc\"",
+		"mtime": "2026-08-08T12:48:20.164Z",
+		"size": 447,
+		"path": "../public/localization/releases/2026.08.07-001/de/validation.json"
+	},
+	"/localization/releases/2026.08.07-001/de/ui-library.json": {
+		"type": "application/json",
+		"etag": "\"530-AxXXLAOaQWPoOR+OwRumrLyZl7g\"",
+		"mtime": "2026-08-08T12:48:20.164Z",
+		"size": 1328,
+		"path": "../public/localization/releases/2026.08.07-001/de/ui-library.json"
+	},
+	"/localization/releases/2026.08.07-001/en/accessibility.json": {
+		"type": "application/json",
+		"etag": "\"1e3-hUhZYgI3xW3i/zTvUS17XUC9Kj0\"",
+		"mtime": "2026-08-08T12:48:20.172Z",
+		"size": 483,
+		"path": "../public/localization/releases/2026.08.07-001/en/accessibility.json"
+	},
+	"/localization/releases/2026.08.07-001/en/api-demo.json": {
+		"type": "application/json",
+		"etag": "\"2fe-dDLAgN4/Ii8WIJBT8qtNtpiC5Vs\"",
+		"mtime": "2026-08-08T12:48:20.172Z",
+		"size": 766,
+		"path": "../public/localization/releases/2026.08.07-001/en/api-demo.json"
+	},
+	"/localization/releases/2026.08.07-001/en/admin.json": {
+		"type": "application/json",
+		"etag": "\"2bfc-Eba76dGy1PUFBo3CK6ue44n2xPw\"",
+		"mtime": "2026-08-08T12:48:20.172Z",
+		"size": 11260,
+		"path": "../public/localization/releases/2026.08.07-001/en/admin.json"
+	},
+	"/localization/releases/2026.08.07-001/en/architecture.json": {
+		"type": "application/json",
+		"etag": "\"45b0-4RwwE1y/UWNrf1WyUmjMfxcOEsc\"",
+		"mtime": "2026-08-08T12:48:20.172Z",
+		"size": 17840,
+		"path": "../public/localization/releases/2026.08.07-001/en/architecture.json"
+	},
+	"/localization/releases/2026.08.07-001/en/common.json": {
+		"type": "application/json",
+		"etag": "\"844-OuoJeELj3h3mQ8MRm3TO8dsPs+c\"",
+		"mtime": "2026-08-08T12:48:20.172Z",
+		"size": 2116,
+		"path": "../public/localization/releases/2026.08.07-001/en/common.json"
+	},
+	"/localization/releases/2026.08.07-001/en/components.json": {
+		"type": "application/json",
+		"etag": "\"4814-k6BrvANWavK9eOm5jRbYeC5SJeU\"",
+		"mtime": "2026-08-08T12:48:20.178Z",
+		"size": 18452,
+		"path": "../public/localization/releases/2026.08.07-001/en/components.json"
+	},
+	"/localization/releases/2026.08.07-001/en/errors.json": {
+		"type": "application/json",
+		"etag": "\"298-RUO5zkotdWPSLfV6XLItPHHUZrM\"",
+		"mtime": "2026-08-08T12:48:20.180Z",
+		"size": 664,
+		"path": "../public/localization/releases/2026.08.07-001/en/errors.json"
+	},
+	"/localization/releases/2026.08.07-001/en/date-time.json": {
+		"type": "application/json",
+		"etag": "\"1bd-PgkIsYDNYmoa0J6K6SkyEvQkLYM\"",
+		"mtime": "2026-08-08T12:48:20.178Z",
+		"size": 445,
+		"path": "../public/localization/releases/2026.08.07-001/en/date-time.json"
+	},
+	"/localization/releases/2026.08.07-001/en/forms.json": {
+		"type": "application/json",
+		"etag": "\"1ce-NcJF29EVVzOd6ocuNAU4JMWNsjk\"",
+		"mtime": "2026-08-08T12:48:20.180Z",
+		"size": 462,
+		"path": "../public/localization/releases/2026.08.07-001/en/forms.json"
+	},
+	"/localization/releases/2026.08.07-001/en/foundations.json": {
+		"type": "application/json",
+		"etag": "\"1bf6-2hnaA2bQ4nKqp/JUCQtFRdeU4jo\"",
+		"mtime": "2026-08-08T12:48:20.180Z",
+		"size": 7158,
+		"path": "../public/localization/releases/2026.08.07-001/en/foundations.json"
+	},
+	"/localization/releases/2026.08.07-001/en/navigation.json": {
+		"type": "application/json",
+		"etag": "\"1eb-kH7XoxSLFZjZdnZWkEhOj09JW/M\"",
+		"mtime": "2026-08-08T12:48:20.180Z",
+		"size": 491,
+		"path": "../public/localization/releases/2026.08.07-001/en/navigation.json"
+	},
+	"/localization/releases/2026.08.07-001/en/overview.json": {
+		"type": "application/json",
+		"etag": "\"a54-7Dp1SU6GdYKS/QMI9rrPAoxIvwI\"",
+		"mtime": "2026-08-08T12:48:20.180Z",
+		"size": 2644,
+		"path": "../public/localization/releases/2026.08.07-001/en/overview.json"
+	},
+	"/localization/releases/2026.08.07-001/en/patterns.json": {
+		"type": "application/json",
+		"etag": "\"2519-vA6dfYpxSt2UhF5ehlCXZh4f+Hw\"",
+		"mtime": "2026-08-08T12:48:20.184Z",
+		"size": 9497,
+		"path": "../public/localization/releases/2026.08.07-001/en/patterns.json"
+	},
+	"/localization/releases/2026.08.07-001/en/docs.json": {
+		"type": "application/json",
+		"etag": "\"1da7-KnFvwU6kr1T2UksFpGE2nJjA0G4\"",
+		"mtime": "2026-08-08T12:48:20.178Z",
+		"size": 7591,
+		"path": "../public/localization/releases/2026.08.07-001/en/docs.json"
+	},
+	"/localization/releases/2026.08.07-001/en/ui-library.json": {
+		"type": "application/json",
+		"etag": "\"4d2-6ed4jXePT5Vwn9314/ifbZznLqo\"",
+		"mtime": "2026-08-08T12:48:20.184Z",
+		"size": 1234,
+		"path": "../public/localization/releases/2026.08.07-001/en/ui-library.json"
+	},
+	"/localization/releases/2026.08.08-001/bs/accessibility.json": {
+		"type": "application/json",
+		"etag": "\"200-Bx/CkyqFQzZqB8vbZP+T+MoO8zk\"",
+		"mtime": "2026-08-08T12:48:20.184Z",
+		"size": 512,
+		"path": "../public/localization/releases/2026.08.08-001/bs/accessibility.json"
+	},
+	"/localization/releases/2026.08.07-001/en/validation.json": {
+		"type": "application/json",
+		"etag": "\"18e-/fU3CEYp2pOxYJoVWHn4pw4jZ9M\"",
+		"mtime": "2026-08-08T12:48:20.184Z",
+		"size": 398,
+		"path": "../public/localization/releases/2026.08.07-001/en/validation.json"
+	},
+	"/localization/releases/2026.08.08-001/bs/admin.json": {
+		"type": "application/json",
+		"etag": "\"2d76-uCsMyI1vawu9pG6YM3tFAATCCdw\"",
+		"mtime": "2026-08-08T12:48:20.184Z",
+		"size": 11638,
+		"path": "../public/localization/releases/2026.08.08-001/bs/admin.json"
+	},
+	"/localization/releases/2026.08.08-001/bs/api-demo.json": {
+		"type": "application/json",
+		"etag": "\"31d-AQIEjLmZzwtutiPJC/OKRUdBLxg\"",
+		"mtime": "2026-08-08T12:48:20.184Z",
+		"size": 797,
+		"path": "../public/localization/releases/2026.08.08-001/bs/api-demo.json"
+	},
+	"/localization/releases/2026.08.08-001/bs/architecture.json": {
+		"type": "application/json",
+		"etag": "\"4878-rOR1wlfhe1iRtFEi+QypWxlwP4c\"",
+		"mtime": "2026-08-08T12:48:20.184Z",
+		"size": 18552,
+		"path": "../public/localization/releases/2026.08.08-001/bs/architecture.json"
+	},
+	"/localization/releases/2026.08.08-001/bs/common.json": {
+		"type": "application/json",
+		"etag": "\"915-0yEqUMbj5b5Rq7pvZJJzbsOOHfY\"",
+		"mtime": "2026-08-08T12:58:55.040Z",
+		"size": 2325,
+		"path": "../public/localization/releases/2026.08.08-001/bs/common.json"
+	},
+	"/localization/releases/2026.08.08-001/bs/components.json": {
+		"type": "application/json",
+		"etag": "\"4b51-pV3PvdROS7EDEh1MuxYmb8aKhqg\"",
+		"mtime": "2026-08-08T12:48:20.193Z",
+		"size": 19281,
+		"path": "../public/localization/releases/2026.08.08-001/bs/components.json"
+	},
+	"/localization/releases/2026.08.08-001/bs/date-time.json": {
+		"type": "application/json",
+		"etag": "\"204-YYqYPFElz6l2E6k2pzOsuSkrtK8\"",
+		"mtime": "2026-08-08T12:48:20.195Z",
+		"size": 516,
+		"path": "../public/localization/releases/2026.08.08-001/bs/date-time.json"
+	},
+	"/localization/releases/2026.08.08-001/bs/errors.json": {
+		"type": "application/json",
+		"etag": "\"27f-18EZx4t/vreaz56/oC5tWoPEQqw\"",
+		"mtime": "2026-08-08T12:48:20.196Z",
+		"size": 639,
+		"path": "../public/localization/releases/2026.08.08-001/bs/errors.json"
+	},
+	"/localization/releases/2026.08.08-001/bs/foundations.json": {
+		"type": "application/json",
+		"etag": "\"1c9b-D46F3jFwXLHDdX1FEpayNfKMYIA\"",
+		"mtime": "2026-08-08T12:48:20.196Z",
+		"size": 7323,
+		"path": "../public/localization/releases/2026.08.08-001/bs/foundations.json"
+	},
+	"/localization/releases/2026.08.08-001/bs/forms.json": {
+		"type": "application/json",
+		"etag": "\"1d4-RBWOflJUz9VA5uQGA1hbeMtgBNk\"",
+		"mtime": "2026-08-08T12:48:20.196Z",
+		"size": 468,
+		"path": "../public/localization/releases/2026.08.08-001/bs/forms.json"
+	},
+	"/localization/releases/2026.08.08-001/bs/navigation.json": {
+		"type": "application/json",
+		"etag": "\"1ce-kiZ12VgTCeX/gaL/eC05wxvF/3A\"",
+		"mtime": "2026-08-08T12:48:20.196Z",
+		"size": 462,
+		"path": "../public/localization/releases/2026.08.08-001/bs/navigation.json"
+	},
+	"/localization/releases/2026.08.08-001/bs/patterns.json": {
+		"type": "application/json",
+		"etag": "\"4274-Pf6buD3p++FO/H4LjJIL5KxirPM\"",
+		"mtime": "2026-08-08T12:48:20.196Z",
+		"size": 17012,
+		"path": "../public/localization/releases/2026.08.08-001/bs/patterns.json"
+	},
+	"/localization/releases/2026.08.08-001/bs/ui-library.json": {
+		"type": "application/json",
+		"etag": "\"4f0-HITgrhbHPDiOzBlmydMhkbSSFeA\"",
+		"mtime": "2026-08-08T12:48:20.196Z",
+		"size": 1264,
+		"path": "../public/localization/releases/2026.08.08-001/bs/ui-library.json"
+	},
+	"/localization/releases/2026.08.08-001/bs/overview.json": {
+		"type": "application/json",
+		"etag": "\"480-OWXLbLg6jQ3osooiNhxxbUPJN0c\"",
+		"mtime": "2026-08-08T12:48:20.196Z",
+		"size": 1152,
+		"path": "../public/localization/releases/2026.08.08-001/bs/overview.json"
+	},
+	"/localization/releases/2026.08.08-001/bs/validation.json": {
+		"type": "application/json",
+		"etag": "\"1a6-6Zcrh6WSVizM9wLueKIC42nu5Eo\"",
+		"mtime": "2026-08-08T12:48:20.196Z",
+		"size": 422,
+		"path": "../public/localization/releases/2026.08.08-001/bs/validation.json"
+	},
+	"/localization/releases/2026.08.08-001/de/accessibility.json": {
+		"type": "application/json",
+		"etag": "\"205-Qs3u9WJJ34TcDEGc8zLh4xCyHSQ\"",
+		"mtime": "2026-08-08T12:48:20.196Z",
+		"size": 517,
+		"path": "../public/localization/releases/2026.08.08-001/de/accessibility.json"
+	},
+	"/localization/releases/2026.08.08-001/de/api-demo.json": {
+		"type": "application/json",
+		"etag": "\"300-ohK0vABk3v3G2hy79PxDx9KmZwU\"",
+		"mtime": "2026-08-08T12:48:20.196Z",
+		"size": 768,
+		"path": "../public/localization/releases/2026.08.08-001/de/api-demo.json"
+	},
+	"/localization/releases/2026.08.08-001/de/admin.json": {
+		"type": "application/json",
+		"etag": "\"302b-Y7Jea7UOXrjKqXWWN4wFZj9cY1w\"",
+		"mtime": "2026-08-08T12:48:20.196Z",
+		"size": 12331,
+		"path": "../public/localization/releases/2026.08.08-001/de/admin.json"
+	},
+	"/localization/releases/2026.08.08-001/de/architecture.json": {
+		"type": "application/json",
+		"etag": "\"4bf2-O4aKoYdlnv2jbQF5duIC06kErMo\"",
+		"mtime": "2026-08-08T12:48:20.196Z",
+		"size": 19442,
+		"path": "../public/localization/releases/2026.08.08-001/de/architecture.json"
+	},
+	"/localization/releases/2026.08.08-001/de/common.json": {
+		"type": "application/json",
+		"etag": "\"992-3AqIZGhKAHhRMEJyZmpfRjFk6D0\"",
+		"mtime": "2026-08-08T12:58:55.045Z",
+		"size": 2450,
+		"path": "../public/localization/releases/2026.08.08-001/de/common.json"
+	},
+	"/localization/releases/2026.08.08-001/de/components.json": {
+		"type": "application/json",
+		"etag": "\"5182-zZmvTThVx6uZstyCqoJ0aqVI1x4\"",
+		"mtime": "2026-08-08T12:48:20.210Z",
+		"size": 20866,
+		"path": "../public/localization/releases/2026.08.08-001/de/components.json"
+	},
+	"/localization/releases/2026.08.08-001/de/date-time.json": {
+		"type": "application/json",
+		"etag": "\"1c5-ljVE+B4cw9qNU1uvWfj11T7za8U\"",
+		"mtime": "2026-08-08T12:48:20.210Z",
+		"size": 453,
+		"path": "../public/localization/releases/2026.08.08-001/de/date-time.json"
+	},
+	"/localization/releases/2026.08.08-001/de/errors.json": {
+		"type": "application/json",
+		"etag": "\"2d5-SKb2Eb6wOCSmNVUzruEGSMwRYoE\"",
+		"mtime": "2026-08-08T12:48:20.212Z",
+		"size": 725,
+		"path": "../public/localization/releases/2026.08.08-001/de/errors.json"
+	},
+	"/localization/releases/2026.08.08-001/de/forms.json": {
+		"type": "application/json",
+		"etag": "\"1d3-0IRk3pjLCk7B27GEWn1VXs2n4CU\"",
+		"mtime": "2026-08-08T12:48:20.212Z",
+		"size": 467,
+		"path": "../public/localization/releases/2026.08.08-001/de/forms.json"
+	},
+	"/localization/releases/2026.08.08-001/de/foundations.json": {
+		"type": "application/json",
+		"etag": "\"1e05-EZqpZYEoseLwbVUSkcSC3I/Qs/Q\"",
+		"mtime": "2026-08-08T12:48:20.212Z",
+		"size": 7685,
+		"path": "../public/localization/releases/2026.08.08-001/de/foundations.json"
+	},
+	"/localization/releases/2026.08.08-001/de/navigation.json": {
+		"type": "application/json",
+		"etag": "\"1e3-GPZ+ol9paFwBJ4w5xow7XVp1iRo\"",
+		"mtime": "2026-08-08T12:48:20.212Z",
+		"size": 483,
+		"path": "../public/localization/releases/2026.08.08-001/de/navigation.json"
+	},
+	"/localization/releases/2026.08.08-001/de/overview.json": {
+		"type": "application/json",
+		"etag": "\"4a6-Z1YEN7vY7MZZ/Eh8YVx6VnvBZ8Q\"",
+		"mtime": "2026-08-08T12:48:20.212Z",
+		"size": 1190,
+		"path": "../public/localization/releases/2026.08.08-001/de/overview.json"
+	},
+	"/localization/releases/2026.08.08-001/de/patterns.json": {
+		"type": "application/json",
+		"etag": "\"447b-Yt2M4ltcZ0kAEdyuDtUCGXyfMXE\"",
+		"mtime": "2026-08-08T12:48:20.212Z",
+		"size": 17531,
+		"path": "../public/localization/releases/2026.08.08-001/de/patterns.json"
+	},
+	"/localization/releases/2026.08.08-001/de/ui-library.json": {
+		"type": "application/json",
+		"etag": "\"530-AxXXLAOaQWPoOR+OwRumrLyZl7g\"",
+		"mtime": "2026-08-08T12:48:20.212Z",
+		"size": 1328,
+		"path": "../public/localization/releases/2026.08.08-001/de/ui-library.json"
+	},
+	"/localization/releases/2026.08.08-001/de/validation.json": {
+		"type": "application/json",
+		"etag": "\"1bf-/2OFNq4bZY2xwmi6/IHIixfi4Vc\"",
+		"mtime": "2026-08-08T12:48:20.219Z",
+		"size": 447,
+		"path": "../public/localization/releases/2026.08.08-001/de/validation.json"
+	},
+	"/localization/releases/2026.08.08-001/en/api-demo.json": {
+		"type": "application/json",
+		"etag": "\"2fe-dDLAgN4/Ii8WIJBT8qtNtpiC5Vs\"",
+		"mtime": "2026-08-08T12:48:20.221Z",
+		"size": 766,
+		"path": "../public/localization/releases/2026.08.08-001/en/api-demo.json"
+	},
+	"/localization/releases/2026.08.08-001/en/accessibility.json": {
+		"type": "application/json",
+		"etag": "\"1e3-hUhZYgI3xW3i/zTvUS17XUC9Kj0\"",
+		"mtime": "2026-08-08T12:48:20.220Z",
+		"size": 483,
+		"path": "../public/localization/releases/2026.08.08-001/en/accessibility.json"
+	},
+	"/localization/releases/2026.08.08-001/en/admin.json": {
+		"type": "application/json",
+		"etag": "\"2c34-7r5OyTIZL4nFqYoELYuwgUzLSlQ\"",
+		"mtime": "2026-08-08T12:48:20.221Z",
+		"size": 11316,
+		"path": "../public/localization/releases/2026.08.08-001/en/admin.json"
+	},
+	"/localization/releases/2026.08.08-001/en/common.json": {
+		"type": "application/json",
+		"etag": "\"8d8-hXMFIc5Wzz8ql5hN6odHuUjIlAE\"",
+		"mtime": "2026-08-08T12:58:55.040Z",
+		"size": 2264,
+		"path": "../public/localization/releases/2026.08.08-001/en/common.json"
+	},
+	"/localization/releases/2026.08.08-001/en/components.json": {
+		"type": "application/json",
+		"etag": "\"48d1-vgqqFhB6ereUca3vACauHqPW6YA\"",
+		"mtime": "2026-08-08T12:48:20.221Z",
+		"size": 18641,
+		"path": "../public/localization/releases/2026.08.08-001/en/components.json"
+	},
+	"/localization/releases/2026.08.08-001/en/architecture.json": {
+		"type": "application/json",
+		"etag": "\"46ee-5rH/vahpqhTmFQ9WEFwMPNaRWGU\"",
+		"mtime": "2026-08-08T12:48:20.221Z",
+		"size": 18158,
+		"path": "../public/localization/releases/2026.08.08-001/en/architecture.json"
+	},
+	"/localization/releases/2026.08.08-001/en/date-time.json": {
+		"type": "application/json",
+		"etag": "\"1bd-PgkIsYDNYmoa0J6K6SkyEvQkLYM\"",
+		"mtime": "2026-08-08T12:48:20.228Z",
+		"size": 445,
+		"path": "../public/localization/releases/2026.08.08-001/en/date-time.json"
+	},
+	"/localization/releases/2026.08.08-001/en/errors.json": {
+		"type": "application/json",
+		"etag": "\"298-RUO5zkotdWPSLfV6XLItPHHUZrM\"",
+		"mtime": "2026-08-08T12:48:20.228Z",
+		"size": 664,
+		"path": "../public/localization/releases/2026.08.08-001/en/errors.json"
+	},
+	"/localization/releases/2026.08.08-001/en/foundations.json": {
+		"type": "application/json",
+		"etag": "\"1bea-j3fpT2nL21NYQGWPEIrT+LuzKVM\"",
+		"mtime": "2026-08-08T12:48:20.230Z",
+		"size": 7146,
+		"path": "../public/localization/releases/2026.08.08-001/en/foundations.json"
+	},
+	"/localization/releases/2026.08.08-001/en/navigation.json": {
+		"type": "application/json",
+		"etag": "\"1cd-kw9E7U/SgozcqUOtevXLG5mLq68\"",
+		"mtime": "2026-08-08T12:48:20.230Z",
+		"size": 461,
+		"path": "../public/localization/releases/2026.08.08-001/en/navigation.json"
+	},
+	"/localization/releases/2026.08.08-001/en/forms.json": {
+		"type": "application/json",
+		"etag": "\"1ce-NcJF29EVVzOd6ocuNAU4JMWNsjk\"",
+		"mtime": "2026-08-08T12:48:20.228Z",
+		"size": 462,
+		"path": "../public/localization/releases/2026.08.08-001/en/forms.json"
+	},
+	"/localization/releases/2026.08.08-001/en/overview.json": {
+		"type": "application/json",
+		"etag": "\"480-Vo3AFqh7pJUCHEDWGHDW8Fq7P9w\"",
+		"mtime": "2026-08-08T12:48:20.230Z",
+		"size": 1152,
+		"path": "../public/localization/releases/2026.08.08-001/en/overview.json"
+	},
+	"/localization/releases/2026.08.08-001/en/patterns.json": {
+		"type": "application/json",
+		"etag": "\"3dfb-WzLyVUv1S67gu9pwM/yYl+nFKAA\"",
+		"mtime": "2026-08-08T12:48:20.230Z",
+		"size": 15867,
+		"path": "../public/localization/releases/2026.08.08-001/en/patterns.json"
+	},
+	"/localization/releases/2026.08.08-001/en/validation.json": {
+		"type": "application/json",
+		"etag": "\"18e-/fU3CEYp2pOxYJoVWHn4pw4jZ9M\"",
+		"mtime": "2026-08-08T12:48:20.230Z",
+		"size": 398,
+		"path": "../public/localization/releases/2026.08.08-001/en/validation.json"
+	},
+	"/localization/releases/2026.08.08-001/en/ui-library.json": {
+		"type": "application/json",
+		"etag": "\"4d2-6ed4jXePT5Vwn9314/ifbZznLqo\"",
+		"mtime": "2026-08-08T12:48:20.230Z",
+		"size": 1234,
+		"path": "../public/localization/releases/2026.08.08-001/en/ui-library.json"
 	}
 };
 //#endregion
