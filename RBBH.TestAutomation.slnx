@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/E2ETests/E2ETests.csproj" />
+    <Project Path="src/UnitTests/UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/src/Api/">
+    <Project Path="src/Api/RBBH.TestAutomation.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/Core/">
+    <Project Path="src/Core/RBBH.TestAutomation.Core.csproj" />
+  </Folder>
+</Solution>

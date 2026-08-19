@@ -1,5 +1,5 @@
-using BlazorApp.DTO;
-using BlazorApp.Services;
+using RBBH.TestAutomation.Api.DTO;
+using RBBH.TestAutomation.Api.Services;
 
 namespace UnitTests.Sifarnici;
 

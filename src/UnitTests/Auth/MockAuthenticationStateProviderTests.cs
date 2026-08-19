@@ -1,5 +1,5 @@
 using System.Security.Claims;
-using BlazorApp.Auth;
+using RBBH.TestAutomation.Api.Auth;
 using NSubstitute;
 using Xunit;
 

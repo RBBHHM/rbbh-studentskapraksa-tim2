@@ -1,4 +1,4 @@
-using TestForge.Core.Generation;
+using RBBH.TestAutomation.Core.Generation;
 using Xunit;
 
 namespace UnitTests.TestForge;

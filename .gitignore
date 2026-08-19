@@ -42,19 +42,6 @@ ScaffoldingReadMe.txt
 .env.app
 .env.shared
 
-# Research agent – lokalni podaci (ne commitovati)
-.research/logs/*.jsonl
-.research/tasks/active-task.json
-.research/tasks/completed/*.json
-.research/infra/config.json
-
-# Mentor izvještaji (lokalni, ne commitovati)
-reports/
-
-# Osobni fajlovi (sprintovi, bilješke) – samo lokalno, nikad ne commitovati
-personal/
-.claude/
-
 # Others
 ~$*
 *~

@@ -1,4 +1,4 @@
-using BlazorApp.Auth;
+using RBBH.TestAutomation.Api.Auth;
 
 namespace UnitTests.Roles;
 

@@ -1,4 +1,4 @@
-using BlazorApp.Validators;
+using RBBH.TestAutomation.Api.Validators;
 
 namespace UnitTests.Validators;
 

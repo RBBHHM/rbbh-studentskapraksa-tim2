@@ -1,4 +1,4 @@
-using BlazorApp.Services.Schedules;
+using RBBH.TestAutomation.Api.Services.Schedules;
 using Xunit;
 
 namespace UnitTests.Run;

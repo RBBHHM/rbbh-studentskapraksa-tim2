@@ -2,7 +2,7 @@
 .git
 .github
 .research
-research-cli
+
 node_modules
 Makefile
 README.md

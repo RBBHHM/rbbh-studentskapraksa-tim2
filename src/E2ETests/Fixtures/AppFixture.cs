@@ -40,7 +40,7 @@ public sealed class AppFixture : IAsyncLifetime
                 UseShellExecute = false,
             },
         };
-        // Pokreni BlazorApp u istoj konfiguraciji u kojoj je buildan test projekt.
+        // Pokreni RBBH.TestAutomation.Api u istoj konfiguraciji u kojoj je buildan test projekt.
         // CI builda i testira Release; bez ovoga "dotnet run" default-a na Debug i
         // pokreće svjež Debug build/asset set koji workflow nikad nije validirao.
 #if DEBUG
@@ -51,7 +51,7 @@ public sealed class AppFixture : IAsyncLifetime
 
         _process.StartInfo.ArgumentList.Add("run");
         _process.StartInfo.ArgumentList.Add("--project");
-        _process.StartInfo.ArgumentList.Add("BlazorApp.csproj");
+        _process.StartInfo.ArgumentList.Add("RBBH.TestAutomation.Api.csproj");
         _process.StartInfo.ArgumentList.Add("--configuration");
         _process.StartInfo.ArgumentList.Add(configuration);
         _process.StartInfo.ArgumentList.Add("--no-launch-profile");
@@ -126,12 +126,12 @@ public sealed class AppFixture : IAsyncLifetime
         var dir = AppContext.BaseDirectory;
         while (dir is not null)
         {
-            var blazorProj = Path.Combine(dir, "src", "BlazorApp");
+            var blazorProj = Path.Combine(dir, "src", "RBBH.TestAutomation.Api");
             if (Directory.Exists(blazorProj))
                 return blazorProj;
             dir = Path.GetDirectoryName(dir);
         }
         throw new InvalidOperationException(
-            $"Cannot find src/BlazorApp from {AppContext.BaseDirectory}");
+            $"Cannot find src/RBBH.TestAutomation.Api from {AppContext.BaseDirectory}");
     }
 }

@@ -1,8 +1,8 @@
 using System.Text.Json;
-using BlazorApp.DTO;
-using BlazorApp.Services.Ci;
-using BlazorApp.Services.Run;
-using TestForge.Core.Reporting;
+using RBBH.TestAutomation.Api.DTO;
+using RBBH.TestAutomation.Api.Services.Ci;
+using RBBH.TestAutomation.Api.Services.Run;
+using RBBH.TestAutomation.Core.Reporting;
 using Xunit;
 
 namespace UnitTests.Reporting;

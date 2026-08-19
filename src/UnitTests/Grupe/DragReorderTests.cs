@@ -1,4 +1,4 @@
-using BlazorApp.Services.Groups;
+using RBBH.TestAutomation.Api.Services.Groups;
 
 namespace UnitTests.Grupe;
 

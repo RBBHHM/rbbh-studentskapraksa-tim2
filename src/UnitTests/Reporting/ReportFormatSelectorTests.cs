@@ -1,5 +1,5 @@
-using BlazorApp.Services.Ci;
-using TestForge.Core.Reporting;
+using RBBH.TestAutomation.Api.Services.Ci;
+using RBBH.TestAutomation.Core.Reporting;
 using Xunit;
 
 namespace UnitTests.Reporting;

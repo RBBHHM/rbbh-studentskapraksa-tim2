@@ -1,4 +1,4 @@
-using TestForge.Core.Generation;
+using RBBH.TestAutomation.Core.Generation;
 using Xunit;
 
 namespace UnitTests.TestForge;
@@ -35,7 +35,7 @@ public class RestTestGeneratorTests
         Assert.Contains("GeneratedWebApplicationFactory.cs", names);
         Assert.Contains("GeneratedTests.csproj",           names);
         Assert.Contains("WireMockFixture.cs",               names);
-        Assert.Contains("PostgresContainerFixture.cs",      names);
+        Assert.Contains("SqlServerContainerFixture.cs",      names);
     }
 
     [Fact]
@@ -155,12 +155,12 @@ public class RestTestGeneratorTests
     }
 
     [Fact]
-    public void Generate_Csproj_ContainsTestcontainersPostgres()
+    public void Generate_Csproj_ContainsTestcontainersSqlServer()
     {
         var result = _sut.Generate(BasicSpec());
         var csproj = result.Files.Single(f => f.FileName == "GeneratedTests.csproj").Content;
 
-        Assert.Contains("Testcontainers.PostgreSql", csproj);
+        Assert.Contains("Testcontainers.MsSql", csproj);
     }
 
     [Fact]
@@ -190,7 +190,7 @@ public class RestTestGeneratorTests
                         testFile, StringComparison.OrdinalIgnoreCase);
     }
 
-    // ─── WireMock i Postgres fixture ─────────────────────────────────────────
+    // ─── WireMock i SQL Server fixture ─────────────────────────────────────────
 
     [Fact]
     public void Generate_WireMockFixture_ContainsWireMockServer()
@@ -203,12 +203,12 @@ public class RestTestGeneratorTests
     }
 
     [Fact]
-    public void Generate_PostgresFixture_ContainsPostgreSqlContainer()
+    public void Generate_SqlServerFixture_ContainsMsSqlContainer()
     {
         var result  = _sut.Generate(BasicSpec());
-        var fixture = result.Files.Single(f => f.FileName == "PostgresContainerFixture.cs").Content;
+        var fixture = result.Files.Single(f => f.FileName == "SqlServerContainerFixture.cs").Content;
 
-        Assert.Contains("PostgreSqlContainer", fixture);
+        Assert.Contains("MsSqlContainer", fixture);
         Assert.Contains("IAsyncLifetime",       fixture);
         Assert.Contains("ConnectionString",     fixture);
     }

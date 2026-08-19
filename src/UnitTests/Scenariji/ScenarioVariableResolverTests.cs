@@ -1,5 +1,5 @@
-using BlazorApp.DTO;
-using BlazorApp.Services.Scenarios;
+using RBBH.TestAutomation.Api.DTO;
+using RBBH.TestAutomation.Api.Services.Scenarios;
 
 namespace UnitTests.Scenariji;
 

@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 using System.Xml.Linq;
-using TestForge.Core.Reporting;
+using RBBH.TestAutomation.Core.Reporting;
 using Xunit;
 
 namespace UnitTests.Reporting;

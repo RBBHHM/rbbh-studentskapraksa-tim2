@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using TestForge.Core.Infrastructure;
+using RBBH.TestAutomation.Core.Infrastructure;
 
 namespace UnitTests.TestForge;
 

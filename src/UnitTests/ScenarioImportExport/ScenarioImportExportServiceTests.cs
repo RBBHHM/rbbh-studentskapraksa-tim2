@@ -1,8 +1,8 @@
-using BlazorApp.DTO;
-using BlazorApp.Services;
+using RBBH.TestAutomation.Api.DTO;
+using RBBH.TestAutomation.Api.Services;
 using Microsoft.Extensions.DependencyInjection;
-using TestForge.Core.Domain;
-using TestForge.Core.Domain.Enums;
+using RBBH.TestAutomation.Core.Domain;
+using RBBH.TestAutomation.Core.Domain.Enums;
 
 namespace UnitTests.ScenarioImportExport;
 
@@ -104,7 +104,7 @@ scenarios: []
             {
                 Id = Guid.Empty,
                 Naziv = "Import grupa",
-                Tag = global::TestForge.Core.Domain.Enums.TestTag.Smoke,
+                Tag = global::RBBH.TestAutomation.Core.Domain.Enums.TestTag.Smoke,
                 Prioritet = 1,
             },
             Scenarios = scenarios.ToList(),

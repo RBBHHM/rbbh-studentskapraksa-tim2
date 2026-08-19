@@ -27,9 +27,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\BlazorApp\BlazorApp.csproj" />
-    <ProjectReference Include="..\GIT.TransactionIdempotency\GIT.TransactionIdempotency.csproj" />
-    <ProjectReference Include="..\TestForge.Core\TestForge.Core.csproj" />
+    <ProjectReference Include="..\Api\RBBH.TestAutomation.Api.csproj" />
+    <ProjectReference Include="..\Core\RBBH.TestAutomation.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>

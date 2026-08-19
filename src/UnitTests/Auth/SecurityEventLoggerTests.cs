@@ -1,4 +1,4 @@
-using BlazorApp.Services.Auth;
+using RBBH.TestAutomation.Api.Services.Auth;
 using Microsoft.Extensions.Logging;
 using NSubstitute;
 

@@ -1,4 +1,4 @@
-using BlazorApp.Services.Run;
+using RBBH.TestAutomation.Api.Services.Run;
 
 namespace UnitTests.Run;
 

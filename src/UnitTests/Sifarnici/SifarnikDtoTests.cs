@@ -1,11 +1,11 @@
-using BlazorApp.DTO;
+using RBBH.TestAutomation.Api.DTO;
 
 namespace UnitTests.Sifarnici;
 
 /// <summary>
 /// Testovi za DTO konstante šifarnika.
 ///
-/// Svrha: "lock" na string vrijednosti koje idu direktno u PostgreSQL bazu
+/// Svrha: "lock" na string vrijednosti koje idu direktno u SQL Server bazu
 /// (audit_log.action, audit_log.entity_type). Ako neko promijeni konstantu,
 /// baza prestaje pravilno upisivati zapise — test odmah pukne i upozori.
 /// </summary>
