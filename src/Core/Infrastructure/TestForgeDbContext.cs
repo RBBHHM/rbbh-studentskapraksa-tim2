@@ -11,6 +11,10 @@ public class TestForgeDbContext(DbContextOptions<TestForgeDbContext> options) : 
     public DbSet<ScheduleConfig> Schedules => Set<ScheduleConfig>();
     public DbSet<RunResult> RunResults => Set<RunResult>();
     public DbSet<ApiKey> ApiKeys => Set<ApiKey>();
+    public DbSet<CodeListCategory> CodeListCategories => Set<CodeListCategory>();
+    public DbSet<CodeListValue> CodeListValues => Set<CodeListValue>();
+    public DbSet<ApplicationAuditEntry> AuditEntries => Set<ApplicationAuditEntry>();
+    public DbSet<SecurityAuditEntry> SecurityAuditEntries => Set<SecurityAuditEntry>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -81,6 +85,66 @@ public class TestForgeDbContext(DbContextOptions<TestForgeDbContext> options) : 
             e.Property(x => x.TriggerType).HasConversion<string>().HasMaxLength(20);
             e.Property(x => x.OptionsJson).HasColumnType("text");
             e.Property(x => x.DetailsJson).HasColumnType("text");
+        });
+
+        b.Entity<CodeListCategory>(e =>
+        {
+            e.ToTable("sifarnici_kategorije");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id");
+            e.Property(x => x.Name).HasColumnName("naziv").HasMaxLength(160).IsRequired();
+            e.Property(x => x.Slug).HasColumnName("slug").HasMaxLength(100).IsRequired();
+            e.Property(x => x.Description).HasColumnName("opis").HasMaxLength(1000);
+            e.Property(x => x.Active).HasColumnName("active");
+            e.Property(x => x.CreatedAt).HasColumnName("kreiran_at");
+            e.HasIndex(x => x.Slug).IsUnique();
+        });
+
+        b.Entity<CodeListValue>(e =>
+        {
+            e.ToTable("sifarnici_vrijednosti");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id");
+            e.Property(x => x.CategoryId).HasColumnName("kategorija_id");
+            e.Property(x => x.Name).HasColumnName("naziv").HasMaxLength(160).IsRequired();
+            e.Property(x => x.Code).HasColumnName("kod").HasMaxLength(80);
+            e.Property(x => x.Order).HasColumnName("redoslijed");
+            e.Property(x => x.Active).HasColumnName("active");
+            e.Property(x => x.CreatedBy).HasColumnName("kreiran_od").HasMaxLength(100);
+            e.Property(x => x.CreatedAt).HasColumnName("kreiran_at");
+            e.Property(x => x.UpdatedBy).HasColumnName("izmjenjen_od").HasMaxLength(100);
+            e.Property(x => x.UpdatedAt).HasColumnName("izmjenjen_at");
+            e.HasIndex(x => new { x.CategoryId, x.Name }).IsUnique();
+            e.HasOne(x => x.Category).WithMany(x => x.Values).HasForeignKey(x => x.CategoryId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        b.Entity<ApplicationAuditEntry>(e =>
+        {
+            e.ToTable("audit_log");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id");
+            e.Property(x => x.EntityType).HasColumnName("entity_type").HasMaxLength(100);
+            e.Property(x => x.EntityId).HasColumnName("entity_id");
+            e.Property(x => x.Action).HasColumnName("action").HasMaxLength(30);
+            e.Property(x => x.ChangedBy).HasColumnName("changed_by").HasMaxLength(100);
+            e.Property(x => x.ChangedByName).HasColumnName("changed_by_name").HasMaxLength(200);
+            e.Property(x => x.ChangedAt).HasColumnName("changed_at");
+            e.Property(x => x.OldValues).HasColumnName("old_values");
+            e.Property(x => x.NewValues).HasColumnName("new_values");
+            e.HasIndex(x => new { x.EntityType, x.EntityId, x.ChangedAt });
+        });
+
+        b.Entity<SecurityAuditEntry>(e =>
+        {
+            e.ToTable("security_audit_log");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id").ValueGeneratedOnAdd();
+            e.Property(x => x.TimestampUtc).HasColumnName("timestamp_utc");
+            e.Property(x => x.EventType).HasColumnName("event_type").HasMaxLength(80);
+            e.Property(x => x.Username).HasColumnName("username").HasMaxLength(150);
+            e.Property(x => x.IpAddress).HasColumnName("ip_address").HasMaxLength(64);
+            e.Property(x => x.FailureReason).HasColumnName("failure_reason").HasMaxLength(300);
+            e.HasIndex(x => x.TimestampUtc);
         });
     }
 }

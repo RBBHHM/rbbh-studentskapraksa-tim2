@@ -1,6 +1,6 @@
 # SQL Server i SSMS
 
-Tema 2 koristi Microsoft SQL Server za EF Core, Dapper audit, šifarnike i Hangfire. SQL Server više nije aktivni provider. Bez konfiguracije u Development okruženju koristi se EF Core InMemory baza sa seedovanim grupama i scenarijima te in-memory audit/Hangfire adapterima.
+RBBH Test Automation koristi Microsoft SQL Server kroz EF Core za poslovne podatke, audit, šifarnike i Hangfire. Bez konfiguracije u Development okruženju koristi se EF Core InMemory baza sa seedovanim podacima i in-memory audit/Hangfire adapterima.
 
 ## Windows prijava
 

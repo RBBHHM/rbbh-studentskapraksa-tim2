@@ -2,136 +2,95 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
-using System.Text.Json;
 
 namespace E2ETests.Fixtures;
 
 public sealed class AppFixture : IAsyncLifetime
 {
-    private Process? _process;
-    private string? _testSettingsPath;
+    private Process? _apiProcess;
+    private Process? _webProcess;
     private readonly StringBuilder _output = new();
     public string BaseUrl { get; private set; } = "";
+    public string ApiBaseUrl { get; private set; } = "";
 
     public async Task InitializeAsync()
     {
-        var port = GetFreePort();
-        BaseUrl = $"http://localhost:{port}";
+        var root = FindRepositoryRoot();
+        var apiPort = GetFreePort();
+        var webPort = GetFreePort();
+        ApiBaseUrl = $"http://127.0.0.1:{apiPort}";
+        BaseUrl = $"http://127.0.0.1:{webPort}";
 
-        var projectDir = FindProjectDir();
-
-        // appsettings.Development.json u source direktoriju — garantuje mock mode.
-        // Fajl je u .gitignore pa ne utiče na repo.
-        _testSettingsPath = Path.Combine(projectDir, "appsettings.Development.json");
-        var testConfig = new Dictionary<string, object>
-        {
-            ["MockAuth"] = new Dictionary<string, object> { ["Enabled"] = true, ["ActiveUser"] = "qaengineer1" },
-            ["MockSifarnik"] = new Dictionary<string, object> { ["Enabled"] = true },
-        };
-        await File.WriteAllTextAsync(_testSettingsPath, JsonSerializer.Serialize(testConfig));
-
-        _process = new Process
-        {
-            StartInfo = new ProcessStartInfo("dotnet")
+        _apiProcess = Start("dotnet", Path.Combine(root, "src", "Api"),
+            ["run", "--project", "RBBH.TestAutomation.Api.csproj", "--no-launch-profile", "--no-restore"],
+            new Dictionary<string, string>
             {
-                WorkingDirectory = projectDir,
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-                UseShellExecute = false,
-            },
-        };
-        // Pokreni RBBH.TestAutomation.Api u istoj konfiguraciji u kojoj je buildan test projekt.
-        // CI builda i testira Release; bez ovoga "dotnet run" default-a na Debug i
-        // pokreće svjež Debug build/asset set koji workflow nikad nije validirao.
-#if DEBUG
-        const string configuration = "Debug";
-#else
-        const string configuration = "Release";
-#endif
+                ["ASPNETCORE_URLS"] = ApiBaseUrl,
+                ["ASPNETCORE_ENVIRONMENT"] = "Development",
+                ["DOTNET_ENVIRONMENT"] = "Development",
+                ["MockAuth__Enabled"] = "true",
+                ["MockAuth__ActiveUser"] = "qaengineer1"
+            });
+        await WaitForReady($"{ApiBaseUrl}/health/live", TimeSpan.FromSeconds(120), _apiProcess);
 
-        _process.StartInfo.ArgumentList.Add("run");
-        _process.StartInfo.ArgumentList.Add("--project");
-        _process.StartInfo.ArgumentList.Add("RBBH.TestAutomation.Api.csproj");
-        _process.StartInfo.ArgumentList.Add("--configuration");
-        _process.StartInfo.ArgumentList.Add(configuration);
-        _process.StartInfo.ArgumentList.Add("--no-launch-profile");
-        _process.StartInfo.Environment["ASPNETCORE_URLS"] = BaseUrl;
-        _process.StartInfo.Environment["ASPNETCORE_ENVIRONMENT"] = "Development";
-
-        _process.OutputDataReceived += (_, e) => { if (e.Data is not null) _output.AppendLine(e.Data); };
-        _process.ErrorDataReceived += (_, e) => { if (e.Data is not null) _output.AppendLine(e.Data); };
-
-        _process.Start();
-        _process.BeginOutputReadLine();
-        _process.BeginErrorReadLine();
-
-        await WaitForAppReady(TimeSpan.FromSeconds(120));
+        _webProcess = Start("cmd.exe", Path.Combine(root, "src", "Web"),
+            ["/d", "/s", "/c", "pnpm.cmd dev"],
+            new Dictionary<string, string>
+            {
+                ["WEB_PORT"] = webPort.ToString(),
+                ["API_PROXY_TARGET"] = ApiBaseUrl
+            });
+        await WaitForReady(BaseUrl, TimeSpan.FromSeconds(120), _webProcess);
     }
 
     public Task DisposeAsync()
     {
-        if (_process is { HasExited: false })
-        {
-            _process.Kill(entireProcessTree: true);
-            _process.WaitForExit(5000);
-        }
-        _process?.Dispose();
-
-        if (_testSettingsPath is not null && File.Exists(_testSettingsPath))
-            File.Delete(_testSettingsPath);
-
-        return Task.CompletedTask;
+        Stop(_webProcess); Stop(_apiProcess); return Task.CompletedTask;
     }
 
-    private async Task WaitForAppReady(TimeSpan timeout)
+    private Process Start(string command, string workingDirectory, IReadOnlyList<string> arguments, IReadOnlyDictionary<string, string> environment)
+    {
+        var process = new Process { StartInfo = new ProcessStartInfo(command) { WorkingDirectory = workingDirectory, RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false } };
+        foreach (var argument in arguments) process.StartInfo.ArgumentList.Add(argument);
+        foreach (var (key, value) in environment) process.StartInfo.Environment[key] = value;
+        process.OutputDataReceived += (_, e) => { if (e.Data is not null) _output.AppendLine(e.Data); };
+        process.ErrorDataReceived += (_, e) => { if (e.Data is not null) _output.AppendLine(e.Data); };
+        process.Start(); process.BeginOutputReadLine(); process.BeginErrorReadLine(); return process;
+    }
+
+    private async Task WaitForReady(string url, TimeSpan timeout, Process process)
     {
         using var http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false });
         var deadline = DateTime.UtcNow + timeout;
-        HttpStatusCode? lastStatus = null;
         while (DateTime.UtcNow < deadline)
         {
-            if (_process is { HasExited: true })
-                throw new InvalidOperationException(
-                    $"App process exited with code {_process.ExitCode}.\nOutput:\n{_output}");
-            try
-            {
-                var resp = await http.GetAsync(BaseUrl);
-                lastStatus = resp.StatusCode;
-                // Spreman tek kad "/" vrati 2xx. Redirect (npr. na login) ili 5xx znači
-                // da mock mode/render nije ispravan — ne želimo da testovi krenu protiv
-                // pokvarene stranice pa padnu s nejasnim "locator not visible".
-                if (resp.IsSuccessStatusCode)
-                    return;
-            }
-            catch { /* app not ready yet */ }
-            await Task.Delay(1000);
+            if (process.HasExited) throw new InvalidOperationException($"Proces je završen kodom {process.ExitCode}.\n{_output}");
+            try { if ((await http.GetAsync(url)).StatusCode is >= HttpStatusCode.OK and < HttpStatusCode.BadRequest) return; } catch { }
+            await Task.Delay(500);
         }
-        throw new TimeoutException(
-            $"App did not become ready within {timeout.TotalSeconds}s at {BaseUrl}. " +
-            $"Last HTTP status: {(lastStatus is null ? "no response" : $"{(int)lastStatus} {lastStatus}")}.\n" +
-            $"Output:\n{_output}");
+        throw new TimeoutException($"Aplikacija nije spremna na {url}.\n{_output}");
+    }
+
+    private static void Stop(Process? process)
+    {
+        if (process is { HasExited: false }) { process.Kill(entireProcessTree: true); process.WaitForExit(5000); }
+        process?.Dispose();
     }
 
     private static int GetFreePort()
     {
-        using var listener = new TcpListener(IPAddress.Loopback, 0);
-        listener.Start();
-        var port = ((IPEndPoint)listener.LocalEndpoint).Port;
-        listener.Stop();
-        return port;
+        using var listener = new TcpListener(IPAddress.Loopback, 0); listener.Start();
+        var port = ((IPEndPoint)listener.LocalEndpoint).Port; listener.Stop(); return port;
     }
 
-    private static string FindProjectDir()
+    private static string FindRepositoryRoot()
     {
-        var dir = AppContext.BaseDirectory;
-        while (dir is not null)
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (directory is not null)
         {
-            var blazorProj = Path.Combine(dir, "src", "RBBH.TestAutomation.Api");
-            if (Directory.Exists(blazorProj))
-                return blazorProj;
-            dir = Path.GetDirectoryName(dir);
+            if (File.Exists(Path.Combine(directory.FullName, "RBBH.TestAutomation.slnx"))) return directory.FullName;
+            directory = directory.Parent;
         }
-        throw new InvalidOperationException(
-            $"Cannot find src/RBBH.TestAutomation.Api from {AppContext.BaseDirectory}");
+        throw new InvalidOperationException($"Nije pronađen korijen repozitorija iz {AppContext.BaseDirectory}.");
     }
 }

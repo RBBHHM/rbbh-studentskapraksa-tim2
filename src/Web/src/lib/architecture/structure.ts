@@ -31,7 +31,7 @@ export interface PipelineNode {
 
 export const pipelineNodes: readonly PipelineNode[] = [
   { key: "screen", icon: Sparkles, file: "src/routes/applications.api.tsx", side: "browser" },
-  { key: "client", icon: Boxes, file: "src/lib/api/example-client.ts", side: "browser" },
+  { key: "client", icon: Boxes, file: "src/lib/api/http-client.ts", side: "browser" },
   {
     key: "route",
     icon: ServerCog,

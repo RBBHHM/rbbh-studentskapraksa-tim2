@@ -11,7 +11,7 @@ namespace UnitTests.Mocks.HTTP
     public class HttpClientMock
     {
         // Helper to create a HttpClient with a fake response
-        public static HttpClient CreateHttpClientWithResponse(object contentObject, HttpStatusCode statusCode)
+        public static HttpClient CreateHttpClientWithResponse(object? contentObject, HttpStatusCode statusCode)
         {
             var handler = Substitute.ForPartsOf<FakeHttpMessageHandler>();
             if (contentObject != null)

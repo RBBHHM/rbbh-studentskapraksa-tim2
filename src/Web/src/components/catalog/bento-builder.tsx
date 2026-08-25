@@ -1,4 +1,5 @@
 import * as React from "react";
+import type { TFunction } from "i18next";
 import { Check, Copy, Plus, RotateCcw, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -69,7 +70,7 @@ function BlueprintThumbnail({ tiles }: { tiles: readonly BentoTile[] }) {
   );
 }
 
-function newTile(index: number, t: (key: any) => any): BentoTile {
+function newTile(index: number, t: TFunction<"components">): BentoTile {
 
   return {
     id: `tile-${index}`,

@@ -14,6 +14,72 @@ public static class TestForgeSeed
     {
         var groupIds = await SeedGroupsAsync(db, ct);
         await SeedScenariosAsync(db, groupIds, ct);
+        await SeedOperationalDataAsync(db, groupIds, ct);
+        await SeedCodeListsAsync(db, ct);
+    }
+
+    private static async Task SeedCodeListsAsync(TestForgeDbContext db, CancellationToken ct)
+    {
+        var definitions = new (string Name, string Slug, string Description, string[] Values)[]
+        {
+            ("Vrste scenarija", "scenario-types", "Podržane vrste automatizovanih testova.", ["REST", "UI", "Blazor/bUnit"]),
+            ("HTTP metode", "http-methods", "Metode dostupne REST scenarijima.", ["GET", "POST", "PUT", "PATCH", "DELETE"]),
+            ("Vrste grupa", "group-tags", "Namjena grupe testova.", ["Smoke", "Regression", "Full"]),
+            ("Statusi izvršavanja", "run-states", "Mogući ishodi izvršavanja.", ["Queued", "Running", "Passed", "Failed", "Cancelled"]),
+            ("Vremenske zone", "timezones", "Vremenske zone rasporeda.", ["Europe/Sarajevo", "UTC"]),
+        };
+
+        foreach (var definition in definitions)
+        {
+            var category = await db.CodeListCategories.Include(x => x.Values)
+                .SingleOrDefaultAsync(x => x.Slug == definition.Slug, ct);
+            if (category is null)
+            {
+                category = new CodeListCategory { Name = definition.Name, Slug = definition.Slug, Description = definition.Description };
+                db.CodeListCategories.Add(category);
+            }
+            for (var index = 0; index < definition.Values.Length; index++)
+            {
+                var value = definition.Values[index];
+                if (!category.Values.Any(x => x.Name == value))
+                    category.Values.Add(new CodeListValue { Name = value, Code = value.ToUpperInvariant().Replace('/', '_'), Order = index, CreatedBy = "seed" });
+            }
+        }
+        await db.SaveChangesAsync(ct);
+    }
+
+    private static async Task SeedOperationalDataAsync(
+        TestForgeDbContext db,
+        (Guid Smoke, Guid Regression, Guid Full) groupIds,
+        CancellationToken ct)
+    {
+        if (!await db.Schedules.AnyAsync(ct))
+        {
+            db.Schedules.AddRange(
+                new ScheduleConfig { GroupId = groupIds.Smoke, CronExpression = "0 8 * * 1-5", IsActive = true, Timezone = "Europe/Sarajevo" },
+                new ScheduleConfig { GroupId = groupIds.Regression, CronExpression = "0 20 * * 5", IsActive = true, Timezone = "Europe/Sarajevo" });
+        }
+
+        if (!await db.RunResults.AnyAsync(ct))
+        {
+            db.RunResults.AddRange(
+                new RunResult { GroupId = groupIds.Smoke, State = RunState.Passed, TotalCount = 2, PassedCount = 2, PassRate = 100, Duration = TimeSpan.FromSeconds(4), CompletedAt = DateTime.UtcNow.AddMinutes(-15) },
+                new RunResult { GroupId = groupIds.Regression, State = RunState.Failed, TotalCount = 3, PassedCount = 2, FailedCount = 1, PassRate = 66.67, Duration = TimeSpan.FromSeconds(11), StartedAt = DateTime.UtcNow.AddHours(-2), CompletedAt = DateTime.UtcNow.AddHours(-2).AddSeconds(11) });
+        }
+
+        if (!await db.ApiKeys.AnyAsync(ct))
+        {
+            db.ApiKeys.Add(new ApiKey
+            {
+                Name = "Lokalni CI primjer",
+                Prefix = "local_ci",
+                KeyHash = "development-seed-not-a-real-secret",
+                CreatedBy = "seed",
+                ExpiresAt = DateTime.UtcNow.AddMonths(3)
+            });
+        }
+
+        await db.SaveChangesAsync(ct);
     }
 
     // Vraca (smokeId, regressionId, fullId) — bilo da su upravo kreirane ili vec postoje

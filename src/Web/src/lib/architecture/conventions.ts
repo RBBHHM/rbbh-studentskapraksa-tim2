@@ -64,7 +64,7 @@ export const placementRules: readonly PlacementRule[] = [
     key: "libApi",
     path: "src/lib/api/",
     naming: "generated/api.ts comes from OpenAPI; <domain>-client.ts exposes readable operations",
-    example: "src/lib/api/example-client.ts",
+    example: "src/lib/api/http-client.ts",
   },
   {
     key: "localization",
@@ -149,6 +149,6 @@ export interface MobileTrack {
 /** What to add when the target is a mobile app rather than a website. */
 export const mobileTracks: readonly MobileTrack[] = [
   { key: "responsive", adds: "already included" },
-  { key: "pwa", adds: "public/manifest.webmanifest · vite-plugin-pwa · safe-area padding" },
+  { key: "pwa", adds: "public/manifest.webmanifest · Workbox Webpack plugin · safe-area padding" },
   { key: "native", adds: "expo · nativewind · expo-router · expo-localization" },
 ];

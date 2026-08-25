@@ -1,14 +1,10 @@
 using RBBH.TestAutomation.Api.Auth;
-using RBBH.TestAutomation.Api.Middlewares;
 using RBBH.TestAutomation.Api.Services;
 using RBBH.TestAutomation.Api.Services.ApiKeys;
 using RBBH.TestAutomation.Api.Services.Auth;
 using RBBH.TestAutomation.Api.Services.Notifications;
 using RBBH.TestAutomation.Api.Services.Run;
-using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Options;
 using RBBH.TestAutomation.Core.Generation;
 using RBBH.TestAutomation.Core.Infrastructure;
 using RBBH.TestAutomation.Core.Repositories;
@@ -18,27 +14,11 @@ namespace RBBH.TestAutomation.Api.IoC
     public class DependencyContainer
     {
         /// <summary>
-        /// Registracija autentikacijskih i pratećih servisa — Keycloak OIDC (jedini tok).
-        /// Login/logout idu preko /authentication/* endpointa; cookie principal teče u
-        /// InteractiveServer circuit preko OidcRevalidatingAuthenticationStateProvider.
+        /// Registracija autentikacijskih i pratećih servisa za Keycloak OIDC tok.
+        /// React klijent koristi sigurni server-side cookie; tokeni se ne čuvaju u browser storage-u.
         /// </summary>
         public static void RegisterService(IServiceCollection services, bool useInMemoryDatabase)
         {
-            // Server-side provider koji preuzme cookie principal tokom SSR i drži ga
-            // za životni vijek InteractiveServer circuita.
-            services.AddScoped<AuthenticationStateProvider,
-                OidcRevalidatingAuthenticationStateProvider>();
-
-            // Token refresh handler za odlazne API pozive (CookieOidcRefresher je
-            // registrovan kroz ConfigureCookieOidcRefresh u Program.cs).
-            services.AddTransient<RequestMessageHandler>(sp => new RequestMessageHandler(
-                sp.GetRequiredService<IHttpContextAccessor>(),
-                sp.GetRequiredService<ILogger<RequestMessageHandler>>(),
-                sp.GetRequiredService<CookieOidcRefresher>(),
-                sp.GetRequiredService<IOptionsMonitor<CookieAuthenticationOptions>>(),
-                AuthOptions.OidcScheme
-            ));
-
             // Typed pristup podacima prijavljenog korisnika — čita iz OIDC cookie principal-a.
             services.AddScoped<IUserContext, KeycloakUserContext>();
 
@@ -77,29 +57,6 @@ namespace RBBH.TestAutomation.Api.IoC
             services.AddSingleton<SlackSender>();
             services.AddSingleton<TeamsSender>();
             services.AddScoped<INotificationService, NotificationService>();
-        }
-
-        /// <summary>
-        /// Registracija HTTP klijenata za pozive na backend API.
-        /// Bearer token na odlazne pozive dodaje RequestMessageHandler.
-        /// </summary>
-        public static void RegisterClients(
-            IServiceCollection services,
-            IConfiguration Configuration
-        )
-        {
-            services
-                .AddHttpClient(
-                    "DataProducts",
-                    c =>
-                    {
-                        c.BaseAddress = new Uri(
-                            Configuration["ApiUrl"]?.ToString() ?? string.Empty
-                        );
-                        c.DefaultRequestHeaders.Add("Accept", "application/json");
-                    }
-                )
-                .AddHttpMessageHandler<RequestMessageHandler>();
         }
 
         public static void RegisterTestForge(IServiceCollection services, IConfiguration configuration)

@@ -24,8 +24,12 @@ public sealed class KeycloakAdminService : IKeycloakAdminService
     {
         _http = factory.CreateClient("KeycloakAdmin");
         _cache = cache;
-        _clientId     = config["OpenIDConnectSettings:ClientId"]     ?? "blazor-app";
-        _clientSecret = config["OpenIDConnectSettings:ClientSecret"] ?? string.Empty;
+        _clientId = config["KeycloakAdmin:ClientId"]
+            ?? config["OpenIDConnectSettings:ClientId"]
+            ?? string.Empty;
+        _clientSecret = config["KeycloakAdmin:ClientSecret"]
+            ?? config["OpenIDConnectSettings:ClientSecret"]
+            ?? string.Empty;
 
         // Authority format: "http://keycloak:8080/realms/rbbh"
         var authority = config["OpenIDConnectSettings:Authority"]

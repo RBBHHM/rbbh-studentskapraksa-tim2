@@ -1,8 +1,9 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using RBBH.TestAutomation.Api.Api;
 using RBBH.TestAutomation.Api.Auth;
-using RBBH.TestAutomation.Api.Components;
 using Microsoft.EntityFrameworkCore;
 using RBBH.TestAutomation.Core.Infrastructure;
 using RBBH.TestAutomation.Api.IoC;
@@ -19,13 +20,32 @@ using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
-using MudBlazor;
-using MudBlazor.Services;
 using Serilog;
 using Serilog.Formatting.Elasticsearch;
 using RBBH.TestAutomation.Api.Infrastructure;
+using Microsoft.OpenApi.Models;
+using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddProblemDetails();
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+builder.Services.AddAntiforgery(options =>
+{
+    options.HeaderName = "X-CSRF-TOKEN";
+    options.Cookie.HttpOnly = true;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+        ? CookieSecurePolicy.SameAsRequest
+        : CookieSecurePolicy.Always;
+});
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options => options.SwaggerDoc("v1", new OpenApiInfo
+{
+    Title = "RBBH Test Automation API",
+    Version = "v1",
+    Description = "API za scenarije, grupe, generisanje i izvršavanje automatizovanih testova."
+}));
 
 // Sve teme prihvataju standardni ConnectionStrings:Default. Stari naziv
 // "SQL Server" ostaje podržan radi kompatibilnosti postojećeg deploymenta.
@@ -33,13 +53,6 @@ var standardConnection = SqlServerConnectionFactory.Resolve(builder.Configuratio
 if (!string.IsNullOrWhiteSpace(standardConnection) &&
     string.IsNullOrWhiteSpace(builder.Configuration.GetConnectionString("Default")))
     builder.Configuration["ConnectionStrings:Default"] = standardConnection;
-
-builder.Services.AddRazorComponents().AddInteractiveServerComponents(options =>
-{
-    options.DetailedErrors = builder.Environment.IsDevelopment();
-    options.DisconnectedCircuitRetentionPeriod = TimeSpan.FromMinutes(3);
-    options.DisconnectedCircuitMaxRetained = 100;
-});
 
 builder.Host.UseSerilog(
     (ctx, lc) =>
@@ -87,7 +100,7 @@ if (!mockAuth)
             options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
             options.DefaultAuthenticateScheme = CookieAuthenticationDefaults.AuthenticationScheme;
             options.DefaultSignInScheme = CookieAuthenticationDefaults.AuthenticationScheme;
-            options.DefaultChallengeScheme = AuthOptions.OidcScheme;
+            options.DefaultChallengeScheme = CookieAuthenticationDefaults.AuthenticationScheme;
         })
         .AddCookie(
             CookieAuthenticationDefaults.AuthenticationScheme,
@@ -96,9 +109,21 @@ if (!mockAuth)
                 options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
                 options.Cookie.Path = "/";
                 options.Cookie.HttpOnly = true;
-                options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+                options.Cookie.SecurePolicy = builder.Environment.IsDevelopment()
+                    ? CookieSecurePolicy.SameAsRequest
+                    : CookieSecurePolicy.Always;
                 options.Cookie.SameSite = SameSiteMode.Lax;
                 options.SlidingExpiration = true;
+                options.Events.OnRedirectToLogin = context =>
+                {
+                    if (context.Request.Path.StartsWithSegments("/api"))
+                    {
+                        context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                        return Task.CompletedTask;
+                    }
+                    context.Response.Redirect(context.RedirectUri);
+                    return Task.CompletedTask;
+                };
             }
         )
         .AddOpenIdConnect(
@@ -106,7 +131,7 @@ if (!mockAuth)
             options =>
             {
                 builder.Configuration.GetSection("OpenIDConnectSettings").Bind(options);
-                options.RequireHttpsMetadata = false;
+                options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
                 options.SignInScheme = CookieAuthenticationDefaults.AuthenticationScheme;
                 options.ResponseType = OpenIdConnectResponseType.Code;
                 // response_mode=query (KC vraća GET redirectom umjesto form_post POST-a) +
@@ -139,6 +164,22 @@ if (!mockAuth)
                             {
                                 if (!identity.HasClaim(ClaimTypes.Role, roleClaim.Value))
                                     identity.AddClaim(new Claim(ClaimTypes.Role, roleClaim.Value));
+                            }
+                            var realmAccess = identity.FindFirst("realm_access")?.Value;
+                            if (!string.IsNullOrWhiteSpace(realmAccess))
+                            {
+                                try
+                                {
+                                    using var document = JsonDocument.Parse(realmAccess);
+                                    if (document.RootElement.TryGetProperty("roles", out var roles))
+                                        foreach (var role in roles.EnumerateArray().Select(x => x.GetString()).Where(x => !string.IsNullOrWhiteSpace(x)))
+                                            if (!identity.HasClaim(ClaimTypes.Role, role!))
+                                                identity.AddClaim(new Claim(ClaimTypes.Role, role!));
+                                }
+                                catch (JsonException)
+                                {
+                                    // Neispravan optional claim ne smije srušiti prijavu; autorizacija ostaje bez tih uloga.
+                                }
                             }
                         }
 
@@ -208,7 +249,6 @@ if (!mockAuth)
     builder.Services.AddAuthorization();
 
     DependencyContainer.RegisterService(builder.Services, useInMemoryDatabase);
-    DependencyContainer.RegisterClients(builder.Services, builder.Configuration);
 }
 else
 {
@@ -218,10 +258,6 @@ else
     builder.Services.AddAuthentication("Mock")
         .AddScheme<AuthenticationSchemeOptions, MockHttpAuthHandler>("Mock", null);
     builder.Services.AddAuthorization();
-    // Blazor-level auth — pruža AuthenticationState komponentama.
-    builder.Services.AddScoped<
-        Microsoft.AspNetCore.Components.Authorization.AuthenticationStateProvider,
-        MockAuthenticationStateProvider>();
     builder.Services.AddHttpClient("KeycloakAdmin");
     builder.Services.AddSingleton<IKeycloakAdminService, MockKeycloakAdminService>();
     builder.Services.AddSingleton<IAuditLogStore, InMemoryAuditLogStore>();
@@ -244,14 +280,9 @@ else
 // konfigurisan, a Development bez connection stringa koristi EF Core InMemory.
 DependencyContainer.RegisterTestForge(builder.Services, builder.Configuration);
 
-builder.Services.AddCascadingAuthenticationState();
 builder.Services.AddHttpContextAccessor();
 
-var mockSifarnik = builder.Configuration.GetValue<bool?>("MockSifarnik:Enabled") ?? useInMemoryDatabase;
-if (mockSifarnik)
-    builder.Services.AddSingleton<ISifarnikService, MockSifarnikService>();
-else
-    builder.Services.AddScoped<ISifarnikService, SifarnikService>();
+builder.Services.AddScoped<ISifarnikService, SifarnikService>();
 
 builder.Services.AddScoped<IScenarioImportExportService, ScenarioImportExportService>();
 // US #5 — servis grupa testova (mock/real switch je u AddGroupServices, prati MockGroups:Enabled).
@@ -288,20 +319,7 @@ builder.Services.AddScheduleServices(builder.Configuration);
 // CI/CD run servis — Singleton tracker jobova pokrenutih preko REST API-ja.
 builder.Services.AddSingleton<RBBH.TestAutomation.Api.Services.Ci.ICiRunService, RBBH.TestAutomation.Api.Services.Ci.CiRunService>();
 
-builder.Services.AddMudServices(cfg =>
-{
-    cfg.SnackbarConfiguration.PositionClass = Defaults.Classes.Position.BottomRight;
-    cfg.SnackbarConfiguration.PreventDuplicates = false;
-    cfg.SnackbarConfiguration.NewestOnTop = true;
-    cfg.SnackbarConfiguration.ShowCloseIcon = true;
-    cfg.SnackbarConfiguration.VisibleStateDuration = 3000;
-    cfg.SnackbarConfiguration.HideTransitionDuration = 300;
-    cfg.SnackbarConfiguration.ShowTransitionDuration = 300;
-});
-builder.Services.AddScoped<ToastService>();
 builder.Services.AddMemoryCache();
-builder.Services.AddRazorPages();
-builder.Services.AddServerSideBlazor();
 
 // Iza reverse proxyja (nginx, TLS terminacija): vjeruj X-Forwarded-Proto/For da app
 // zna da je zahtjev stigao kao HTTPS. Bez ovoga OIDC Secure cookie-ji i redirect URI
@@ -311,17 +329,16 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
     options.ForwardedHeaders =
         ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
     // Proxy je u Docker mreži (promjenjiva interna IP) — ne ograničavaj na poznate proxyje.
-    options.KnownNetworks.Clear();
+    options.KnownIPNetworks.Clear();
     options.KnownProxies.Clear();
 });
 
-// DataProtection ključevi na trajni volume — da antiforgery/correlation/auth cookie-ji
-// prežive restart kontejnera (inače se ključ regeneriše i svi enkriptovani cookie-ji se lome).
-// Samo u kontejneru (non-Development): /keys je mountani volume. U Development/E2E app
-// radi bare (dotnet run) gdje /keys ne postoji i nije writable → koristi default lokaciju.
+// DataProtection koristi platformsku lokaciju, osim kada deployment eksplicitno
+// zada trajni direktorij. Putanja nikada nije zakucana u aplikacijskom kodu.
 var dataProtection = builder.Services.AddDataProtection().SetApplicationName("RBBH.TestAutomation.Api");
-if (!builder.Environment.IsDevelopment())
-    dataProtection.PersistKeysToFileSystem(new DirectoryInfo("/keys"));
+var keysPath = builder.Configuration["DataProtection:KeysPath"];
+if (!string.IsNullOrWhiteSpace(keysPath))
+    dataProtection.PersistKeysToFileSystem(new DirectoryInfo(keysPath));
 
 // Health checks prikazuju oba nezavisna podsistema i u fallback režimu.
 var healthChecks = builder.Services.AddHealthChecks();
@@ -332,6 +349,14 @@ var app = builder.Build();
 
 // MORA biti prvi middleware — da scheme/IP budu ispravni prije auth/redirect logike.
 app.UseForwardedHeaders();
+app.Use(async (context, next) =>
+{
+    context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    context.Response.Headers["X-Frame-Options"] = "DENY";
+    context.Response.Headers["Referrer-Policy"] = "no-referrer";
+    context.Response.Headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'";
+    await next();
+});
 
 // Baza se priprema nezavisno od izabranog načina autentifikacije.
 using (var scope = app.Services.CreateScope())
@@ -346,13 +371,14 @@ using (var scope = app.Services.CreateScope())
 
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Error", createScopeForErrors: true);
+    app.UseExceptionHandler();
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment())
+    app.UseHttpsRedirection();
 app.UseStaticFiles();
-app.UseAntiforgery();
+app.UseSwagger(options => options.RouteTemplate = "openapi/{documentName}.json");
 app.UseCookiePolicy(new CookiePolicyOptions { Secure = CookieSecurePolicy.SameAsRequest });
 
 if (!mockAuth)
@@ -400,7 +426,6 @@ if (!mockAuth)
         }
     );
 
-    app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 }
 else
 {
@@ -416,16 +441,52 @@ else
         DisplayStorageConnectionString = false,
     });
 
-    app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 }
+
+app.Use(async (context, next) =>
+{
+    var mutation = HttpMethods.IsPost(context.Request.Method)
+        || HttpMethods.IsPut(context.Request.Method)
+        || HttpMethods.IsPatch(context.Request.Method)
+        || HttpMethods.IsDelete(context.Request.Method);
+    if (mutation && context.Request.Path.StartsWithSegments("/api/frontend"))
+    {
+        var antiforgery = context.RequestServices.GetRequiredService<Microsoft.AspNetCore.Antiforgery.IAntiforgery>();
+        try { await antiforgery.ValidateRequestAsync(context); }
+        catch (Microsoft.AspNetCore.Antiforgery.AntiforgeryValidationException)
+        {
+            context.Response.StatusCode = StatusCodes.Status400BadRequest;
+            await context.Response.WriteAsJsonAsync(new ProblemDetails
+            {
+                Status = StatusCodes.Status400BadRequest,
+                Title = "Sigurnosna provjera zahtjeva nije uspjela.",
+                Detail = "Osvježite stranicu i pokušajte ponovo."
+            });
+            return;
+        }
+    }
+    await next();
+});
 
 // Health endpoint (anoniman) — 200 ako su app + baza + Keycloak zdravi, inače 503.
 app.MapHealthChecks("/health");
 app.MapHealthChecks("/health/live");
 app.MapHealthChecks("/health/ready");
+app.MapGet("/api/security/csrf", (Microsoft.AspNetCore.Antiforgery.IAntiforgery antiforgery, HttpContext context) =>
+{
+    var tokens = antiforgery.GetAndStoreTokens(context);
+    return Results.Ok(new { token = tokens.RequestToken });
+}).RequireAuthorization();
 
 // CI/CD REST API — pokretanje grupa/tagova i polling statusa iz pipeline-a.
 app.MapCiRunEndpoints();
+app.MapFrontendDataEndpoints();
+
+// Ovaj proces je isključivo backend za novi React frontend. U lokalnom radu
+// otvaranje API porta vodi developera na odgovarajući frontend umjesto na
+// uklonjeni prethodni serverski interfejs.
+if (app.Environment.IsDevelopment())
+    app.MapGet("/", () => Results.Redirect("http://localhost:8081"));
 
 app.Run();
 

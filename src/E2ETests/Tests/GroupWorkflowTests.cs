@@ -9,37 +9,33 @@ public sealed class GroupWorkflowTests(AppFixture app, PlaywrightFixture pw) : E
     public async Task CreateGroup_AddScenario_Run_CheckResults()
     {
         // 1. Navigate to Grupe page
-        await NavigateAndWait("/grupe");
-        await Assertions.Expect(Page.Locator("text=Grupe testova")).ToBeVisibleAsync(
+        await NavigateAndWait("/app/groups");
+        await Assertions.Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Groups" })).ToBeVisibleAsync(
             new LocatorAssertionsToBeVisibleOptions { Timeout = 30_000 });
 
         // 2. Click "Nova grupa" button
-        await Page.ClickAsync("button:has-text('Nova grupa')");
-        await Page.WaitForSelectorAsync(".mud-dialog");
+        await Page.GetByRole(AriaRole.Button, new() { Name = "New record" }).ClickAsync();
+        await Page.GetByRole(AriaRole.Dialog).WaitForAsync();
 
         // 3. Fill in group form
-        var dialog = Page.Locator(".mud-dialog");
+        var dialog = Page.GetByRole(AriaRole.Dialog);
         await dialog.Locator("input").First.FillAsync("E2E Test Grupa");
         await dialog.Locator("textarea").First.FillAsync("Kreirana E2E testom");
 
         // 4. Save the group
-        await dialog.Locator("button:has-text('Sačuvaj')").ClickAsync();
-        await Page.WaitForSelectorAsync(".mud-dialog", new PageWaitForSelectorOptions
-        {
-            State = WaitForSelectorState.Hidden,
-            Timeout = 5000,
-        });
+        await dialog.GetByRole(AriaRole.Button, new() { Name = "Save" }).ClickAsync();
+        await Assertions.Expect(dialog).ToBeHiddenAsync();
 
         // 5. Verify group appears in list (use exact match to avoid matching toast)
         await Assertions.Expect(Page.GetByText("E2E Test Grupa", new PageGetByTextOptions { Exact = true }))
             .ToBeVisibleAsync(new LocatorAssertionsToBeVisibleOptions { Timeout = 30_000 });
 
         // 6. Navigate to Scenariji
-        await NavigateAndWait("/scenariji");
-        await Assertions.Expect(Page.Locator("h4:has-text('Scenariji')")).ToBeVisibleAsync();
+        await NavigateAndWait("/app/scenarios");
+        await Assertions.Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Test scenarios" })).ToBeVisibleAsync();
 
         // 7. Verify the page loaded
-        await Assertions.Expect(Page.Locator(".mud-table").First).ToBeVisibleAsync(
+        await Assertions.Expect(Page.Locator("table").First).ToBeVisibleAsync(
             new LocatorAssertionsToBeVisibleOptions { Timeout = 30_000 });
     }
 }

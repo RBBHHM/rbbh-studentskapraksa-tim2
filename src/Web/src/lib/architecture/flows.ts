@@ -33,7 +33,7 @@ export const flows: readonly Flow[] = [
       {
         id: "read-client",
         zone: "browser",
-        file: "src/lib/api/example-client.ts",
+        file: "src/lib/api/http-client.ts",
         snippet: "return apiClient.get<AccountPage>(`/api/public/accounts?${params}`);",
       },
       {
@@ -64,7 +64,7 @@ export const flows: readonly Flow[] = [
       {
         id: "write-reducer",
         zone: "browser",
-        file: "src/lib/api/example-client.ts",
+        file: "src/lib/api/http-client.ts",
         snippet: 'return apiClient.post<Account>("/api/example/accounts", draft);',
       },
       {

@@ -70,7 +70,7 @@ public sealed class HtmlReportFormatter : IRunReportFormatter
         }
 
         sb.AppendLine("</tbody></table>");
-        sb.AppendLine("<p class=\"foot\">Generisano iz TestForge — Test Automation Generator.</p>");
+        sb.AppendLine("<p class=\"foot\">Generisano u RBBH Test Automation aplikaciji.</p>");
         sb.AppendLine("</div></body></html>");
 
         return sb.ToString();

@@ -5,9 +5,9 @@ namespace UnitTests.Mocks.HTTP
     // Helper HttpMessageHandler for faking responses
     public class FakeHttpMessageHandler : HttpMessageHandler
     {
-        private HttpResponseMessage _response;
+        private HttpResponseMessage _response = new(HttpStatusCode.OK);
 
-        public void ConfigureResponse(HttpStatusCode statusCode, object content)
+        public void ConfigureResponse(HttpStatusCode statusCode, object? content)
         {
             _response = new HttpResponseMessage(statusCode);
             if (content != null)

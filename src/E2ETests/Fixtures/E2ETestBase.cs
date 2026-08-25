@@ -52,7 +52,6 @@ public abstract class E2ETestBase : IAsyncLifetime
             WaitUntil = WaitUntilState.Load,
             Timeout = 60_000,
         });
-        // Blazor Server treba vrijeme za SignalR circuit na sporijim CI mašinama.
-        await Page.WaitForTimeoutAsync(3000);
+        await Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
     }
 }

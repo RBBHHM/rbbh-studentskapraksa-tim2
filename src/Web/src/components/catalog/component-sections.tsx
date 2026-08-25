@@ -1,4 +1,5 @@
 import * as React from "react";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import {
   Building2,
@@ -59,7 +60,7 @@ import { Text } from "@/components/ui/typography";
  * a thousand-line page, and so each showcase owns its own interactive state.
  */
 
-function getSideNavSections(t: (key: any) => any): readonly SideNavSection[] {
+function getSideNavSections(t: TFunction<"components">): readonly SideNavSection[] {
   return [
     {
       id: "operate",
