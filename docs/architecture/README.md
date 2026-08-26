@@ -1,6 +1,6 @@
 # Arhitektura
 
-Tok zahtjeva je `Browser → React (src/Web) → isti HTTPS origin → .NET API (src/Api) → Core (src/Core) → EF Core → SQL Server`.
+Tok zahtjeva je `Browser → React (src/Web) → isti HTTPS origin → .NET API (TestGenerator) → Core (TestGenerator/Core) → EF Core → SQL Server`.
 
 - **React/Web** prikazuje RBI komponente, validira unos radi boljeg UX-a, drži server state kroz React Query i koristi jedan HTTP klijent. Ne sadrži tajne niti direktno pristupa bazi ili Keycloaku.
 - **.NET API** je sigurnosna i poslovna granica. Validira svaki zahtjev, vraća standardni Problem Details format, provjerava CSRF, upravlja cookie/OIDC prijavom i izlaže OpenAPI ugovor.

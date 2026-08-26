@@ -13,10 +13,11 @@ Poslovna aplikacija za upravljanje testnim scenarijima, grupama, šifarnicima, r
 
 ## Struktura
 
-- `src/Api` — .NET API, orkestracija izvršavanja, EF Core, background poslovi, audit i Keycloak.
-- `src/Core` — domenski modeli, parseri, generatori i repozitorijski ugovori.
+- `TestGenerator/TestGenerator.csproj` — glavni .NET/OCP servis.
+- `TestGenerator/Core` — domenski modeli, parseri, generatori i repozitorijski ugovori.
+- `TestGenerator/` — sav backend kod, konfiguracija, Dockerfile i backend testovi.
 - `src/Web` — React aplikacija i tipizirani HTTP sloj.
-- `src/UnitTests` i `src/E2ETests` — automatske provjere.
+- `TestGenerator/UnitTests` i `TestGenerator/E2ETests` — automatske provjere.
 
 ## Lokalno pokretanje
 
@@ -70,8 +71,8 @@ pnpm openapi:generate
 ## Provjera i isporuka
 
 ```powershell
-dotnet build RBBH.TestAutomation.slnx --configuration Release
-dotnet test RBBH.TestAutomation.slnx --configuration Release
+dotnet build TestGenerator/TestGenerator.slnx --configuration Release
+dotnet test TestGenerator/TestGenerator.slnx --configuration Release
 cd src/Web
 pnpm localization:validate
 pnpm typecheck
@@ -81,3 +82,5 @@ pnpm build
 ```
 
 Backend ide na OCP, frontend kao statički IIS paket. Više: [arhitektura](docs/architecture/README.md), [lokalni razvoj](docs/development/LOCAL-DEVELOPMENT.md), [konvencije](docs/CONVENTIONS.md) i [deployment](docs/deployment/OCP-IIS.md).
+
+GitHub Environment koristi `PROJECT_PATH=TestGenerator`, `SOLUTION_PATH=TestGenerator.csproj` i `NUGET_CONFIG_PATH=nuget.config`.

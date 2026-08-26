@@ -51,7 +51,7 @@ Seed daje Smoke, Regression i Full grupe, REST/UI/Blazor scenarije, aktivne rasp
 
 ## Automatizovani testovi
 
-- `dotnet test RBBH.TestAutomation.slnx --configuration Release`: 414 unit + 9 E2E/API testa, svi prolaze.
+- `dotnet test TestGenerator/TestGenerator.slnx --configuration Release`: 414 unit + 9 E2E/API testa, svi prolaze.
 - `cd src/Web; pnpm test; pnpm build`: vizuelni ugovor i production bundle.
 - Dok API radi: `powershell -ExecutionPolicy Bypass -File scripts/testing/Test-LocalApi.ps1 -IncludeCrud` izvršava health i potpuni create/update/run/delete tok nad privremenom grupom, scenarijem, rasporedom i API ključem. Privremeni zapisi se uklanjaju u `finally` bloku čak i kada test ne prođe.
 - Testovi pokrivaju generatore, parser, repozitorije, validatore, grupe, scenarije, šifrarnike i HTTP tokove.

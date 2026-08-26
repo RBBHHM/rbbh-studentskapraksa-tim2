@@ -1,15 +1,15 @@
-# OCP i IIS
+# OCP backend i IIS frontend
 
-Backend koristi korijenski `Dockerfile` i tri standardna, neizmijenjena workflowa za OCP. `PROJECT_PATH` pokazuje na `src/Api/RBBH.TestAutomation.Api.csproj`. Connection string, Keycloak, data-protection lokacija, GitHub token i SMTP vrijednosti dolaze iz OCP Secret/ConfigMap resursa; ne upisuju se u appsettings niti u repozitorij.
+Backend i frontend su dva nezavisna deployment artefakta. OCP image sadrži samo backend iz `TestGenerator/`, dok se statički React paket gradi iz `src/Web` i predaje IIS administratoru kao ZIP.
 
-Frontend paket se pravi komandom `pnpm publish:iis` iz `src/Web`. ZIP nastaje u `artifacts/iis/rbbh-test-automation-front.zip` i sadrži `web.config`, SPA shell, lokalizacije i statičke assete.
+Tri fajla u `.github/workflows` ostaju byte-po-byte jednaka DataProducts workflowima. U svakom GitHub Environmentu postavite:
 
-IIS mora:
+| Varijabla | Vrijednost |
+|---|---|
+| `PROJECT_PATH` | `TestGenerator` |
+| `SOLUTION_PATH` | `TestGenerator.csproj` |
+| `NUGET_CONFIG_PATH` | `nuget.config` |
 
-1. nuditi isključivo HTTPS;
-2. raspakovati sadržaj ZIP-a u application root;
-3. imati URL Rewrite modul za SPA fallback iz isporučenog `web.config`;
-4. na serveru/reverse proxyju proslijediti `/api`, `/authentication`, `/health` i `/openapi` na OCP backend;
-5. proslijediti `X-Forwarded-Proto` i originalni host te omogućiti sticky/encrypted auth cookie tok.
+Build workflow koristi `TestGenerator/Dockerfile` sa korijenom repozitorija kao Docker contextom. CodeQL izvršava restore i build nad `TestGenerator/TestGenerator.csproj`. Connection string, Keycloak, data-protection lokacija, GitHub token, SMTP i ostale tajne dolaze iz OCP Secret/ConfigMap resursa i ne upisuju se u image ili Git.
 
-Frontend koristi relativne rute, pa se stvarni IIS/OCP URL ne unosi u build. CORS nije potreban kada preglednik vidi jedan origin. Keycloak redirect URI mora odgovarati javnom IIS URL-u i `/signin-oidc` putanji.
+Frontend paket se pravi komandom `pnpm publish:iis` iz `src/Web`. IIS raspakuje ZIP, nudi HTTPS i SPA fallback te prosljeđuje relativne `/api`, `/authentication`, `/health` i `/openapi` rute prema OCP servisu. Keycloak redirect URI mora odgovarati javnom IIS URL-u i `/signin-oidc` putanji.
