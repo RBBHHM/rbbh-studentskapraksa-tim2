@@ -24,6 +24,14 @@ using Serilog;
 using Serilog.Formatting.Elasticsearch;
 using Microsoft.OpenApi.Models;
 using Microsoft.AspNetCore.Mvc;
+using dotenv.net;
+
+DotEnv.Load();
+
+Console.WriteLine($"Server: {Environment.GetEnvironmentVariable("Database__ServerName")}");
+Console.WriteLine($"Database: {Environment.GetEnvironmentVariable("Database__Name")}");
+Console.WriteLine($"User: {Environment.GetEnvironmentVariable("Database__User")}");
+Console.WriteLine($"Password: {Environment.GetEnvironmentVariable("Database__Password")}");
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddProblemDetails();
