@@ -22,7 +22,6 @@ using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using Serilog;
 using Serilog.Formatting.Elasticsearch;
-using RBBH.TestAutomation.Api.Infrastructure;
 using Microsoft.OpenApi.Models;
 using Microsoft.AspNetCore.Mvc;
 
@@ -47,12 +46,10 @@ builder.Services.AddSwaggerGen(options => options.SwaggerDoc("v1", new OpenApiIn
     Description = "API za scenarije, grupe, generisanje i izvršavanje automatizovanih testova."
 }));
 
-// Sve teme prihvataju standardni ConnectionStrings:Default. Stari naziv
-// "SQL Server" ostaje podržan radi kompatibilnosti postojećeg deploymenta.
-var standardConnection = SqlServerConnectionFactory.Resolve(builder.Configuration);
-if (!string.IsNullOrWhiteSpace(standardConnection) &&
-    string.IsNullOrWhiteSpace(builder.Configuration.GetConnectionString("Default")))
-    builder.Configuration["ConnectionStrings:Default"] = standardConnection;
+var databaseConfigured = ConnectionHelper.IsConfigured(builder.Configuration);
+if (databaseConfigured)
+    builder.Configuration["ConnectionStrings:Default"] =
+        ConnectionHelper.BuildConnection(builder.Configuration);
 
 builder.Host.UseSerilog(
     (ctx, lc) =>
@@ -67,13 +64,12 @@ var oidcSection = builder.Configuration.GetSection("OpenIDConnectSettings");
 var oidcConfigured = !string.IsNullOrWhiteSpace(oidcSection["Authority"])
     && !string.IsNullOrWhiteSpace(oidcSection["ClientId"])
     && !string.IsNullOrWhiteSpace(oidcSection["ClientSecret"]);
-var databaseConfigured = !string.IsNullOrWhiteSpace(builder.Configuration.GetConnectionString("Default"));
 var useInMemoryDatabase = builder.Environment.IsDevelopment() && !databaseConfigured;
 var mockAuth = builder.Environment.IsDevelopment() && (mockAuthRequested is true || !oidcConfigured);
 
 if (!databaseConfigured && !builder.Environment.IsDevelopment())
     throw new InvalidOperationException(
-        "SQL Server nije konfigurisan. Postavite ConnectionStrings__Default ili TEST_AUTOMATION_* varijable.");
+        "SQL Server nije konfigurisan. Postavite Database__ServerName i Database__Name.");
 
 if (useInMemoryDatabase)
     Console.Error.WriteLine("WARNING: SQL Server nije konfigurisan; koristi se lokalna in-memory baza.");
@@ -366,7 +362,8 @@ using (var scope = app.Services.CreateScope())
         await db.Database.MigrateAsync();
     else
         await db.Database.EnsureCreatedAsync();
-    await TestForgeSeed.SeedAsync(db);
+    if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("Staging"))
+        await TestForgeSeed.SeedAsync(db);
 }
 
 if (!app.Environment.IsDevelopment())

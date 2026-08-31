@@ -50,14 +50,18 @@ Lokalni korisnik je `admin`; lozinka se ne traži jer razvojni režim simulira p
 ## SQL Server
 
 ```powershell
-$env:ConnectionStrings__Default='Server=(localdb)\MSSQLLocalDB;Database=rbbh_test_automation;Trusted_Connection=True;Encrypt=True;TrustServerCertificate=True;MultipleActiveResultSets=True'
+$env:Database__ServerName='localhost\SQLEXPRESS'
+$env:Database__Name='TestGenerator_Local'
+$env:Database__IntegratedSecurity='true'
 ```
 
-Alternativno se koriste `TEST_AUTOMATION_SERVER_NAME`, `TEST_AUTOMATION_DATABASE`, `TEST_AUTOMATION_TRUSTED_CONNECTION`, `TEST_AUTOMATION_DB_USER` i `TEST_AUTOMATION_DB_PASSWORD`. Tajne ostaju u secret storeu ili deployment konfiguraciji.
+Ovo je jedini konfiguracijski oblik. Za OCP/SQL korisnika postavite
+`Database__IntegratedSecurity=false`, a User/Password držite u OCP Secretu.
+Backend automatski primjenjuje commitovane EF migracije pri startupu.
 
 ## Keycloak
 
-Za stvarnu prijavu postaviti deployment varijable `OpenIDConnectSettings__Authority`, `OpenIDConnectSettings__ClientId` i `OpenIDConnectSettings__ClientSecret`. Za ekran upravljanja korisnicima preporučen je zaseban service-account klijent kroz `KeycloakAdmin__ClientId` i `KeycloakAdmin__ClientSecret`, sa minimalnim potrebnim Keycloak ovlastima. Frontend ne dobija client secret: prijava, cookie i tokeni ostaju na .NET serveru.
+Za stvarnu prijavu postaviti deployment varijable `OpenIDConnectSettings__Authority`, `OpenIDConnectSettings__ClientId` i `OpenIDConnectSettings__ClientSecret`. Ovo je serverski OIDC/cookie tok kao u DataProductsPortal-u: frontend ne dobija client secret, a profil prijavljenog korisnika i njegove role čita preko zaštićenog API-ja. U Keycloaku još moraju biti dozvoljeni tačni callback/logout URL-ovi OCP servisa. Za ekran upravljanja korisnicima potreban je zaseban service-account klijent kroz `KeycloakAdmin__ClientId` i `KeycloakAdmin__ClientSecret`, sa minimalnim potrebnim ovlastima. Zato client ID i secret bez Authority/realm adrese, redirect URL-ova i rola nisu potpuna konfiguracija.
 
 Realm treba sadržavati role `Administrator`, `QA Lead`, `QA Inzenjer`, `Developer` i `DevOps Inzenjer`. Jedan korisnik može imati više rola.
 
@@ -81,6 +85,6 @@ pnpm test
 pnpm build
 ```
 
-Backend ide na OCP, frontend kao statički IIS paket. Više: [arhitektura](docs/architecture/README.md), [lokalni razvoj](docs/development/LOCAL-DEVELOPMENT.md), [konvencije](docs/CONVENTIONS.md) i [deployment](docs/deployment/OCP-IIS.md).
+Backend ide na OCP, frontend kao statički IIS paket. Više: [arhitektura](docs/architecture/README.md), [lokalni razvoj](docs/development/LOCAL-DEVELOPMENT.md), [SQL Server i migracije](docs/database/SQL-SERVER.md), [varijable](docs/configuration/ENVIRONMENT-VARIABLES.md), [konvencije](docs/CONVENTIONS.md) i [deployment](docs/deployment/OCP-IIS.md).
 
 GitHub Environment koristi `PROJECT_PATH=TestGenerator`, `SOLUTION_PATH=TestGenerator.csproj` i `NUGET_CONFIG_PATH=nuget.config`.

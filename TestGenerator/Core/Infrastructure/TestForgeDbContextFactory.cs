@@ -12,7 +12,8 @@ public class TestForgeDbContextFactory : IDesignTimeDbContextFactory<TestForgeDb
     public TestForgeDbContext CreateDbContext(string[] args)
     {
         var opts = new DbContextOptionsBuilder<TestForgeDbContext>()
-            .UseSqlServer("Server=(localdb)\\MSSQLLocalDB;Database=rbbh_test_automation;Trusted_Connection=True;TrustServerCertificate=True")
+            .UseSqlServer(ConnectionHelper.BuildConnection(key =>
+                Environment.GetEnvironmentVariable(key.Replace(":", "__"))))
             .Options;
         return new TestForgeDbContext(opts);
     }
