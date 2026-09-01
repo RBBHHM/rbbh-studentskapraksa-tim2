@@ -6,7 +6,7 @@
     <NuGetAudit>false</NuGetAudit>
 
     <RootNamespace>RBBH.TestAutomation.Api</RootNamespace>
-    <AssemblyName>DATA_CORE</AssemblyName>
+    <AssemblyName>TestGenerator</AssemblyName>
     <OutputType>Exe</OutputType>
     <DefaultItemExcludes>$(DefaultItemExcludes);**\bin\**;**\obj\**</DefaultItemExcludes>
   </PropertyGroup>
