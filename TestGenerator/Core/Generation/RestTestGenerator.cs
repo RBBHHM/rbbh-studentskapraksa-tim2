@@ -36,7 +36,7 @@ public sealed class RestTestGenerator
     {
         var files = new List<GeneratedTestFile>
         {
-            new($"{spec.ClassName}Tests.cs",          BuildTestClass(spec)),
+              new($"{SanitizeClassName(spec.ClassName)}Tests.cs",          BuildTestClass(spec)),
             new("GeneratedWebApplicationFactory.cs",  BuildFactory()),
             new("GeneratedTests.csproj",              BuildCsproj()),
             new("WireMockFixture.cs",                 BuildWireMockFixture()),
@@ -49,6 +49,7 @@ public sealed class RestTestGenerator
 
     private static string BuildTestClass(RestEndpointSpec s)
     {
+        var safeClassName = SanitizeClassName(s.ClassName);
         var happyCall = BuildHappyCall(s);
 
         // Error-path testovi se emituju samo kad imaju smisla za datu metodu — slijepe
@@ -59,7 +60,7 @@ public sealed class RestTestGenerator
 
         var happy = new System.Text.StringBuilder();
         happy.Append("    [Fact]\n");
-        happy.Append($"    public async Task {s.ClassName}_HappyPath_Returns{s.ExpectedStatus}()\n");
+        happy.Append($"    public async Task {safeClassName}_HappyPath_Returns{s.ExpectedStatus}()\n");
         happy.Append("    {\n");
         if (s.RequestBodyJson is not null)
         {
@@ -77,10 +78,10 @@ public sealed class RestTestGenerator
             "using Microsoft.AspNetCore.Mvc.Testing;\n" +
             "using Xunit;\n\n" +
             "namespace GeneratedTests;\n\n" +
-            $"public class {s.ClassName}Tests : IClassFixture<GeneratedWebApplicationFactory>\n" +
+            $"public class {safeClassName}Tests : IClassFixture<GeneratedWebApplicationFactory>\n" +
             "{\n" +
             "    private readonly HttpClient _client;\n\n" +
-            $"    public {s.ClassName}Tests(GeneratedWebApplicationFactory factory)\n" +
+            $"    public {safeClassName}Tests(GeneratedWebApplicationFactory factory)\n" +
             "        => _client = factory.CreateClient();\n\n" +
             happy +
             malformedTest + notFoundTest + authTest +
@@ -96,14 +97,14 @@ public sealed class RestTestGenerator
 
         var call = method switch
         {
-            "PUT"   => $"_client.PutAsync(\"{s.RoutePath}\", content)",
-            "PATCH" => $"_client.PatchAsync(\"{s.RoutePath}\", content)",
-            _       => $"_client.PostAsync(\"{s.RoutePath}\", content)",
+            "PUT"   => $"_client.PutAsync({ToCSharpStringLiteral(s.RoutePath)}, content)",
+            "PATCH" => $"_client.PatchAsync({ToCSharpStringLiteral(s.RoutePath)}, content)",
+            _       => $"_client.PostAsync({ToCSharpStringLiteral(s.RoutePath)}, content)",
         };
 
         return "\n" +
             "    [Fact]\n" +
-            $"    public async Task {s.ClassName}_MalformedBody_Returns400()\n" +
+            $"    public async Task {SanitizeClassName(s.ClassName)}_MalformedBody_Returns400()\n" +
             "    {\n" +
             "        var content = new StringContent(\n" +
             "            \"{ not valid json\",\n" +
@@ -122,10 +123,10 @@ public sealed class RestTestGenerator
 
         return "\n" +
             "    [Fact]\n" +
-            $"    public async Task {s.ClassName}_NotFound_Returns404()\n" +
+            $"    public async Task {SanitizeClassName(s.ClassName)}_NotFound_Returns404()\n" +
             "    {\n" +
             "        var response = await _client.GetAsync(\n" +
-            $"            \"{s.RoutePath}/00000000-0000-0000-0000-000000000000\");\n" +
+            $"            {ToCSharpStringLiteral(s.RoutePath + "/00000000-0000-0000-0000-000000000000")});\n" +
             "        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);\n" +
             "    }\n";
     }
@@ -134,31 +135,31 @@ public sealed class RestTestGenerator
     {
         return s.HttpMethod.ToUpperInvariant() switch
         {
-            "GET"    => $"_client.GetAsync(\"{s.RoutePath}\")",
-            "DELETE" => $"_client.DeleteAsync(\"{s.RoutePath}\")",
+            "GET"    => $"_client.GetAsync({ToCSharpStringLiteral(s.RoutePath)})",
+            "DELETE" => $"_client.DeleteAsync({ToCSharpStringLiteral(s.RoutePath)})",
             "POST"   => s.RequestBodyJson is not null
-                            ? $"_client.PostAsync(\"{s.RoutePath}\", body)"
-                            : $"_client.PostAsync(\"{s.RoutePath}\", null)",
+                            ? $"_client.PostAsync({ToCSharpStringLiteral(s.RoutePath)}, body)"
+                            : $"_client.PostAsync({ToCSharpStringLiteral(s.RoutePath)}, null)",
             "PUT"    => s.RequestBodyJson is not null
-                            ? $"_client.PutAsync(\"{s.RoutePath}\", body)"
-                            : $"_client.PutAsync(\"{s.RoutePath}\", null)",
+                            ? $"_client.PutAsync({ToCSharpStringLiteral(s.RoutePath)}, body)"
+                            : $"_client.PutAsync({ToCSharpStringLiteral(s.RoutePath)}, null)",
             "PATCH"  => s.RequestBodyJson is not null
-                            ? $"_client.PatchAsync(\"{s.RoutePath}\", body)"
-                            : $"_client.PatchAsync(\"{s.RoutePath}\", null)",
-            _        => $"_client.SendAsync(new System.Net.Http.HttpRequestMessage(new System.Net.Http.HttpMethod(\"{s.HttpMethod}\"), \"{s.RoutePath}\"))",
+                            ? $"_client.PatchAsync({ToCSharpStringLiteral(s.RoutePath)}, body)"
+                            : $"_client.PatchAsync({ToCSharpStringLiteral(s.RoutePath)}, null)",
+            _        => $"_client.SendAsync(new System.Net.Http.HttpRequestMessage(new System.Net.Http.HttpMethod({ToCSharpStringLiteral(s.HttpMethod)}), {ToCSharpStringLiteral(s.RoutePath)}))",
         };
     }
 
     private static string BuildAuthTest(RestEndpointSpec s) =>
         "\n" +
         "    [Fact]\n" +
-        $"    public async Task {s.ClassName}_MissingToken_Returns401()\n" +
+        $"    public async Task {SanitizeClassName(s.ClassName)}_MissingToken_Returns401()\n" +
         "    {\n" +
         "        using var unauthClient = new System.Net.Http.HttpClient\n" +
         "        {\n" +
         "            BaseAddress = _client.BaseAddress\n" +
         "        };\n" +
-        $"        var response = await unauthClient.GetAsync(\"{s.RoutePath}\");\n" +
+        $"        var response = await unauthClient.GetAsync({ToCSharpStringLiteral(s.RoutePath)});\n" +
         "        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);\n" +
         "    }\n";
 
@@ -289,6 +290,28 @@ public sealed class RestTestGenerator
             }
         }
         sb.Append('"');
+        return sb.ToString();
+    }
+
+    /// <summary>
+    /// Sanitizes a string to be a safe C# identifier (class/method/file name).
+    /// Removes invalid characters and ensures it starts with a letter or underscore.
+    /// </summary>
+    private static string SanitizeClassName(string name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            return "Generated";
+        var sb = new System.Text.StringBuilder();
+        foreach (var c in name)
+        {
+            if (char.IsLetterOrDigit(c) || c == '_')
+                sb.Append(c);
+        }
+        if (sb.Length == 0)
+            sb.Append("Generated");
+        if (!char.IsLetter(sb[0]) && sb[0] != '_')
+            sb.Insert(0, 'T');
+        sb[0] = char.ToUpperInvariant(sb[0]);
         return sb.ToString();
     }
 }
