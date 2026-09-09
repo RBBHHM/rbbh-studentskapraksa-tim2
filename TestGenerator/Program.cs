@@ -487,11 +487,11 @@ app.MapGet("/api/security/csrf", (Microsoft.AspNetCore.Antiforgery.IAntiforgery 
 app.MapCiRunEndpoints();
 app.MapFrontendDataEndpoints();
 
-// Ovaj proces je isključivo backend za novi React frontend. U lokalnom radu
-// otvaranje API porta vodi developera na odgovarajući frontend umjesto na
-// uklonjeni prethodni serverski interfejs.
-if (app.Environment.IsDevelopment())
-    app.MapGet("/", () => Results.Redirect("http://localhost:8081"));
+app.MapGet("/", () => Results.Ok(new
+{
+    service = "RBBH Test Automation API",
+    status = "available"
+}));
 
 app.Run();
 

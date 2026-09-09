@@ -12,6 +12,6 @@ if /i "%~1"=="--check-config" (
   echo Database configuration loaded successfully.
   exit /b 0
 )
-dotnet build "TestGenerator\TestGenerator.csproj" --configuration Debug -p:UseAppHost=false
+dotnet build "TestGenerator\TestGenerator.csproj" --configuration Debug -p:UseAppHost=false -p:UseLocalDataCoreAssemblyName=true
 if errorlevel 1 exit /b %errorlevel%
-dotnet "TestGenerator\bin\Debug\net10.0\TestGenerator.dll" --urls http://127.0.0.1:5001
+dotnet "TestGenerator\bin\Debug\net10.0\DATA_CORE.dll" --urls http://127.0.0.1:5001

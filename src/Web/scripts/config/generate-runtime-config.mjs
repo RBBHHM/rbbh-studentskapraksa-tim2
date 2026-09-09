@@ -11,6 +11,13 @@ if (source) for (const line of readFileSync(source, "utf8").split(/\r?\n/u)) {
   values[key] = value;
 }
 const mapping = { API_BASE_URL: "API_BASE_URL", LOCALIZATION_MANIFEST_URL: "LOCALIZATION_MANIFEST_URL", LOCALIZATION_REQUEST_TIMEOUT_MS: "LOCALIZATION_REQUEST_TIMEOUT_MS", LOCALIZATION_MANIFEST_REVALIDATION_MS: "LOCALIZATION_MANIFEST_REVALIDATION_MS", ENABLE_PSEUDO_LOCALE: "ENABLE_PSEUDO_LOCALE", LOCALIZATION_DEBUG: "LOCALIZATION_DEBUG", ENVIRONMENT: "APP_ENVIRONMENT" };
-const config = Object.fromEntries(Object.entries(mapping).map(([target, sourceKey]) => [target, values[sourceKey] ?? process.env[sourceKey] ?? ""]));
+const config = Object.fromEntries(Object.entries(mapping).map(([target, sourceKey]) => [target, process.env[sourceKey] ?? values[sourceKey] ?? ""]));
+if (process.argv.includes("--same-origin")) config.API_BASE_URL = "";
+const option = (name) => {
+  const index = process.argv.indexOf(name);
+  return index >= 0 ? process.argv[index + 1] : undefined;
+};
+config.ENVIRONMENT = option("--environment") ?? config.ENVIRONMENT;
+config.LOCALIZATION_MANIFEST_URL = option("--localization-manifest") ?? config.LOCALIZATION_MANIFEST_URL;
 mkdirSync(outputDirectory, { recursive: true });
 writeFileSync(resolve(outputDirectory, "app-config.js"), `window.__APP_CONFIG__ = ${JSON.stringify(config, null, 2)};\n`, "utf8");

@@ -1,20 +1,17 @@
 using System.Security.Claims;
-using Microsoft.AspNetCore.Components.Authorization;
 
 namespace RBBH.TestAutomation.Api.Auth;
 
 public sealed class KeycloakUserContext : IUserContext
 {
-    private readonly AuthenticationStateProvider _authState;
+    private readonly IHttpContextAccessor _httpContextAccessor;
 
-    public KeycloakUserContext(AuthenticationStateProvider authState) =>
-        _authState = authState;
+    public KeycloakUserContext(IHttpContextAccessor httpContextAccessor) =>
+        _httpContextAccessor = httpContextAccessor;
 
-    // GetAuthenticationStateAsync() je već resolved Task u Blazor Server circuitu
-    // (RevalidatingServerAuthenticationStateProvider ga kešira tokom SSR faze),
-    // pa .GetAwaiter().GetResult() ne može uzrokovati deadlock.
     private ClaimsPrincipal User =>
-        _authState.GetAuthenticationStateAsync().GetAwaiter().GetResult().User;
+        _httpContextAccessor.HttpContext?.User
+        ?? new ClaimsPrincipal(new ClaimsIdentity());
 
     public string UserId =>
         User.FindFirst("sub")?.Value

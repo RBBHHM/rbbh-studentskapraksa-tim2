@@ -12,7 +12,23 @@ Tri fajla u `.github/workflows` ostaju byte-po-byte jednaka DataProducts workflo
 
 Build workflow koristi `TestGenerator/Dockerfile` sa korijenom repozitorija kao Docker contextom. CodeQL izvršava restore i build nad `TestGenerator/TestGenerator.csproj`. Connection string, Keycloak, data-protection lokacija, GitHub token, SMTP i ostale tajne dolaze iz OCP Secret/ConfigMap resursa i ne upisuju se u image ili Git.
 
-Frontend paket se pravi komandom `pnpm publish:iis` iz `src/Web`. IIS raspakuje ZIP, nudi HTTPS i SPA fallback te prosljeđuje relativne `/api`, `/authentication`, `/health` i `/openapi` rute prema OCP servisu. Keycloak redirect URI mora odgovarati javnom IIS URL-u i `/signin-oidc` putanji.
+Frontend paket se pravi iz korijena repozitorija uz obavezni direktni OCP
+backend origin:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\Publish-FrontendIis.ps1 `
+    -BackendOrigin http://OCP-BACKEND-ROUTE
+```
+
+Koristite direktnu backend Route adresu bez 3scale path prefiksa. Skripta gradi
+production localization manifest, generiše same-origin `app-config.js` i
+ugrađuje backend origin u paketovani `web.config`. IIS raspakuje ZIP, nudi HTTPS
+i SPA fallback te prosljeđuje relativne `/api`, `/authentication`, `/health`,
+`/openapi` i OIDC callback rute prema OCP servisu. Keycloak redirect URI mora
+odgovarati javnom IIS URL-u i `/signin-oidc` putanji.
+
+Na IIS serveru moraju biti omogućeni ARR Proxy i URL Rewrite server varijable
+`HTTP_X_FORWARDED_HOST` i `HTTP_X_FORWARDED_PROTO`.
 
 ZIP nema `.dll`: IIS vraća statički HTML/CSS/JavaScript, fontove, slike i
 lokalizacije. `.NET` proces i njegove `.dll` datoteke postoje samo u OCP imageu.
@@ -29,3 +45,21 @@ Browser → IIS → auth/API putanje kroz ARR → OCP TestGenerator
 OCP database ConfigMap/Secret koristi `Database__ServerName`,
 `Database__Name`, `Database__IntegratedSecurity`, `Database__User` i
 `Database__Password`.
+
+## OCP, Keycloak i 3scale
+
+Javna 3scale ruta je:
+
+`https://test-gen-product-3scale-apicast-production.apps.ocp4test2.mbdom.rbbh/test-generator`
+
+Root backend ruta `/` vraća status servisa i nikada ne preusmjerava na
+localhost. U OCP ConfigMap postavite
+`OpenIDConnectSettings__Authority=https://keycloak-test-rhsso.apps.ocp4test2.mbdom.rbbh/auth/realms/rbbh`
+i `OpenIDConnectSettings__ClientId=e9b2b7ab`. Vrijednost
+`OpenIDConnectSettings__ClientSecret` postavlja se isključivo kroz OCP Secret.
+Ako se isti service account koristi za administraciju, postavite i
+`KeycloakAdmin__ClientId=e9b2b7ab` te `KeycloakAdmin__ClientSecret` kroz Secret.
+
+Keycloak client mora imati javni IIS URL sa `/signin-oidc` kao validan redirect
+URI. Frontend prikazuje ime aktivnog korisnika iz `/api/frontend/profile`, dok
+token i client secret ostaju na backendu u HttpOnly cookie/BFF toku.
