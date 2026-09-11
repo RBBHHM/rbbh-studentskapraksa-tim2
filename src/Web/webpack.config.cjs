@@ -16,7 +16,7 @@ module.exports = (_env, argv) => {
       { test: /\.tsx?$/, resourceQuery: { not: [/raw/] }, exclude: /node_modules/, use: { loader: "ts-loader", options: { transpileOnly: true, compilerOptions: { noEmit: false, allowImportingTsExtensions: false } } } },
       { test: /\.css$/, use: [production ? MiniCssExtractPlugin.loader : "style-loader", { loader: "css-loader", options: { url: false } }, "postcss-loader"] },
     ] },
-    plugins: [new HtmlWebpackPlugin({ template: "./public/index.html" }), new CopyPlugin({ patterns: [{ from: "public", to: ".", globOptions: { ignore: ["**/index.html"] } }, ...(!production ? [{ from: ".runtime/app-config.js", to: "app-config.js" }] : [])] }), ...(production ? [new MiniCssExtractPlugin({ filename: "assets/app.[contenthash].css" })] : [])],
+    plugins: [new HtmlWebpackPlugin({ template: "./public/index.html", filename: production ? "_shell.html" : "index.html" }), new CopyPlugin({ patterns: [{ from: "public", to: ".", globOptions: { ignore: ["**/index.html"] } }, ...(!production ? [{ from: ".runtime/app-config.js", to: "app-config.js" }] : [])] }), ...(production ? [new MiniCssExtractPlugin({ filename: "assets/app.[contenthash].css" })] : [])],
     devServer: { host: "127.0.0.1", port: Number(process.env.WEB_PORT || 8081), historyApiFallback: true, hot: true, proxy: [{ context: ["/api", "/health", "/openapi", "/authentication", "/signin-oidc", "/signout-callback-oidc"], target: apiTarget }] },
   };
 };

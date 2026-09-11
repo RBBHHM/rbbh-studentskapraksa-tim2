@@ -28,11 +28,6 @@ using dotenv.net;
 
 DotEnv.Load();
 
-Console.WriteLine($"Server: {Environment.GetEnvironmentVariable("Database__ServerName")}");
-Console.WriteLine($"Database: {Environment.GetEnvironmentVariable("Database__Name")}");
-Console.WriteLine($"User: {Environment.GetEnvironmentVariable("Database__User")}");
-Console.WriteLine($"Password: {Environment.GetEnvironmentVariable("Database__Password")}");
-
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddProblemDetails();
 builder.Services.ConfigureHttpJsonOptions(options =>
@@ -331,7 +326,10 @@ builder.Services.AddMemoryCache();
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
     options.ForwardedHeaders =
-        ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+        ForwardedHeaders.XForwardedFor |
+        ForwardedHeaders.XForwardedHost |
+        ForwardedHeaders.XForwardedProto;
+    options.ForwardLimit = 2;
     // Proxy je u Docker mreži (promjenjiva interna IP) — ne ograničavaj na poznate proxyje.
     options.KnownIPNetworks.Clear();
     options.KnownProxies.Clear();
