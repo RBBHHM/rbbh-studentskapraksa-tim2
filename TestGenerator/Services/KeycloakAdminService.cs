@@ -1,6 +1,8 @@
 using System.Net.Http.Json;
 using System.Text.Json.Serialization;
 using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Options;
+using RBBH.TestAutomation.Api.Auth;
 
 namespace RBBH.TestAutomation.Api.Services;
 
@@ -20,20 +22,16 @@ public sealed class KeycloakAdminService : IKeycloakAdminService
     public KeycloakAdminService(
         IHttpClientFactory factory,
         IMemoryCache cache,
-        IConfiguration config)
+        IOptions<KeycloakOptions> options)
     {
         _http = factory.CreateClient("KeycloakAdmin");
         _cache = cache;
-        _clientId = config["KeycloakAdmin:ClientId"]
-            ?? config["OpenIDConnectSettings:ClientId"]
-            ?? string.Empty;
-        _clientSecret = config["KeycloakAdmin:ClientSecret"]
-            ?? config["OpenIDConnectSettings:ClientSecret"]
-            ?? string.Empty;
+        var keycloak = options.Value;
+        _clientId = keycloak.ClientId;
+        _clientSecret = keycloak.ClientSecret;
 
         // Authority format: "http://keycloak:8080/realms/rbbh"
-        var authority = config["OpenIDConnectSettings:Authority"]
-                        ?? "http://keycloak:8080/realms/rbbh";
+        var authority = keycloak.Authority;
         _tokenUrl = $"{authority}/protocol/openid-connect/token";
 
         var slashRealms = authority.LastIndexOf("/realms/", StringComparison.Ordinal);

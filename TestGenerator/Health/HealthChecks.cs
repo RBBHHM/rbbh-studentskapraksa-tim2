@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
+using Microsoft.Extensions.Options;
+using RBBH.TestAutomation.Api.Auth;
 using RBBH.TestAutomation.Core.Infrastructure;
 
 namespace RBBH.TestAutomation.Api.Health;
@@ -32,13 +34,15 @@ public sealed class DatabaseHealthCheck(IServiceScopeFactory scopeFactory) : IHe
 /// Provjerava da je Keycloak realm dohvatljiv (OIDC discovery dokument).
 /// Gađa interni Authority (keycloak:8080) — isti koji app koristi za login.
 /// </summary>
-public sealed class KeycloakHealthCheck(IHttpClientFactory httpFactory, IConfiguration config)
+public sealed class KeycloakHealthCheck(
+    IHttpClientFactory httpFactory,
+    IOptions<KeycloakOptions> options)
     : IHealthCheck
 {
     public async Task<HealthCheckResult> CheckHealthAsync(
         HealthCheckContext context, CancellationToken cancellationToken = default)
     {
-        var authority = config["OpenIDConnectSettings:Authority"];
+        var authority = options.Value.Authority;
         if (string.IsNullOrWhiteSpace(authority))
             return HealthCheckResult.Healthy("Keycloak je namjerno isključen; koristi se lokalna autentifikacija.");
 

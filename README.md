@@ -61,7 +61,7 @@ Backend automatski primjenjuje commitovane EF migracije pri startupu.
 
 ## Keycloak
 
-Za stvarnu prijavu postaviti deployment varijable `OpenIDConnectSettings__Authority`, `OpenIDConnectSettings__ClientId` i `OpenIDConnectSettings__ClientSecret`. Ovo je serverski OIDC/cookie tok kao u DataProductsPortal-u: frontend ne dobija client secret, a profil prijavljenog korisnika i njegove role čita preko zaštićenog API-ja. U Keycloaku još moraju biti dozvoljeni tačni callback/logout URL-ovi OCP servisa. Za ekran upravljanja korisnicima potreban je zaseban service-account klijent kroz `KeycloakAdmin__ClientId` i `KeycloakAdmin__ClientSecret`, sa minimalnim potrebnim ovlastima. Zato client ID i secret bez Authority/realm adrese, redirect URL-ova i rola nisu potpuna konfiguracija.
+Za stvarnu prijavu postaviti deployment varijable `Keycloak__Authority`, `Keycloak__ClientId` i `Keycloak__ClientSecret`. Ovo je serverski OIDC/cookie tok kao u DataProductsPortal-u: frontend ne dobija client secret, a profil prijavljenog korisnika i njegove role čita preko zaštićenog API-ja. U Keycloaku još moraju biti dozvoljeni tačni callback/logout URL-ovi OCP servisa. Ekran upravljanja korisnicima koristi isti OIDC klijent za Keycloak Admin REST pozive (client_credentials) — u Keycloaku klijentu mora biti omogućen "Service accounts roles" sa minimalnim potrebnim ovlastima. Zato client ID i secret bez Authority/realm adrese, redirect URL-ova i rola nisu potpuna konfiguracija.
 
 Realm treba sadržavati role `Administrator`, `QA Lead`, `QA Inzenjer`, `Developer` i `DevOps Inzenjer`. Jedan korisnik može imati više rola.
 

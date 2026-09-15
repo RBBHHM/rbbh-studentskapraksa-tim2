@@ -63,21 +63,25 @@ builder.Host.UseSerilog(
 );
 
 var mockAuthRequested = builder.Configuration.GetValue<bool?>("MockAuth:Enabled");
-var oidcSection = builder.Configuration.GetSection("OpenIDConnectSettings");
-var oidcConfigured = !string.IsNullOrWhiteSpace(oidcSection["Authority"])
-    && !string.IsNullOrWhiteSpace(oidcSection["ClientId"])
-    && !string.IsNullOrWhiteSpace(oidcSection["ClientSecret"]);
+var keycloakSection = builder.Configuration.GetSection(KeycloakOptions.SectionName);
+var keycloak = keycloakSection.Get<KeycloakOptions>() ?? new KeycloakOptions();
+builder.Services.Configure<KeycloakOptions>(keycloakSection);
 var useInMemoryDatabase = builder.Environment.IsDevelopment() && !databaseConfigured;
-var mockAuth = builder.Environment.IsDevelopment() && (mockAuthRequested is true || !oidcConfigured);
+var mockAuth = builder.Environment.IsDevelopment() && (mockAuthRequested is true || !keycloak.IsConfigured);
 
 if (!databaseConfigured && !builder.Environment.IsDevelopment())
     throw new InvalidOperationException(
         "SQL Server nije konfigurisan. Postavite Database__ServerName i Database__Name.");
 
+if (!keycloak.IsConfigured && !builder.Environment.IsDevelopment())
+    throw new InvalidOperationException(
+        "Keycloak nije konfigurisan. Postavite Keycloak__Authority, " +
+        "Keycloak__ClientId i Keycloak__ClientSecret.");
+
 if (useInMemoryDatabase)
     Console.Error.WriteLine("WARNING: SQL Server nije konfigurisan; koristi se lokalna in-memory baza.");
 
-if (!oidcConfigured)
+if (!keycloak.IsConfigured)
 {
     Console.Error.WriteLine(
         builder.Environment.IsDevelopment()
@@ -85,10 +89,10 @@ if (!oidcConfigured)
             : "WARNING: Keycloak nije konfigurisan; prijava neće biti dostupna.");
 }
 
-// Sigurnosna brana — mock autentikacija nije dozvoljena u produkciji.
-if (mockAuthRequested is true && builder.Environment.IsProduction())
+// Sigurnosna brana — mock autentikacija je dozvoljena samo lokalno.
+if (mockAuthRequested is true && !builder.Environment.IsDevelopment())
     throw new InvalidOperationException(
-        "SIGURNOST: MockAuth:Enabled=true nije dozvoljeno u Production okruženju. " +
+        "SIGURNOST: MockAuth:Enabled=true dozvoljeno je samo u Development okruženju. " +
         "Postavi env var MockAuth__Enabled=false.");
 
 if (!mockAuth)
@@ -129,7 +133,7 @@ if (!mockAuth)
             AuthOptions.OidcScheme,
             options =>
             {
-                builder.Configuration.GetSection("OpenIDConnectSettings").Bind(options);
+                keycloakSection.Bind(options);
                 options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
                 options.SignInScheme = CookieAuthenticationDefaults.AuthenticationScheme;
                 options.ResponseType = OpenIdConnectResponseType.Code;

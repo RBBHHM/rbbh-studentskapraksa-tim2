@@ -1,8 +1,9 @@
 # Konfiguracija okruženja
 
-Lokalno kopirajte `.env.example` u `.env`. Fajl `.env` je gitignored, a
-`scripts/dev-api.cmd` ga učitava prije pokretanja backenda. Stvarne lozinke ne
-upisujte u `appsettings.json`, dokumentaciju ni primjer konfiguracije.
+Lokalno kopirajte `TestGenerator/.env.example` u `TestGenerator/.env`. Fajl
+`.env` je gitignored, a `scripts/dev-api.cmd` ga učitava prije pokretanja
+backenda. Stvarne lozinke ne upisujte u `appsettings.json`, dokumentaciju ni
+primjer konfiguracije.
 
 ## Backend/OCP
 
@@ -13,9 +14,8 @@ upisujte u `appsettings.json`, dokumentaciju ni primjer konfiguracije.
 | `Database__Name` | produkcija | Naziv baze, npr. `TestGenerator`. |
 | `Database__IntegratedSecurity` | ne | `true` za Windows identitet; na OCP obično `false`. |
 | `Database__User` / `Database__Password` | SQL auth | OCP Secret. |
-| `OpenIDConnectSettings__Authority` | produkcija | Keycloak realm URL. |
-| `OpenIDConnectSettings__ClientId` / `ClientSecret` | produkcija | Povjerljivi serverski OIDC client. Secret ostaje na backendu. |
-| `KeycloakAdmin__ClientId` / `ClientSecret` | opciono | Zaseban least-privilege service account za upravljanje korisnicima; ako nije postavljen koristi OIDC client. |
+| `Keycloak__Authority` | produkcija | Keycloak realm URL. |
+| `Keycloak__ClientId` / `Keycloak__ClientSecret` | produkcija | Povjerljivi serverski OIDC client. Secret ostaje na backendu. Isti client (uz omogućen "Service accounts roles") koristi se i za Keycloak Admin REST pozive. |
 | `MockAuth__Enabled` / `MockAuth__ActiveUser` | samo lokalno | Razvojni identitet; Production ga odbija. |
 
 Tema 2 koristi isti BFF/cookie obrazac kao Data Products: browser nikada ne
@@ -32,3 +32,6 @@ Browser → /api kroz isti origin → OCP backend → SQL Server
 
 GitHub koristi `PROJECT_PATH=TestGenerator` i
 `SOLUTION_PATH=TestGenerator.csproj` samo za pronalazak backend projekta.
+UAT workflow postavlja `ASPNETCORE_ENVIRONMENT=Staging`, a PROD
+`ASPNETCORE_ENVIRONMENT=Production`; samo lokalni razvoj koristi `Development`
+i njegove mock/InMemory fallbacke.

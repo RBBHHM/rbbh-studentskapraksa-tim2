@@ -46,6 +46,10 @@ OCP database ConfigMap/Secret koristi `Database__ServerName`,
 `Database__Name`, `Database__IntegratedSecurity`, `Database__User` i
 `Database__Password`.
 
+UAT deployment mora koristiti `ASPNETCORE_ENVIRONMENT=Staging`. Vrijednost
+`Development` nije dozvoljena na OCP-u jer omogućava lokalni mock auth i
+InMemory fallback. `MockAuth__Enabled` ne treba postavljati na OCP deploymentu.
+
 ## OCP, Keycloak i 3scale
 
 Javna 3scale ruta je:
@@ -54,11 +58,12 @@ Javna 3scale ruta je:
 
 Root backend ruta `/` vraća status servisa i nikada ne preusmjerava na
 localhost. U OCP ConfigMap postavite
-`OpenIDConnectSettings__Authority=https://keycloak-test-rhsso.apps.ocp4test2.mbdom.rbbh/auth/realms/rbbh`
-i `OpenIDConnectSettings__ClientId=e9b2b7ab`. Vrijednost
-`OpenIDConnectSettings__ClientSecret` postavlja se isključivo kroz OCP Secret.
-Ako se isti service account koristi za administraciju, postavite i
-`KeycloakAdmin__ClientId=e9b2b7ab` te `KeycloakAdmin__ClientSecret` kroz Secret.
+`Keycloak__Authority=https://keycloak-test-rhsso.apps.ocp4test2.mbdom.rbbh/auth/realms/rbbh`
+i `Keycloak__ClientId=e9b2b7ab`. Vrijednost
+`Keycloak__ClientSecret` postavlja se isključivo kroz OCP Secret.
+Isti klijent (uz omogućen "Service accounts roles" u Keycloaku) koristi se i
+za Keycloak Admin REST pozive. Jedina tri Keycloak konfiguracijska ključa su
+`Keycloak__Authority`, `Keycloak__ClientId` i `Keycloak__ClientSecret`.
 
 Keycloak client mora imati javni IIS URL sa `/signin-oidc` kao validan redirect
 URI. Frontend prikazuje ime aktivnog korisnika iz `/api/frontend/profile`, dok
